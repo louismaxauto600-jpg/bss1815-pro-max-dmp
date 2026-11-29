@@ -1,10 +1,8 @@
-
-/* =========================================================
+/* =====================================================
    BSS1815 PRO-MAX DMP
    PROF AVATAR LIVE ADAPTER
-   FILE: prof-avatar-live-adapter.js
-   VERSION: 1.1.0
-   ========================================================= */
+   VERSION: 1.2.0
+   ===================================================== */
 
 "use strict";
 
@@ -13,7 +11,6 @@
   const API = "https://api.liveavatar.com/v1/sessions";
 
   function create({
-
     request,
     Room,
     RoomEvent,
@@ -21,7 +18,6 @@
     audio,
     project = "bss1815",
     school = ""
-
   } = {}) {
 
     if (
@@ -39,13 +35,15 @@
     let token = null;
     let room = null;
     let socket = null;
+
     let ready = false;
     let busy = false;
     let pending = null;
+    let stopping = null;
 
     const tracks = new Set();
 
-    /* LIVE AVATAR PROVIDER */
+    /* LIVEAVATAR API */
 
     async function provider(action) {
 
@@ -58,31 +56,28 @@
 
       try {
 
-        const r = await fetch(API + "/" + action, {
+        const r = await fetch(
+          API + "/" + action,
+          {
+            method: "POST",
 
-          method: "POST",
+            headers: {
+              Authorization: "Bearer " + token,
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
 
-          headers: {
+            body: "{}",
 
-            Authorization: "Bearer " + token,
+            signal: c.signal,
 
-            "Content-Type": "application/json",
+            cache: "no-store",
 
-            Accept: "application/json"
+            redirect: "error",
 
-          },
-
-          body: "{}",
-
-          signal: c.signal,
-
-          cache: "no-store",
-
-          redirect: "error",
-
-          keepalive: action === "stop"
-
-        });
+            keepalive: action === "stop"
+          }
+        );
 
         if (!r.ok) {
 
@@ -92,9 +87,20 @@
 
         }
 
+        const data = await r.json().catch(() => null);
+
+        if (
+          data?.code !== undefined &&
+          data.code !== 100
+        ) {
+
+          throw Error("Avatar " + action + " rejected.");
+
+        }
+
         if (action === "start") {
 
-          return (await r.json()).data;
+          return data?.data;
 
         }
 
@@ -130,16 +136,13 @@
 
     }
 
-    /* LIVE SOCKET COMMANDS */
+    /* WEBSOCKET COMMAND */
 
     function send(type, fields = {}) {
 
       if (
-
         !ready ||
-
         socket?.readyState !== WebSocket.OPEN
-
       ) {
 
         throw Error("Avatar connection is not ready.");
@@ -147,14 +150,15 @@
       }
 
       socket.send(
-
-        JSON.stringify({ type, ...fields })
-
+        JSON.stringify({
+          type,
+          ...fields
+        })
       );
 
     }
 
-    /* REAL-TIME CONNECTION */
+    /* WEBSOCKET CONNECTION */
 
     function connectSocket(url) {
 
@@ -169,11 +173,8 @@
         const ws = socket = new WebSocket(url);
 
         const timer = setTimeout(
-
           () => fail("Avatar connection timed out."),
-
           15000
-
         );
 
         function fail(message) {
@@ -192,21 +193,17 @@
 
         }
 
-        ws.addEventListener(
+        ws.addEventListener("error", () => {
 
-          "error",
+          fail("Avatar socket error.");
 
-          () => fail("Avatar socket error.")
+        });
 
-        );
+        ws.addEventListener("close", () => {
 
-        ws.addEventListener(
+          fail("Avatar connection closed.");
 
-          "close",
-
-          () => fail("Avatar connection closed.")
-
-        );
+        });
 
         ws.addEventListener("message", e => {
 
@@ -253,11 +250,8 @@
           }
 
           if (
-
             d.source_event_id &&
-
             d.source_event_id !== pending.id
-
           ) return;
 
           if (d.type === "agent.speak_started") {
@@ -267,11 +261,8 @@
           }
 
           if (
-
             d.type === "agent.state_updated" &&
-
             d.state === "speaking"
-
           ) {
 
             pending.started = true;
@@ -279,19 +270,12 @@
           }
 
           if (
-
             d.type === "agent.speak_ended" ||
-
             (
-
               d.type === "agent.state_updated" &&
-
               pending.started &&
-
               ["idle", "listening"].includes(d.state)
-
             )
-
           ) {
 
             finish();
@@ -310,9 +294,9 @@
 
     }
 
-    /* STOP LIVE SESSION */
+    /* SESSION CLEANUP */
 
-    async function stop() {
+    async function cleanup() {
 
       ready = false;
 
@@ -364,15 +348,42 @@
 
         audio.srcObject = null;
 
+        window.removeEventListener(
+          "pagehide",
+          onExit
+        );
+
       }
 
     }
 
-    /* ACTIVATE EXISTING PROF AVATAR */
+    function stop() {
+
+      if (!stopping) {
+
+        stopping = cleanup().finally(() => {
+
+          stopping = null;
+
+        });
+
+      }
+
+      return stopping;
+
+    }
+
+    function onExit() {
+
+      void stop().catch(() => {});
+
+    }
+
+    /* START LIVE SESSION */
 
     async function start() {
 
-      if (busy || token) {
+      if (busy || token || stopping) {
 
         throw Error("Session already active.");
 
@@ -393,33 +404,31 @@
         });
 
         if (
-
           r?.success !== true ||
-
           !r.session?.session_token
-
         ) {
 
           throw Error(
-
-            r?.message || "Avatar session unavailable."
-
+            r?.message ||
+            "Avatar session unavailable."
           );
 
         }
 
         token = r.session.session_token;
 
+        window.addEventListener(
+          "pagehide",
+          onExit,
+          { once: true }
+        );
+
         const s = await provider("start");
 
         if (
-
           !s?.livekit_url ||
-
           !s.livekit_client_token ||
-
           !s.ws_url
-
         ) {
 
           throw Error("Incomplete avatar session.");
@@ -428,41 +437,48 @@
 
         room = new Room();
 
-        room.on(RoomEvent.TrackSubscribed, track => {
+        room.on(
+          RoomEvent.TrackSubscribed,
+          track => {
 
-          if (
+            if (
+              !["video", "audio"].includes(track.kind)
+            ) return;
 
-            !["video", "audio"].includes(track.kind)
+            tracks.add(track);
 
-          ) return;
+            track.attach(
+              track.kind === "video"
+                ? video
+                : audio
+            );
 
-          tracks.add(track);
+          }
+        );
 
-          track.attach(
+        room.on(
+          RoomEvent.TrackUnsubscribed,
+          track => {
 
-            track.kind === "video" ? video : audio
+            track.detach();
 
-          );
+            tracks.delete(track);
 
-        });
-
-        room.on(RoomEvent.TrackUnsubscribed, track => {
-
-          track.detach();
-
-          tracks.delete(track);
-
-        });
+          }
+        );
 
         await room.connect(
-
           s.livekit_url,
-
           s.livekit_client_token
-
         );
 
         await connectSocket(s.ws_url);
+
+        if (typeof room.startAudio === "function") {
+
+          await room.startAudio().catch(() => {});
+
+        }
 
       } catch (e) {
 
@@ -482,24 +498,22 @@
 
     }
 
-    /* MAXIMAX VOICE — LIVE LIP SYNC */
+    /* ELEVENLABS VOICE CONNECTION */
 
     async function speak({ text } = {}) {
 
       if (!ready || busy || pending) {
 
-        throw Error("Avatar is not ready or is busy.");
+        throw Error(
+          "Avatar is not ready or is busy."
+        );
 
       }
 
       if (
-
         typeof text !== "string" ||
-
         !text.trim() ||
-
         text.length > 1500
-
       ) {
 
         throw Error("Provide 1–1500 characters.");
@@ -525,23 +539,16 @@
         const a = r?.audio;
 
         if (
-
           r?.success !== true ||
-
           a?.encoding !== "base64" ||
-
           a.format !== "pcm_s16le" ||
-
           a.sampleRate !== 24000 ||
-
           a.channels !== 1
-
         ) {
 
           throw Error(
-
-            r?.message || "Invalid speech audio."
-
+            r?.message ||
+            "Invalid speech audio."
           );
 
         }
@@ -549,13 +556,9 @@
         const bytes = atob(a.data);
 
         if (
-
           !bytes.length ||
-
           bytes.length % 2 ||
-
           bytes.length > 2000000
-
         ) {
 
           throw Error("Invalid PCM length.");
@@ -588,7 +591,9 @@
 
               } catch {}
 
-              finish(Error("Avatar speech timed out."));
+              finish(
+                Error("Avatar speech timed out.")
+              );
 
             }, Math.ceil(bytes.length / 48) + 20000)
 
@@ -597,13 +602,9 @@
           try {
 
             for (
-
               let i = 0;
-
               i < bytes.length;
-
               i += 48000
-
             ) {
 
               send("agent.speak", {
@@ -611,9 +612,7 @@
                 event_id: id,
 
                 audio: btoa(
-
                   bytes.slice(i, i + 48000)
-
                 )
 
               });
@@ -660,7 +659,6 @@
 
 })();
 
-/* =========================================================
-   END — BSS1815 PRO-MAX DMP
-   DEVAN DEVAN NÈT
-   ========================================================= */
+/* =====================================================
+   END — PROF AVATAR LIVE ADAPTER
+   ===================================================== */
