@@ -1,438 +1,664 @@
 /* =====================================================
    BSS1815 PRO-MAX DMP
-   PROF AVATAR — PRIVATE PILOT ACCESS
-   FILE: netlify/functions/prof-avatar-pilot.js
-   VERSION: 1.0.0
+   PROF AVATAR LIVE ADAPTER
+   VERSION: 1.2.0
    ===================================================== */
 
 "use strict";
 
-const {
-  createHash,
-  timingSafeEqual
-} = require("node:crypto");
-
-const PROJECTS = {
-
-  bss1815: "BSS1815 COMMUNITY",
-
-  "pro-max-fm": "PRO-MAX FM 106.5 FM",
-
-  maximax: "MAXIMAX MULTI SERVICES",
-
-  academy: "PRO-MAX ACADÉMIE",
-
-  "beat-lab": "PRO-MAX BEAT LAB",
-
-  "leogane-info": "LÉOGÂNE INFO",
-
-  ddn: "DEVAN DEVAN NÈT"
-
-};
-
-const SCHOOLS = [
-
-  "General Academy",
-  "Real Estate School",
-  "Insurance School",
-  "Journalism School",
-  "Beat Maker AI School"
-
-];
-
-const HEADERS = {
-
-  "Content-Type": "text/html; charset=utf-8",
-
-  "Cache-Control": "no-store, private",
-
-  "Referrer-Policy": "no-referrer",
-
-  "X-Content-Type-Options": "nosniff",
-
-  "X-Frame-Options": "DENY",
-
-  "Content-Security-Policy":
-    "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
-
-};
-
-/* SECURITY */
-
-const escape = s => String(s).replace(
-  /[&<>"']/g,
-  c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c])
-);
-
-const hash = s =>
-  createHash("sha256").update(s).digest();
-
-/* PRIVATE ACCESS PAGE */
-
-function page(statusCode, content) {
-
-  return {
-
-    statusCode,
-
-    headers: HEADERS,
-
-    body: `<!doctype html>
-<html lang="ht">
-
-<meta charset="utf-8">
-
-<meta name="viewport"
-content="width=device-width,initial-scale=1">
-
-<title>PROF AVATAR — PRIVATE PILOT</title>
-
-<style>
-
-body{
-background:#000;
-color:#ffac57;
-font:16px Arial;
-max-width:650px;
-margin:50px auto;
-padding:20px
-}
-
-h1{color:#ff7900}
-
-label{
-display:block;
-margin:16px 0 5px
-}
-
-input,select,textarea,button{
-box-sizing:border-box;
-width:100%;
-padding:12px;
-background:#190900;
-color:#ffac57;
-border:1px solid #ff7900;
-border-radius:8px;
-font:inherit
-}
-
-button{
-margin-top:20px;
-background:#ff7900;
-color:#000;
-font-weight:bold
-}
-
-textarea{height:130px}
-
-a{color:#ffac57}
-
-</style>
-
-<h1>BSS1815 PRO-MAX DMP</h1>
-
-<h2>PROF AVATAR — PRIVATE PILOT</h2>
-
-${content}
-
-<p>
-<a href="/ai-center.html">
-Retounen nan AI CENTER
-</a>
-</p>
-
-</html>`
-
-  };
-
-}
-
-/* AUTHORIZATION FORM */
-
-function form() {
-
-  return `
-
-<form method="post" autocomplete="off">
-
-<label>Kòd prive PILOT</label>
-
-<input
-type="password"
-name="code"
-required
-maxlength="256"
-autocomplete="off">
-
-<label>Pwojè</label>
-
-<select name="project">
-
-${Object.entries(PROJECTS).map(
-  ([k,v]) =>
-  `<option value="${k}">${escape(v)}</option>`
-).join("")}
-
-</select>
-
-<label>Lekòl (pou ACADÉMIE sèlman)</label>
-
-<select name="school">
-
-<option value="">—</option>
-
-${SCHOOLS.map(
-  s => `<option>${escape(s)}</option>`
-).join("")}
-
-</select>
-
-<button type="submit">
-KREYE AKSÈ TANPORÈ
-</button>
-
-</form>`;
-
-}
-
-/* MAIN NETLIFY HANDLER */
-
-exports.handler = async event => {
-
-  if (!["GET", "POST"].includes(event.httpMethod)) {
-
-    return page(405, "Metòd pa otorize.");
-
-  }
-
-  const env = process.env;
-
-  const code = env.PROF_AVATAR_PILOT_CODE || "";
-
-  /* SECURITY CONFIGURATION */
-
-  if (
-
-    env.PROF_AVATAR_PILOT_ENABLED !== "true" ||
-
-    env.PROF_AVATAR_PAID_ENABLED === "true" ||
-
-    code.length < 32 ||
-
-    Buffer.byteLength(
-      env.PROF_AVATAR_ACCESS_SECRET || ""
-    ) < 32
-
-  ) {
-
-    return page(
-      503,
-      "PILOT poko konfigire oswa mòd peye aktive."
-    );
-
-  }
-
-  if (event.httpMethod === "GET") {
-
-    return page(200, form());
-
-  }
-
-  /* VERIFY REQUEST ORIGIN */
-
-  const headers = Object.fromEntries(
-
-    Object.entries(event.headers || {}).map(
-
-      ([k,v]) => [k.toLowerCase(),v]
-
-    )
-
-  );
-
-  let origin;
-
-  try {
-
-    origin = new URL(
-
-      env.URL ||
-      "https://bss1815promaxdmp.com"
-
-    ).origin;
-
-  } catch {
-
-    return page(503, "URL platfòm envalid.");
-
-  }
-
-  if (headers.origin !== origin) {
-
-    return page(403, "Orijin pa otorize.");
-
-  }
-
-  if (
-
-    !String(headers["content-type"] || "")
-      .startsWith("application/x-www-form-urlencoded")
-
-  ) {
-
-    return page(415, "Fòma pa sipòte.");
-
-  }
-
-  if (
-
-    typeof event.body !== "string" ||
-
-    event.body.length > 4096 ||
-
-    event.isBase64Encoded
-
-  ) {
-
-    return page(400, "Fòm envalid.");
-
-  }
-
-  const data = new URLSearchParams(event.body);
-
-  /* PRIVATE CODE VALIDATION */
-
-  if (
-
-    !timingSafeEqual(
-
-      hash(data.get("code") || ""),
-
-      hash(code)
-
-    )
-
-  ) {
-
-    return page(403, "Aksè refize.");
-
-  }
-
-  /* PROJECT AND SCHOOL VALIDATION */
-
-  const project = data.get("project") || "";
-
-  const school = data.get("school") || "";
-
-  if (
-
-    !Object.hasOwn(PROJECTS, project) ||
-
-    (
-
-      project === "academy"
-
-        ? !SCHOOLS.includes(school)
-
-        : school !== ""
-
-    )
-
-  ) {
-
-    return page(400, "Pwojè oswa lekòl envalid.");
-
-  }
-
-  /* CONNECT EXISTING CENTRAL ACCESS SYSTEM */
-
-  try {
-
-    const { issueAccess } = await import(
-      "../lib/prof-avatar-access.js"
-    );
-
-    const result = await issueAccess({
-
-      subject: "private-pilot",
-
-      project,
-
-      school,
-
-      ttl: 300
-
-    });
-
-    const token =
-
-      typeof result === "string"
-
-        ? result
-
-        : result?.token;
+(() => {
+
+  const API = "https://api.liveavatar.com/v1/sessions";
+
+  function create({
+    request,
+    Room,
+    RoomEvent,
+    video,
+    audio,
+    project = "bss1815",
+    school = ""
+  } = {}) {
 
     if (
-
-      typeof token !== "string" ||
-
-      !token.includes(".")
-
+      typeof request !== "function" ||
+      typeof Room !== "function" ||
+      !RoomEvent ||
+      !video ||
+      !audio
     ) {
 
-      throw Error("Invalid token");
+      throw Error("Missing live avatar configuration.");
 
     }
 
-    /* TEMPORARY AUTHORIZED ACCESS */
+    let token = null;
+    let room = null;
+    let socket = null;
 
-    return page(
+    let ready = false;
+    let busy = false;
+    let pending = null;
+    let stopping = null;
 
-      200,
+    const tracks = new Set();
 
-      `<p>
+    /* LIVEAVATAR API */
 
-      Aksè tanporè: ${escape(PROJECTS[project])}
+    async function provider(action) {
 
-      ${school ? " — " + escape(school) : ""}.
+      const c = new AbortController();
 
-      Valab pou 5 minit.
+      const timer = setTimeout(
+        () => c.abort(),
+        15000
+      );
 
-      </p>
+      try {
 
-      <textarea readonly aria-label="Token">${escape(token)}</textarea>
+        const r = await fetch(
+          API + "/" + action,
+          {
+            method: "POST",
 
-      <p>
+            headers: {
+              Authorization: "Bearer " + token,
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
 
-      Kopye token an. Nan AI CENTER, chwazi menm
-      pwojè a ak menm lekòl la, epi kole token an
-      lè PROF AVATAR LIVE mande aksè.
+            body: "{}",
 
-      </p>`
+            signal: c.signal,
 
-    );
+            cache: "no-store",
 
-  } catch {
+            redirect: "error",
 
-    return page(
+            keepalive: action === "stop"
+          }
+        );
 
-      500,
+        if (!r.ok) {
 
-      "Sistèm aksè a pa ka kreye token. Verifye prof-avatar-access.js ak konfigirasyon sèvè a."
+          throw Error(
+            "Avatar " + action + ": HTTP " + r.status
+          );
 
-    );
+        }
+
+        const data = await r.json().catch(() => null);
+
+        if (
+          data?.code !== undefined &&
+          data.code !== 100
+        ) {
+
+          throw Error("Avatar " + action + " rejected.");
+
+        }
+
+        if (action === "start") {
+
+          return data?.data;
+
+        }
+
+      } finally {
+
+        clearTimeout(timer);
+
+      }
+
+    }
+
+    /* SPEECH COMPLETION */
+
+    function finish(error) {
+
+      if (!pending) return;
+
+      const job = pending;
+
+      pending = null;
+
+      clearTimeout(job.timer);
+
+      if (error) {
+
+        job.reject(error);
+
+      } else {
+
+        job.resolve();
+
+      }
+
+    }
+
+    /* WEBSOCKET COMMAND */
+
+    function send(type, fields = {}) {
+
+      if (
+        !ready ||
+        socket?.readyState !== WebSocket.OPEN
+      ) {
+
+        throw Error("Avatar connection is not ready.");
+
+      }
+
+      socket.send(
+        JSON.stringify({
+          type,
+          ...fields
+        })
+      );
+
+    }
+
+    /* WEBSOCKET CONNECTION */
+
+    function connectSocket(url) {
+
+      if (new URL(url).protocol !== "wss:") {
+
+        throw Error("Invalid socket URL.");
+
+      }
+
+      return new Promise((resolve, reject) => {
+
+        const ws = socket = new WebSocket(url);
+
+        const timer = setTimeout(
+          () => fail("Avatar connection timed out."),
+          15000
+        );
+
+        function fail(message) {
+
+          clearTimeout(timer);
+
+          if (socket === ws) {
+
+            ready = false;
+
+            finish(Error(message));
+
+          }
+
+          reject(Error(message));
+
+        }
+
+        ws.addEventListener("error", () => {
+
+          fail("Avatar socket error.");
+
+        });
+
+        ws.addEventListener("close", () => {
+
+          fail("Avatar connection closed.");
+
+        });
+
+        ws.addEventListener("message", e => {
+
+          if (socket !== ws) return;
+
+          let d;
+
+          try {
+
+            d = JSON.parse(e.data);
+
+          } catch {
+
+            return;
+
+          }
+
+          if (d.type === "session.state_updated") {
+
+            if (d.state === "connected") {
+
+              ready = true;
+
+              clearTimeout(timer);
+
+              resolve();
+
+            } else if (d.state === "disconnected") {
+
+              fail("Avatar session ended.");
+
+            }
+
+          }
+
+          if (!pending) return;
+
+          if (d.type === "error") {
+
+            finish(Error("Avatar rejected audio."));
+
+            return;
+
+          }
+
+          if (
+            d.source_event_id &&
+            d.source_event_id !== pending.id
+          ) return;
+
+          if (d.type === "agent.speak_started") {
+
+            pending.started = true;
+
+          }
+
+          if (
+            d.type === "agent.state_updated" &&
+            d.state === "speaking"
+          ) {
+
+            pending.started = true;
+
+          }
+
+          if (
+            d.type === "agent.speak_ended" ||
+            (
+              d.type === "agent.state_updated" &&
+              pending.started &&
+              ["idle", "listening"].includes(d.state)
+            )
+          ) {
+
+            finish();
+
+          }
+
+          if (d.type === "agent.speak_interrupted") {
+
+            finish(Error("Speech interrupted."));
+
+          }
+
+        });
+
+      });
+
+    }
+
+    /* SESSION CLEANUP */
+
+    async function cleanup() {
+
+      ready = false;
+
+      finish(Error("Session stopped."));
+
+      const ws = socket;
+
+      socket = null;
+
+      try {
+
+        if (token) {
+
+          await provider("stop");
+
+          token = null;
+
+        }
+
+      } finally {
+
+        if (ws) ws.close();
+
+        for (const track of tracks) {
+
+          try {
+
+            track.detach();
+
+          } catch {}
+
+        }
+
+        tracks.clear();
+
+        if (room) {
+
+          try {
+
+            await room.disconnect();
+
+          } catch {}
+
+          room = null;
+
+        }
+
+        video.srcObject = null;
+
+        audio.srcObject = null;
+
+        window.removeEventListener(
+          "pagehide",
+          onExit
+        );
+
+      }
+
+    }
+
+    function stop() {
+
+      if (!stopping) {
+
+        stopping = cleanup().finally(() => {
+
+          stopping = null;
+
+        });
+
+      }
+
+      return stopping;
+
+    }
+
+    function onExit() {
+
+      void stop().catch(() => {});
+
+    }
+
+    /* START LIVE SESSION */
+
+    async function start() {
+
+      if (busy || token || stopping) {
+
+        throw Error("Session already active.");
+
+      }
+
+      busy = true;
+
+      try {
+
+        const r = await request({
+
+          action: "avatar-session",
+
+          project,
+
+          school
+
+        });
+
+        if (
+          r?.success !== true ||
+          !r.session?.session_token
+        ) {
+
+          throw Error(
+            r?.message ||
+            "Avatar session unavailable."
+          );
+
+        }
+
+        token = r.session.session_token;
+
+        window.addEventListener(
+          "pagehide",
+          onExit,
+          { once: true }
+        );
+
+        const s = await provider("start");
+
+        if (
+          !s?.livekit_url ||
+          !s.livekit_client_token ||
+          !s.ws_url
+        ) {
+
+          throw Error("Incomplete avatar session.");
+
+        }
+
+        room = new Room();
+
+        room.on(
+          RoomEvent.TrackSubscribed,
+          track => {
+
+            if (
+              !["video", "audio"].includes(track.kind)
+            ) return;
+
+            tracks.add(track);
+
+            track.attach(
+              track.kind === "video"
+                ? video
+                : audio
+            );
+
+          }
+        );
+
+        room.on(
+          RoomEvent.TrackUnsubscribed,
+          track => {
+
+            track.detach();
+
+            tracks.delete(track);
+
+          }
+        );
+
+        await room.connect(
+          s.livekit_url,
+          s.livekit_client_token
+        );
+
+        await connectSocket(s.ws_url);
+
+        if (typeof room.startAudio === "function") {
+
+          await room.startAudio().catch(() => {});
+
+        }
+
+      } catch (e) {
+
+        try {
+
+          await stop();
+
+        } catch {}
+
+        throw e;
+
+      } finally {
+
+        busy = false;
+
+      }
+
+    }
+
+    /* ELEVENLABS VOICE CONNECTION */
+
+    async function speak({ text } = {}) {
+
+      if (!ready || busy || pending) {
+
+        throw Error(
+          "Avatar is not ready or is busy."
+        );
+
+      }
+
+      if (
+        typeof text !== "string" ||
+        !text.trim() ||
+        text.length > 1500
+      ) {
+
+        throw Error("Provide 1–1500 characters.");
+
+      }
+
+      busy = true;
+
+      try {
+
+        const r = await request({
+
+          action: "speak",
+
+          text: text.trim(),
+
+          project,
+
+          school
+
+        });
+
+        const a = r?.audio;
+
+        if (
+          r?.success !== true ||
+          a?.encoding !== "base64" ||
+          a.format !== "pcm_s16le" ||
+          a.sampleRate !== 24000 ||
+          a.channels !== 1
+        ) {
+
+          throw Error(
+            r?.message ||
+            "Invalid speech audio."
+          );
+
+        }
+
+        const bytes = atob(a.data);
+
+        if (
+          !bytes.length ||
+          bytes.length % 2 ||
+          bytes.length > 2000000
+        ) {
+
+          throw Error("Invalid PCM length.");
+
+        }
+
+        const id = crypto.randomUUID();
+
+        await new Promise((resolve, reject) => {
+
+          pending = {
+
+            id,
+
+            resolve,
+
+            reject,
+
+            started: false,
+
+            timer: setTimeout(() => {
+
+              try {
+
+                send("agent.interrupt", {
+
+                  event_id: crypto.randomUUID()
+
+                });
+
+              } catch {}
+
+              finish(
+                Error("Avatar speech timed out.")
+              );
+
+            }, Math.ceil(bytes.length / 48) + 20000)
+
+          };
+
+          try {
+
+            for (
+              let i = 0;
+              i < bytes.length;
+              i += 48000
+            ) {
+
+              send("agent.speak", {
+
+                event_id: id,
+
+                audio: btoa(
+                  bytes.slice(i, i + 48000)
+                )
+
+              });
+
+            }
+
+            send("agent.speak_end", {
+
+              event_id: id
+
+            });
+
+          } catch (e) {
+
+            finish(e);
+
+          }
+
+        });
+
+      } finally {
+
+        busy = false;
+
+      }
+
+    }
+
+    return Object.freeze({
+
+      start,
+
+      speak,
+
+      stop
+
+    });
 
   }
 
-};
+  window.BSS1815_LIVE_AVATAR_ADAPTER =
+
+    Object.freeze({ create });
+
+})();
 
 /* =====================================================
-   END — PROF AVATAR PRIVATE ACCESS
-   BSS1815 PRO-MAX DMP
+   END — PROF AVATAR LIVE ADAPTER
    ===================================================== */
