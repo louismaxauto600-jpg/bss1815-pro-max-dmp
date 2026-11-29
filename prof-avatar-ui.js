@@ -1,16 +1,16 @@
-
-/* =========================================================
+/* =====================================================
    BSS1815 PRO-MAX DMP
    PROF AVATAR USER INTERFACE
-   FILE: prof-avatar-ui.js
-   VERSION: 1.1.0
-   ========================================================= */
+   VERSION: 1.2.0
+   ===================================================== */
 
 "use strict";
 
 (() => {
 
   const $ = id => document.getElementById(id);
+
+  /* CENTRAL PROJECT REGISTRY */
 
   const projects = Object.freeze({
 
@@ -30,7 +30,7 @@
 
   });
 
-  /* LANGUAGE SYSTEM */
+  /* MULTILINGUAL SYSTEM */
 
   const messages = {
 
@@ -132,8 +132,6 @@
 
   };
 
-  /* SESSION STATE */
-
   let transport = null;
 
   let mounted = false;
@@ -162,16 +160,13 @@
 
   let oldHidden = false;
 
-  let previous = new Map();
+  const previous = new Map();
 
   const lang = () =>
 
     Object.hasOwn(
-
       messages,
-
       document.documentElement.lang
-
     )
 
       ? document.documentElement.lang
@@ -214,7 +209,7 @@
 
   }
 
-  /* STATUS DISPLAY */
+  /* DISPLAY STATUS */
 
   function status(i, e) {
 
@@ -224,7 +219,7 @@
 
   }
 
-  /* BUTTON CONTROL */
+  /* BUTTONS AND PROJECT PROTECTION */
 
   function refresh() {
 
@@ -248,11 +243,27 @@
 
     const lock = active || busy;
 
-    for (const el of document.querySelectorAll(
+    const controls = document.querySelectorAll(
 
-      '#projectGrid button, #toolGrid button, [data-lang], #school, #provider, #aiAvatarPlay, #aiAvatarStop, #clearAI, #clearHistory, #aiHistory button, #sendAI, #retryAI, #aiPrompt'
+      "#projectGrid button, " +
 
-    )) {
+      "#toolGrid button, " +
+
+      "[data-lang], " +
+
+      "#school, #provider, " +
+
+      "#aiAvatarPlay, #aiAvatarStop, " +
+
+      "#clearAI, #clearHistory, " +
+
+      "#aiHistory button, " +
+
+      "#sendAI, #retryAI, #aiPrompt"
+
+    );
+
+    for (const el of controls) {
 
       const questionControl = [
 
@@ -286,7 +297,7 @@
 
   }
 
-  /* RESTORE ORIGINAL AVATAR */
+  /* RESTORE ORIGINAL PRESENTATION */
 
   function restore() {
 
@@ -306,7 +317,7 @@
 
   }
 
-  /* ACTIVATE LIVE PROF AVATAR */
+  /* ACTIVATE PROF AVATAR LIVE */
 
   async function start() {
 
@@ -418,7 +429,7 @@
 
   }
 
-  /* STUDENT AND CUSTOMER QUESTIONS */
+  /* ASK PROF AVATAR */
 
   async function ask(prompt) {
 
@@ -439,9 +450,7 @@
       if (
 
         Object.keys(now).some(
-
           k => now[k] !== session[k]
-
         )
 
       ) {
@@ -485,11 +494,8 @@
       });
 
       if (
-
         typeof result?.answer !== "string" ||
-
         !result.answer.trim()
-
       ) {
 
         throw Error("Empty AI response.");
@@ -507,6 +513,12 @@
       }
 
       lastPrompt = prompt.trim();
+
+      if ($("aiPrompt").value === prompt) {
+
+        $("aiPrompt").value = "";
+
+      }
 
       status(
 
@@ -532,7 +544,7 @@
 
   }
 
-  /* REPEAT RESPONSE */
+  /* REPEAT ANSWER */
 
   async function repeat() {
 
@@ -564,7 +576,7 @@
 
   }
 
-  /* BUTTON CREATION */
+  /* INTERFACE BUTTON FACTORY */
 
   function button(id, handler) {
 
@@ -580,7 +592,7 @@
 
   }
 
-  /* CENTRAL AI CENTER CONNECTION */
+  /* INSTALL LIVE USER INTERFACE */
 
   function mount() {
 
@@ -593,15 +605,10 @@
     const prompt = $("aiPrompt");
 
     if (
-
       !original ||
-
       !form ||
-
       !prompt ||
-
       !$("aiResponse")
-
     ) return;
 
     const panel = document.createElement("div");
@@ -652,6 +659,20 @@
 
     video.id = "profAvatarLiveVideo";
 
+    video.style.cssText =
+
+      "width:100%;" +
+
+      "max-height:560px;" +
+
+      "object-fit:contain;" +
+
+      "background:#000;" +
+
+      "border:1px solid #ff7900;" +
+
+      "border-radius:12px";
+
     video.hidden = true;
 
     video.muted = true;
@@ -660,11 +681,13 @@
 
     video.autoplay = true;
 
-    /* LIVE AUDIO */
+    /* LIVE VOICE */
 
     audio = document.createElement("audio");
 
     audio.id = "profAvatarLiveAudio";
+
+    audio.style.width = "100%";
 
     audio.hidden = true;
 
@@ -702,7 +725,7 @@
 
     );
 
-    /* EXISTING AI QUESTION FORM */
+    /* CONNECT EXISTING AI FORM */
 
     form.addEventListener("submit", e => {
 
@@ -720,8 +743,6 @@
 
     }, true);
 
-    /* RETRY QUESTION */
-
     $("retryAI")?.addEventListener("click", e => {
 
       if (!active && !busy) return;
@@ -738,7 +759,7 @@
 
     }, true);
 
-    /* IMMEDIATE TEXT RESPONSE */
+    /* DISPLAY AI RESPONSE */
 
     window.addEventListener(
 
@@ -747,13 +768,9 @@
       e => {
 
         if (
-
           active &&
-
           busy &&
-
           typeof e.detail?.answer === "string"
-
         ) {
 
           $("aiResponse").textContent =
@@ -797,13 +814,9 @@
     setTransport(request) {
 
       if (
-
         active ||
-
         busy ||
-
         typeof request !== "function"
-
       ) {
 
         throw Error("Invalid authorized transport.");
@@ -834,7 +847,7 @@
 
   });
 
-  /* INITIALIZATION */
+  /* AUTOMATIC INITIALIZATION */
 
   if (document.readyState === "loading") {
 
@@ -856,7 +869,7 @@
 
 })();
 
-/* =========================================================
-   END — BSS1815 PRO-MAX DMP
-   DEVAN DEVAN NÈT
-   ========================================================= */
+/* =====================================================
+   END — PROF AVATAR USER INTERFACE
+   BSS1815 PRO-MAX DMP
+   ===================================================== */
