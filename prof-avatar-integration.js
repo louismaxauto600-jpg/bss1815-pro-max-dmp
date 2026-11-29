@@ -1,10 +1,8 @@
-
-/* =========================================================
+/* =====================================================
    BSS1815 PRO-MAX DMP
    PROF AVATAR INTEGRATION
-   FILE: prof-avatar-integration.js
    VERSION: 1.1.0
-   ========================================================= */
+   ===================================================== */
 
 "use strict";
 
@@ -19,19 +17,18 @@
 
   let busy = false;
 
-  /* LIVEKIT SDK CONNECTION */
+  /* LIVEKIT SDK */
 
   function loadSDK() {
 
     if (
-
       window.LivekitClient?.Room &&
-
       window.LivekitClient?.RoomEvent
-
     ) {
 
-      return Promise.resolve(window.LivekitClient);
+      return Promise.resolve(
+        window.LivekitClient
+      );
 
     }
 
@@ -91,7 +88,7 @@
 
   }
 
-  /* ACTIVATE PROF AVATAR */
+  /* CONNECT AVATAR SYSTEM */
 
   async function start({
 
@@ -111,27 +108,31 @@
 
     if (active || busy) {
 
-      throw Error("Avatar session already active or busy.");
+      throw Error(
+        "Avatar session already active or busy."
+      );
 
     }
 
     if (
-
       typeof request !== "function" ||
-
       !video ||
-
       !audio
-
     ) {
 
-      throw Error("Authorized transport and live media required.");
+      throw Error(
+        "Authorized transport and live media required."
+      );
 
     }
 
-    const controller = window.BSS1815_PROF_AVATAR;
+    const controller =
 
-    const factory = window.BSS1815_LIVE_AVATAR_ADAPTER;
+      window.BSS1815_PROF_AVATAR;
+
+    const factory =
+
+      window.BSS1815_LIVE_AVATAR_ADAPTER;
 
     if (!controller || !factory) {
 
@@ -143,13 +144,7 @@
 
     try {
 
-      const {
-
-        Room,
-
-        RoomEvent
-
-      } = await loadSDK();
+      const { Room, RoomEvent } = await loadSDK();
 
       video.autoplay = true;
 
@@ -207,7 +202,7 @@
 
   }
 
-  /* CENTRAL AI QUESTIONS */
+  /* CENTRAL AI REQUEST */
 
   async function ask(input) {
 
@@ -226,11 +221,8 @@
     const prompt = options.prompt;
 
     if (
-
       typeof prompt !== "string" ||
-
       !prompt.trim()
-
     ) {
 
       throw Error("Enter a question.");
@@ -252,15 +244,11 @@
         language: active.language,
 
         ...(options.provider
-
           ? { provider: options.provider }
-
           : {}),
 
         ...(options.tool
-
           ? { tool: options.tool }
-
           : {}),
 
         speak: true
@@ -299,7 +287,7 @@
 
   }
 
-  /* STOP LIVE SESSION */
+  /* DISCONNECT */
 
   async function stop() {
 
@@ -347,11 +335,14 @@
 
         busy,
 
-        ...(active ? {
+        ...(active
 
-          controller: active.controller.getStatus()
+          ? {
+              controller:
+                active.controller.getStatus()
+            }
 
-        } : {})
+          : {})
 
       })
 
@@ -359,7 +350,6 @@
 
 })();
 
-/* =========================================================
-   END — BSS1815 PRO-MAX DMP
-   DEVAN DEVAN NÈT
-   ========================================================= */
+/* =====================================================
+   END — PROF AVATAR INTEGRATION
+   ===================================================== */
