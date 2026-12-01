@@ -197,14 +197,14 @@ section{padding:30px 8px}
 <h3 class="center">BSS1815 — NOU PAP JANM BLIYE.</h3>
 </section>
 
-<!-- HISTORY MUSIC - KOD MIZIK LA ISIT LA : istwapap-janm-ka-efase.mp3 -->
+<!-- HISTORY MUSIC - KOD MIZIK LA : istwa-pap-janm-ka-efase.mp3 -->
 <section id="history">
 <h2 data-t="ISTWA PA JANM EFASE|HISTORY IS NEVER ERASED|L’HISTOIRE NE S’EFFACE JAMAIS"></h2>
 <div class="panel">
 <h3>🎵 ISTWA PAP JANM KA EFASE 🎵</h3>
 <p>BRIYANT SOLÈY SIGNO 1815</p>
-<audio id="istwa-audio" src="./istwapap-janm-ka-efase.mp3" controls preload="metadata">
-<source src="./istwapap-janm-ka-efase.mp3" type="audio/mpeg">
+<audio id="istwa-audio" src="./istwa-pap-janm-ka-efase.mp3" controls preload="metadata">
+<source src="./istwa-pap-janm-ka-efase.mp3" type="audio/mpeg">
 Navigatè w la pa sipòte odyo.
 </audio>
 <p id="musicStatus" role="status"></p>
@@ -422,7 +422,7 @@ const socials=[
 ['Instagram','instagram','E4405F','https://www.instagram.com/lebaron072/'],
 ['Telegram','telegram','26A5E4','https://t.me/bss1815dmp'],
 ['YouTube','youtube','FF0033','https://www.youtube.com/@BSS1815PROMAXDMP'],
-['【entity-Spotify¦canonical_name=Spotify】','【entity-spotify¦canonical_name=Spotify】','1ED760','https://open.spotify.com/user/31tjmtdar45qgcpjpiwps5rqrici'],
+[' Spotify',' spotify','1ED760','https://open.spotify.com/user/31tjmtdar45qgcpjpiwps5rqrici'],
 ['X / Twitter','x','AAAAAA','https://x.com/w05g2m'],
 ['Truth Social','truthsocial','7866FF','https://truthsocial.com/@briyant_soley_1815'],
 ['LinkedIn','linkedin','0A66C2','https://www.linkedin.com/in/maximax-multi-services-075ba2314']
@@ -471,10 +471,10 @@ $('memorial-grid').append(card);
 img.src=paths[0];
 });
 
-/* FOUR TEAMS + SUPER FANCLUB */
+/* FOUR TEAMS - MIAMI AN AKSYON : max-louis-le-baron.mp4 */
 
 const teams=[
-['MIAMI AN AKSYON',['miami-an-aksyon.mp4','max-louis-le-ebaron.mp4','miami-an-aksyon2.mp4','la-difference.mp4']],
+['MIAMI AN AKSYON',['max-louis-le-baron.mp4','miami-an-aksyon.mp4','miami-an-aksyon2.mp4','la-difference.mp4']],
 ['TEAM SAN PRESYON',['teamsanpresyon.jpeg','team-san-presyon.jpg','team-sanpresyon.jpg']],
 ['TEAM ANGRENAY',['team-angrenay.jpg']],
 ['TEAM BACKUP',['team-backup-2.jpg','team-backup.jpg']],
@@ -521,7 +521,7 @@ $('teamMedia').querySelectorAll('video').forEach(v=>v.pause());
 $('teamMedia').replaceChildren();
 });
 
-/* HISTORY MUSIC - KOD LA : istwapap-janm-ka-efase.mp3 - PA TOUCHE, LI DEJA NAN <audio> ANWO A */
+/* HISTORY MUSIC - KOD LA : istwa-pap-janm-ka-efase.mp3 - LI DEJA NAN <audio> ANWO A */
 const music=$('istwa-audio');
 music.addEventListener('error',()=>{
 $('musicStatus').dataset.t='Mizik la pa chaje.|Audio unavailable.|Audio indisponible.';
