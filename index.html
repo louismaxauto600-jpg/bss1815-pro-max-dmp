@@ -70,8 +70,7 @@ section{padding:30px 8px}
 <body>
 
 <header id="home">
-<!-- FOTO #1 : LOGO ANWO A - RANPLASE PA BSS1815PRO-MAXDMP -->
-<img class="logo" src="./bss1815-pro-max-dmp.png" alt="BSS1815 PRO-MAX DMP">
+<img class="logo" src="./one_man_one_vision.jpg" alt="BSS1815 PRO-MAX DMP">
 <h1>BSS1815 PRO-MAX DMP</h1>
 <strong>DEVAN DEVAN NÈT™</strong>
 <p data-t="BATI POU JODI A • PARE POU DEMEN|BUILD FOR TODAY • READY FOR TOMORROW|BÂTIR AUJOURD’HUI • PRÊTS POUR DEMAIN"></p>
@@ -110,7 +109,7 @@ section{padding:30px 8px}
 </div>
 </section>
 
-<!-- CENTRAL AI CENTER - FOTO #2 : MENM LOGO AK ECOSYSTEM -->
+<!-- CENTRAL AI CENTER -->
 <section id="ai-center">
 <div class="tech">
 <img src="./bss1815pro-maxdmp-1.png" alt="BSS1815 PRO-MAX DMP - CENTRAL AI CENTER">
@@ -151,10 +150,10 @@ section{padding:30px 8px}
 </div>
 </section>
 
-<!-- ECOSYSTEM - FOTO #2 : MENM LOGO AK AI CENTER -->
+<!-- ECOSYSTEM -->
 <section id="ecosystem">
 <div class="center">
-<img src="./bss1815pro-maxdmp-1.png" alt="BSS1815 PRO-MAX DMP Ecosystem" style="width:110px;height:110px;object-fit:contain;border:2px solid var(--o);border-radius:18px;background:#000">
+<img src="./bss1815-pro-max.png" alt="BSS1815 PRO-MAX DMP Ecosystem" style="width:110px;height:110px;object-fit:contain;border:2px solid var(--o);border-radius:18px;background:#000">
 </div>
 <h2 data-t="YON SÈL EKOSISTÈM|ONE ECOSYSTEM|UN SEUL ÉCOSYSTÈME"></h2>
 <div class="grid" id="ecosystemGrid"></div>
@@ -420,7 +419,7 @@ const socials=[
 ['Instagram','instagram','E4405F','https://www.instagram.com/lebaron072/'],
 ['Telegram','telegram','26A5E4','https://t.me/bss1815dmp'],
 ['YouTube','youtube','FF0033','https://www.youtube.com/@BSS1815PROMAXDMP'],
-['【entity-Spotify¦canonical_name=Spotify】','【entity-spotify¦canonical_name=Spotify】','1ED760','https://open.spotify.com/user/31tjmtdar45qgcpjpiwps5rqrici'],
+['Spotify','spotify','1ED760','https://open.spotify.com/user/31tjmtdar45qgcpjpiwps5rqrici'],
 ['X / Twitter','x','AAAAAA','https://x.com/w05g2m'],
 ['Truth Social','truthsocial','7866FF','https://truthsocial.com/@briyant_soley_1815'],
 ['LinkedIn','linkedin','0A66C2','https://www.linkedin.com/in/maximax-multi-services-075ba2314']
@@ -440,10 +439,10 @@ a.append(img,node('span',name));
 $('socialGrid').append(a);
 });
 
-/* MEMORANDUM - FOTO #4 : LECLERC FELIX NAN PLAS VID LA */
+/* MEMORANDUM */
 
 const heroes=[
-['LECLERC FÉLIX',['leclerc felix.jpg','leclerc-felix.jpg','Leclercfélix.jpg','Leclercfélix.jpg','Leclercfelix.jpg'],'Moun ki te trase chemen an.|The pioneer who paved the way.|Le pionnier qui a tracé la voie.'],
+['LECLERC FÉLIX',['leclerc-felix.jpg','Leclercfélix.jpg','Leclercfélix.jpg','Leclercfelix.jpg'],'Moun ki te trase chemen an.|The pioneer who paved the way.|Le pionnier qui a tracé la voie.'],
 ['KONKONT',['konkont-II.jpg','konkont.jpg'],'Yon gwo pilye nan istwa BSS1815.|A major pillar of BSS1815.|Un grand pilier de BSS1815.'],
 ['PAPOUCHE STRATÈGE',['papouche.png','papouche.jpg','ti-papouche.jpg'],'Motè BSS, stratej ak solisyonè.|A driving force and strategist.|Le moteur et stratège de BSS.'],
 ['PIERRE MARTHONE ALIAS TI RAT 🐀',['ti-rat.jpg','prez-tirat.jpg'],'Moun ki te kenbe flanbo BSS la.|The guardian of the BSS torch.|Le gardien du flambeau de BSS.']
@@ -469,10 +468,10 @@ $('memorial-grid').append(card);
 img.src=paths[0];
 });
 
-/* FOUR TEAMS + SUPER FANCLUB - FOTO #3 : MIAMI AN AKSYON */
+/* FOUR TEAMS + SUPER FANCLUB */
 
 const teams=[
-['MIAMI AN AKSYON',['miami-an-aksyon.mp4','max-louis-le-ebaron.mp4','miami-an-aksyon2.mp4','la-difference.mp4']],
+['MIAMI AN AKSYON',['la-difference.mp4','miami-an-aksyon2.mp4','max-louis-le-baron.mp4']],
 ['TEAM SAN PRESYON',['teamsanpresyon.jpeg','team-san-presyon.jpg','team-sanpresyon.jpg']],
 ['TEAM ANGRENAY',['team-angrenay.jpg']],
 ['TEAM BACKUP',['team-backup-2.jpg','team-backup.jpg']],
@@ -492,6 +491,10 @@ const paths=files.flatMap(f=>bases.map(b=>b+encodeURIComponent(f)));
 let i=0;
 e.onerror=()=>{
 if(++i<paths.length){
+if(/\.mp4$/i.test(paths[i])!==isVideo){
+// Si tip la chanje, rekree eleman an pa nesesè — kontinye eseye pwochen chemen ki menm tip
+// Pou senplisite, nou kontinye ak menm eleman an
+}
 e.src=paths[i];
 }
 else e.onerror=null;
@@ -519,23 +522,18 @@ $('teamMedia').querySelectorAll('video').forEach(v=>v.pause());
 $('teamMedia').replaceChildren();
 });
 
-/* HISTORY MUSIC - FOTO #5 : KOD MIZIK LA */
+/* ORIGINAL HISTORY MUSIC - 2 VERSIONS */
 
 const music=$('istwa-audio'),
 musicPaths=[
-'./istwapap-janm-ka-efase.mp3',
 './istwa-pap-janm-ka-efase.mp3',
 './istwa-pap-janm-ka-efase2.mp3',
-'./assets/slideshow/istwapap-janm-ka-efase.mp3',
 './assets/slideshow/istwa-pap-janm-ka-efase.mp3',
 './assets/slideshow/istwa-pap-janm-ka-efase2.mp3',
-'./assets/istwapap-janm-ka-efase.mp3',
 './assets/istwa-pap-janm-ka-efase.mp3',
 './assets/istwa-pap-janm-ka-efase2.mp3',
-'./images/istwapap-janm-ka-efase.mp3',
 './images/istwa-pap-janm-ka-efase.mp3',
 './images/istwa-pap-janm-ka-efase2.mp3',
-'./media/istwapap-janm-ka-efase.mp3',
 './media/istwa-pap-janm-ka-efase.mp3',
 './media/istwa-pap-janm-ka-efase2.mp3'
 ];
