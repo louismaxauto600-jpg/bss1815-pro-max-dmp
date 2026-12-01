@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ht" translate="no">
 <head>
@@ -53,6 +52,7 @@ audio{width:100%;color-scheme:dark}
 .symbol{font-size:36px;display:block;margin:0 auto 8px}
 .tech{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap}
 .tech svg{width:120px;height:120px;filter:drop-shadow(0 0 9px #ff7900)}
+.tech img{width:120px;height:120px;object-fit:contain;border:2px solid var(--o);border-radius:18px;background:#000}
 dialog{width:min(92%,680px);max-height:90vh;overflow:auto;background:#100700;color:var(--a);border:2px solid var(--o);border-radius:14px;text-align:center}
 dialog::backdrop{background:#000d}
 dialog img,dialog video{max-width:100%;max-height:60vh;object-fit:contain}
@@ -70,7 +70,8 @@ section{padding:30px 8px}
 <body>
 
 <header id="home">
-<img class="logo" src="./bss1815-logo.png" alt="BSS1815 PRO-MAX DMP">
+<!-- FOTO #1 : LOGO ANWO A - RANPLASE PA BSS1815PRO-MAXDMP -->
+<img class="logo" src="./bss1815-pro-max-dmp.png" alt="BSS1815 PRO-MAX DMP">
 <h1>BSS1815 PRO-MAX DMP</h1>
 <strong>DEVAN DEVAN NÈT™</strong>
 <p data-t="BATI POU JODI A • PARE POU DEMEN|BUILD FOR TODAY • READY FOR TOMORROW|BÂTIR AUJOURD’HUI • PRÊTS POUR DEMAIN"></p>
@@ -100,7 +101,7 @@ section{padding:30px 8px}
 <section id="customer-service" class="center">
 <h2>PROF AVATAR + CUSTOMER SERVICE</h2>
 <p data-t="Asistans ak oryantasyon pou vizitè yo.|Assistance and guidance for visitors.|Assistance et orientation des visiteurs."></p>
-<video id="aiProfAvatar" class="avatar" src="./promax-dmp.mp4" controls playsinline preload="metadata"></video>
+<video id="aiProfAvatar" class="avatar" src="./prof-avatar-cust.mp4" controls playsinline preload="metadata"></video>
 <p data-t="VIDEYO PREZANTASYON|INTRODUCTION VIDEO|VIDÉO DE PRÉSENTATION"></p>
 <p id="liveStatus" role="status"></p>
 <div class="actions">
@@ -109,17 +110,10 @@ section{padding:30px 8px}
 </div>
 </section>
 
-<!-- CENTRAL AI CENTER -->
+<!-- CENTRAL AI CENTER - FOTO #2 : MENM LOGO AK ECOSYSTEM -->
 <section id="ai-center">
 <div class="tech">
-<svg viewBox="0 0 120 120" role="img" aria-label="AI">
-<circle cx="60" cy="60" r="56" fill="#100700" stroke="#ff7900" stroke-width="3"/>
-<path d="M60 17v14M30 42h-8v28h8M90 42h8v28h-8" fill="none" stroke="#ff7900" stroke-width="5"/>
-<rect x="31" y="31" width="58" height="55" rx="16" fill="#281000" stroke="#ffac57" stroke-width="3"/>
-<circle cx="46" cy="51" r="7" fill="#ff7900"/>
-<circle cx="74" cy="51" r="7" fill="#ff7900"/>
-<path d="M45 71h30M48 87v14h24V87" stroke="#ffac57" stroke-width="4" fill="none"/>
-</svg>
+<img src="./bss1815pro-maxdmp-1.png" alt="BSS1815 PRO-MAX DMP - CENTRAL AI CENTER">
 <h2>BSS1815 PRO-MAX DMP — CENTRAL AI CENTER</h2>
 </div>
 <p class="intro" data-t="YON SÈL AI CENTER • API SANTRAL|ONE AI CENTER • CENTRAL API|UN SEUL CENTRE IA • API CENTRALE"></p>
@@ -157,24 +151,10 @@ section{padding:30px 8px}
 </div>
 </section>
 
-<!-- ECOSYSTEM -->
+<!-- ECOSYSTEM - FOTO #2 : MENM LOGO AK AI CENTER -->
 <section id="ecosystem">
 <div class="center">
-<svg viewBox="0 0 120 120" width="110" height="110" role="img" aria-label="AI ecosystem">
-<circle cx="60" cy="60" r="56" fill="#100700" stroke="#ff7900" stroke-width="2"/>
-<g fill="none" stroke="#ff7900" stroke-width="3">
-<path d="M60 60V16M60 60L103 45M60 60L87 99M60 60L33 99M60 60L17 45"/>
-<circle cx="60" cy="16" r="8"/>
-<circle cx="103" cy="45" r="8"/>
-<circle cx="87" cy="99" r="8"/>
-<circle cx="33" cy="99" r="8"/>
-<circle cx="17" cy="45" r="8"/>
-</g>
-<rect x="40" y="39" width="40" height="42" rx="10" fill="#281000" stroke="#ffac57" stroke-width="3"/>
-<circle cx="51" cy="54" r="4" fill="#ff7900"/>
-<circle cx="69" cy="54" r="4" fill="#ff7900"/>
-<path d="M50 68h20" stroke="#ffac57" stroke-width="3"/>
-</svg>
+<img src="./bss1815pro-maxdmp-1.png" alt="BSS1815 PRO-MAX DMP Ecosystem" style="width:110px;height:110px;object-fit:contain;border:2px solid var(--o);border-radius:18px;background:#000">
 </div>
 <h2 data-t="YON SÈL EKOSISTÈM|ONE ECOSYSTEM|UN SEUL ÉCOSYSTÈME"></h2>
 <div class="grid" id="ecosystemGrid"></div>
@@ -382,7 +362,7 @@ navigation.forEach(([url,name])=>$('nav').append(link(url,name)));
 /* ECOSYSTEM */
 
 const ecosystem=[
-['🏛️ BRIYANT SOLÈY SIGNO 1815','Manm, dirijan, mizisyen, fanatik ak eritaj.|Members, leaders, musicians, fans and heritage.|Membres, dirigeants, musiciens, fans et patrimoine.','#community'],
+['🏛 BRIYANT SOLÈY SIGNO 1815','Manm, dirijan, mizisyen, fanatik ak eritaj.|Members, leaders, musicians, fans and heritage.|Membres, dirigeants, musiciens, fans et patrimoine.','#community'],
 ['📻 PRO-MAX FM 106.5 FM','Radyo LIVE, nouvèl, mizik, podcast ak medya.|Live radio, news, music, podcasts and media.|Radio en direct, actualités, musique, podcasts et médias.','https://pro-maxfm.com/'],
 ['💼 MAXIMAX MULTI SERVICES','Imigrasyon ak sèvis pwofesyonèl.|Immigration and professional services.|Immigration et services professionnels.','#maximax'],
 ['🎓 PRO-MAX ACADÉMIE','Fòmasyon, teknoloji, AI ak sètifikasyon.|Education, technology, AI and certification.|Formation, technologie, IA et certification.','#academy'],
@@ -415,7 +395,7 @@ const modules=[
 ['🤝 DONATION CENTER','donations'],
 ['📋 ATTENDANCE','attendance'],
 ['🎓 CERTIFICATE CENTER','certificates'],
-['🗳️ ELECTION MANAGER','elections'],
+['🗳 ELECTION MANAGER','elections'],
 ['🙋 VOLUNTEER CENTER','volunteer'],
 ['🔔 NOTIFICATIONS','notifications'],
 ['📡 LIVE STREAMING','live-streaming'],
@@ -440,7 +420,7 @@ const socials=[
 ['Instagram','instagram','E4405F','https://www.instagram.com/lebaron072/'],
 ['Telegram','telegram','26A5E4','https://t.me/bss1815dmp'],
 ['YouTube','youtube','FF0033','https://www.youtube.com/@BSS1815PROMAXDMP'],
-['Spotify','spotify','1ED760','https://open.spotify.com/user/31tjmtdar45qgcpjpiwps5rqrici'],
+['【entity-Spotify¦canonical_name=Spotify】','【entity-spotify¦canonical_name=Spotify】','1ED760','https://open.spotify.com/user/31tjmtdar45qgcpjpiwps5rqrici'],
 ['X / Twitter','x','AAAAAA','https://x.com/w05g2m'],
 ['Truth Social','truthsocial','7866FF','https://truthsocial.com/@briyant_soley_1815'],
 ['LinkedIn','linkedin','0A66C2','https://www.linkedin.com/in/maximax-multi-services-075ba2314']
@@ -460,10 +440,10 @@ a.append(img,node('span',name));
 $('socialGrid').append(a);
 });
 
-/* MEMORANDUM */
+/* MEMORANDUM - FOTO #4 : LECLERC FELIX NAN PLAS VID LA */
 
 const heroes=[
-['LECLERC FÉLIX',['Leclercfélix.jpg','Leclercfélix.jpg','Leclercfelix.jpg'],'Moun ki te trase chemen an.|The pioneer who paved the way.|Le pionnier qui a tracé la voie.'],
+['LECLERC FÉLIX',['leclerc felix.jpg','leclerc-felix.jpg','Leclercfélix.jpg','Leclercfélix.jpg','Leclercfelix.jpg'],'Moun ki te trase chemen an.|The pioneer who paved the way.|Le pionnier qui a tracé la voie.'],
 ['KONKONT',['konkont-II.jpg','konkont.jpg'],'Yon gwo pilye nan istwa BSS1815.|A major pillar of BSS1815.|Un grand pilier de BSS1815.'],
 ['PAPOUCHE STRATÈGE',['papouche.png','papouche.jpg','ti-papouche.jpg'],'Motè BSS, stratej ak solisyonè.|A driving force and strategist.|Le moteur et stratège de BSS.'],
 ['PIERRE MARTHONE ALIAS TI RAT 🐀',['ti-rat.jpg','prez-tirat.jpg'],'Moun ki te kenbe flanbo BSS la.|The guardian of the BSS torch.|Le gardien du flambeau de BSS.']
@@ -489,10 +469,10 @@ $('memorial-grid').append(card);
 img.src=paths[0];
 });
 
-/* FOUR TEAMS + SUPER FANCLUB */
+/* FOUR TEAMS + SUPER FANCLUB - FOTO #3 : MIAMI AN AKSYON */
 
 const teams=[
-['MIAMI AN AKSYON',['la-difference.mp4']],
+['MIAMI AN AKSYON',['miami-an-aksyon.mp4','max-louis-le-ebaron.mp4','miami-an-aksyon2.mp4','la-difference.mp4']],
 ['TEAM SAN PRESYON',['teamsanpresyon.jpeg','team-san-presyon.jpg','team-sanpresyon.jpg']],
 ['TEAM ANGRENAY',['team-angrenay.jpg']],
 ['TEAM BACKUP',['team-backup-2.jpg','team-backup.jpg']],
@@ -500,17 +480,20 @@ const teams=[
 ];
 
 function teamMedia(name,files){
-const e=node(/\.mp4$/i.test(files[0])?'video':'img');
+const firstFile=files[0];
+const isVideo=/\.mp4$/i.test(firstFile);
+const e=node(isVideo?'video':'img');
 if(e.tagName==='VIDEO'){
 e.controls=true;
 e.playsInline=true;
 e.preload='metadata';
 }else e.alt=name;
-
 const paths=files.flatMap(f=>bases.map(b=>b+encodeURIComponent(f)));
 let i=0;
 e.onerror=()=>{
-if(++i<paths.length)e.src=paths[i];
+if(++i<paths.length){
+e.src=paths[i];
+}
 else e.onerror=null;
 };
 e.src=paths[0];
@@ -536,10 +519,26 @@ $('teamMedia').querySelectorAll('video').forEach(v=>v.pause());
 $('teamMedia').replaceChildren();
 });
 
-/* ORIGINAL HISTORY MUSIC */
+/* HISTORY MUSIC - FOTO #5 : KOD MIZIK LA */
 
 const music=$('istwa-audio'),
-musicPaths=bases.map(b=>b+'istwa-pap-janm-ka-efase2.mp3');
+musicPaths=[
+'./istwapap-janm-ka-efase.mp3',
+'./istwa-pap-janm-ka-efase.mp3',
+'./istwa-pap-janm-ka-efase2.mp3',
+'./assets/slideshow/istwapap-janm-ka-efase.mp3',
+'./assets/slideshow/istwa-pap-janm-ka-efase.mp3',
+'./assets/slideshow/istwa-pap-janm-ka-efase2.mp3',
+'./assets/istwapap-janm-ka-efase.mp3',
+'./assets/istwa-pap-janm-ka-efase.mp3',
+'./assets/istwa-pap-janm-ka-efase2.mp3',
+'./images/istwapap-janm-ka-efase.mp3',
+'./images/istwa-pap-janm-ka-efase.mp3',
+'./images/istwa-pap-janm-ka-efase2.mp3',
+'./media/istwapap-janm-ka-efase.mp3',
+'./media/istwa-pap-janm-ka-efase.mp3',
+'./media/istwa-pap-janm-ka-efase2.mp3'
+];
 
 let mi=0;
 music.addEventListener('error',()=>{
@@ -553,7 +552,7 @@ $('musicStatus').textContent=t($('musicStatus').dataset.t);
 });
 music.src=musicPaths[0];
 
-/* ORIGINAL 212 COMMUNITY MEDIA */
+/* ORIGINAL 212 COMMUNITY MEDIA - SLIDESHOW PA TOUCHE */
 
 const slides=`
 bss.jpg maa.jpg max.jpg alèt.jpg andy.jpg dèdè.jpg maxl.jpg ralph.jpg cols1.jpg nadou.jpg
