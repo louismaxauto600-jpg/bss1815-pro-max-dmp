@@ -70,7 +70,6 @@ section{padding:30px 8px}
 <body>
 
 <header id="home">
-<!-- FOTO #1 : LOGO ANWO A - RANPLASE PA BSS1815PRO-MAXDMP -->
 <img class="logo" src="./bss1815-pro-max-dmp.png" alt="BSS1815 PRO-MAX DMP">
 <h1>BSS1815 PRO-MAX DMP</h1>
 <strong>DEVAN DEVAN NÈT™</strong>
@@ -110,7 +109,7 @@ section{padding:30px 8px}
 </div>
 </section>
 
-<!-- CENTRAL AI CENTER - FOTO #2 : MENM LOGO AK ECOSYSTEM -->
+<!-- CENTRAL AI CENTER -->
 <section id="ai-center">
 <div class="tech">
 <img src="./bss1815pro-maxdmp-1.png" alt="BSS1815 PRO-MAX DMP - CENTRAL AI CENTER">
@@ -151,7 +150,7 @@ section{padding:30px 8px}
 </div>
 </section>
 
-<!-- ECOSYSTEM - FOTO #2 : MENM LOGO AK AI CENTER -->
+<!-- ECOSYSTEM -->
 <section id="ecosystem">
 <div class="center">
 <img src="./bss1815pro-maxdmp-1.png" alt="BSS1815 PRO-MAX DMP Ecosystem" style="width:110px;height:110px;object-fit:contain;border:2px solid var(--o);border-radius:18px;background:#000">
@@ -198,13 +197,16 @@ section{padding:30px 8px}
 <h3 class="center">BSS1815 — NOU PAP JANM BLIYE.</h3>
 </section>
 
-<!-- HISTORY MUSIC -->
+<!-- HISTORY MUSIC - KOD MIZIK LA ISIT LA : istwapap-janm-ka-efase.mp3 -->
 <section id="history">
 <h2 data-t="ISTWA PA JANM EFASE|HISTORY IS NEVER ERASED|L’HISTOIRE NE S’EFFACE JAMAIS"></h2>
 <div class="panel">
 <h3>🎵 ISTWA PAP JANM KA EFASE 🎵</h3>
 <p>BRIYANT SOLÈY SIGNO 1815</p>
-<audio id="istwa-audio" controls preload="metadata"></audio>
+<audio id="istwa-audio" src="./istwapap-janm-ka-efase.mp3" controls preload="metadata">
+<source src="./istwapap-janm-ka-efase.mp3" type="audio/mpeg">
+Navigatè w la pa sipòte odyo.
+</audio>
 <p id="musicStatus" role="status"></p>
 </div>
 </section>
@@ -440,7 +442,7 @@ a.append(img,node('span',name));
 $('socialGrid').append(a);
 });
 
-/* MEMORANDUM - FOTO #4 : LECLERC FELIX NAN PLAS VID LA */
+/* MEMORANDUM */
 
 const heroes=[
 ['LECLERC FÉLIX',['leclerc felix.jpg','leclerc-felix.jpg','Leclercfélix.jpg','Leclercfélix.jpg','Leclercfelix.jpg'],'Moun ki te trase chemen an.|The pioneer who paved the way.|Le pionnier qui a tracé la voie.'],
@@ -469,7 +471,7 @@ $('memorial-grid').append(card);
 img.src=paths[0];
 });
 
-/* FOUR TEAMS + SUPER FANCLUB - FOTO #3 : MIAMI AN AKSYON */
+/* FOUR TEAMS + SUPER FANCLUB */
 
 const teams=[
 ['MIAMI AN AKSYON',['miami-an-aksyon.mp4','max-louis-le-ebaron.mp4','miami-an-aksyon2.mp4','la-difference.mp4']],
@@ -519,38 +521,12 @@ $('teamMedia').querySelectorAll('video').forEach(v=>v.pause());
 $('teamMedia').replaceChildren();
 });
 
-/* HISTORY MUSIC - FOTO #5 : KOD MIZIK LA */
-
-const music=$('istwa-audio'),
-musicPaths=[
-'./istwapap-janm-ka-efase.mp3',
-'./istwa-pap-janm-ka-efase.mp3',
-'./istwa-pap-janm-ka-efase2.mp3',
-'./assets/slideshow/istwapap-janm-ka-efase.mp3',
-'./assets/slideshow/istwa-pap-janm-ka-efase.mp3',
-'./assets/slideshow/istwa-pap-janm-ka-efase2.mp3',
-'./assets/istwapap-janm-ka-efase.mp3',
-'./assets/istwa-pap-janm-ka-efase.mp3',
-'./assets/istwa-pap-janm-ka-efase2.mp3',
-'./images/istwapap-janm-ka-efase.mp3',
-'./images/istwa-pap-janm-ka-efase.mp3',
-'./images/istwa-pap-janm-ka-efase2.mp3',
-'./media/istwapap-janm-ka-efase.mp3',
-'./media/istwa-pap-janm-ka-efase.mp3',
-'./media/istwa-pap-janm-ka-efase2.mp3'
-];
-
-let mi=0;
+/* HISTORY MUSIC - KOD LA : istwapap-janm-ka-efase.mp3 - PA TOUCHE, LI DEJA NAN <audio> ANWO A */
+const music=$('istwa-audio');
 music.addEventListener('error',()=>{
-if(++mi<musicPaths.length){
-music.src=musicPaths[mi];
-music.load();
-}else{
 $('musicStatus').dataset.t='Mizik la pa chaje.|Audio unavailable.|Audio indisponible.';
 $('musicStatus').textContent=t($('musicStatus').dataset.t);
-}
 });
-music.src=musicPaths[0];
 
 /* ORIGINAL 212 COMMUNITY MEDIA - SLIDESHOW PA TOUCHE */
 
