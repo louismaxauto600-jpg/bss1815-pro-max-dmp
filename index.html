@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ht" translate="no">
 <head>
@@ -6,7 +7,6 @@
 <meta name="theme-color" content="#000000">
 <meta name="google" content="notranslate">
 <title>BSS1815 PRO-MAX DMP</title>
-
 <style>
 :root{--o:#ff7900;--a:#ffac57;--b:#763700}
 *{box-sizing:border-box}
@@ -20,7 +20,7 @@ p{line-height:1.6}
 nav,.actions,.lang{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
 button,.btn,nav a{font:bold 15px Arial;padding:12px 16px;color:var(--o);background:#100700;border:1px solid var(--o);border-radius:10px;cursor:pointer;display:inline-block}
 button:hover,.btn:hover,nav a:hover,button[aria-pressed=true]{background:var(--o);color:#000}
-button:disabled{opacity:.55;cursor:not-allowed}
+button:disabled{opacity:.55;cursor:wait}
 main{max-width:1250px;margin:auto;padding:15px}
 section{padding:40px 12px;border-bottom:1px solid var(--b)}
 .center,.intro{text-align:center}
@@ -41,7 +41,7 @@ select{background:#100700;color:var(--a);border:1px solid var(--o);padding:10px;
 .gallery{max-width:1000px;margin:auto;text-align:center}
 .tribute img,.team img,.team video{width:100%;aspect-ratio:3/4;object-fit:contain;border:1px solid var(--o);border-radius:12px;background:#000}
 audio{width:100%;color-scheme:dark}
-.radio{border:2px solid var(--o);border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#281000,#000);text-align:center;padding:22px}
+.radio{border:2px solid var(--o);border-radius:18px;overflow:hidden;background:#000;text-align:center;padding:22px}
 .radio iframe{display:block;width:min(100%,700px);height:145px;border:0;margin:18px auto;background:#000}
 .radio img{width:min(100%,320px);max-height:240px;object-fit:contain}
 .social{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
@@ -67,7 +67,6 @@ section{padding:30px 8px}
 }
 </style>
 </head>
-
 <body>
 
 <header id="home">
@@ -86,6 +85,7 @@ section{padding:30px 8px}
 
 <main>
 
+<!-- HERO -->
 <section class="center">
 <h2 data-t="YON SÈL PLATFÒM • YON SÈL VIZYON|ONE PLATFORM • ONE VISION|UNE PLATEFORME • UNE VISION"></h2>
 <video class="avatar" src="./bati-pou-jodi-a.mp4" autoplay muted loop playsinline controls></video>
@@ -97,7 +97,6 @@ section{padding:30px 8px}
 </section>
 
 <!-- PROF AVATAR + CUSTOMER SERVICE -->
-
 <section id="customer-service" class="center">
 <h2>PROF AVATAR + CUSTOMER SERVICE</h2>
 <p data-t="Asistans ak oryantasyon pou vizitè yo.|Assistance and guidance for visitors.|Assistance et orientation des visiteurs."></p>
@@ -111,7 +110,6 @@ section{padding:30px 8px}
 </section>
 
 <!-- CENTRAL AI CENTER -->
-
 <section id="ai-center">
 <div class="tech">
 <svg viewBox="0 0 120 120" role="img" aria-label="AI">
@@ -124,14 +122,11 @@ section{padding:30px 8px}
 </svg>
 <h2>BSS1815 PRO-MAX DMP — CENTRAL AI CENTER</h2>
 </div>
-
 <p class="intro" data-t="YON SÈL AI CENTER • API SANTRAL|ONE AI CENTER • CENTRAL API|UN SEUL CENTRE IA • API CENTRALE"></p>
-
 <div class="panel">
 <div id="projectGrid" class="actions"></div>
 <h3 id="projectName">BSS1815 PRO-MAX DMP</h3>
 <span id="activeProject" hidden>BSS1815 COMMUNITY</span>
-
 <div id="ecolesAcademie" hidden>
 <label for="school" data-t="LEKÒL|SCHOOL|ÉCOLE"></label>
 <select id="school">
@@ -142,36 +137,27 @@ section{padding:30px 8px}
 <option>Beat Maker AI School</option>
 </select>
 </div>
-
-<p>
-<label for="provider">AI:</label>
+<p><label for="provider">AI:</label>
 <select id="provider">
 <option value="openai">OPENAI</option>
 <option value="gemini">GEMINI</option>
 <option value="professor">AI PROFESSOR</option>
-</select>
-</p>
-
+</select></p>
 <div class="actions">
 <a href="#customer-service" class="btn">PROF AVATAR LIVE</a>
 <a id="fullAI" href="./ai-center.html" class="btn">CENTRAL AI CENTER</a>
 </div>
-
 <div id="aiResponse" class="chat" role="log" aria-live="polite"></div>
-
 <form id="centralAIForm" class="entry">
 <input id="aiPrompt" maxlength="8000" required>
 <button id="sendAI" type="submit" data-t="VOYE ▶|SEND ▶|ENVOYER ▶"></button>
 </form>
-
 <button id="clearAI" style="margin-top:12px" data-t="EFASE CHAT|CLEAR CHAT|EFFACER LA CONVERSATION"></button>
-
 <p>DEVAN DEVAN NÈT™ — ONE MAN • ONE VISION</p>
 </div>
 </section>
 
 <!-- ECOSYSTEM -->
-
 <section id="ecosystem">
 <div class="center">
 <svg viewBox="0 0 120 120" width="110" height="110" role="img" aria-label="AI ecosystem">
@@ -194,23 +180,18 @@ section{padding:30px 8px}
 <div class="grid" id="ecosystemGrid"></div>
 </section>
 
-<!-- 22 MODULES -->
-
+<!-- MODULES -->
 <section id="modules">
 <h2 data-t="MODIL PRENSIPAL YO|MAIN MODULES|MODULES PRINCIPAUX"></h2>
 <div class="grid" id="modulesGrid"></div>
 </section>
 
-<!-- BRIYANT SOLEY SIGNO 1815 -->
-
+<!-- COMMUNITY -->
 <section id="community">
 <h2>BRIYANT SOLÈY SIGNO 1815</h2>
 <p class="intro" data-t="Istwa, eritaj ak kominote BSS1815.|BSS1815 history, heritage and community.|Histoire, patrimoine et communauté BSS1815."></p>
-
 <div class="gallery">
-<div id="slideStage">
-<img src="./bss1815.jpg" alt="BSS1815">
-</div>
+<div id="slideStage"><img src="./bss1815.jpg" alt="BSS1815 Community"></div>
 <h3 id="slideCaption"></h3>
 <p id="slideStatus" role="status"></p>
 <div class="actions">
@@ -220,11 +201,8 @@ section{padding:30px 8px}
 <button id="slideNext" data-t="APRE ▶|NEXT ▶|SUIVANT ▶"></button>
 </div>
 </div>
-
 <h2 data-t="4 TEAM YO + SUPER FANCLUB 5 STARS|4 TEAMS + SUPER FANCLUB 5 STARS|4 ÉQUIPES + SUPER FANCLUB 5 STARS"></h2>
-
 <div id="teamGrid" class="grid"></div>
-
 <dialog id="teamDialog">
 <h2 id="teamTitle"></h2>
 <div id="teamMedia"></div>
@@ -233,7 +211,6 @@ section{padding:30px 8px}
 </section>
 
 <!-- MEMORANDUM -->
-
 <section id="memorandum">
 <h2 data-t="MEMORANDUM — 4 EWO NOU PAP JANM BLIYE|MEMORANDUM — FOUR HEROES WE WILL NEVER FORGET|MÉMORANDUM — QUATRE HÉROS INOUBLIABLES"></h2>
 <p class="intro" data-t="Travay yo ak eritaj yo pap janm efase.|Their work and legacy will never be erased.|Leur œuvre et leur héritage ne s’effaceront jamais."></p>
@@ -241,8 +218,7 @@ section{padding:30px 8px}
 <h3 class="center">BSS1815 — NOU PAP JANM BLIYE.</h3>
 </section>
 
-<!-- ORIGINAL BSS1815 MUSIC -->
-
+<!-- HISTORY MUSIC -->
 <section id="history">
 <h2 data-t="ISTWA PA JANM EFASE|HISTORY IS NEVER ERASED|L’HISTOIRE NE S’EFFACE JAMAIS"></h2>
 <div class="panel">
@@ -253,8 +229,7 @@ section{padding:30px 8px}
 </div>
 </section>
 
-<!-- PRO-MAX FM 106.5 FM -->
-
+<!-- RADIO BOARD -->
 <section id="promaxfm">
 <h2>📻 PRO-MAX FM 106.5 FM — LA FORCE DU SON</h2>
 <div class="radio">
@@ -269,24 +244,21 @@ section{padding:30px 8px}
 </div>
 </section>
 
-<!-- MAXIMAX MULTI SERVICES -->
-
+<!-- MAXIMAX -->
 <section id="maximax" class="center">
 <h2>💼 MAXIMAX MULTI SERVICES</h2>
 <p class="intro" data-t="Imigrasyon, notè, taks, asirans, imobilye, biznis, tradiksyon, vwayaj ak lòt sèvis.|Immigration, notary, taxes, insurance, real estate, business, translation, travel and other services.|Immigration, notariat, fiscalité, assurances, immobilier, entreprises, traduction, voyages et autres services."></p>
 <a class="btn" href="./maximax/index.html">ENTER MAXIMAX MULTI SERVICES</a>
 </section>
 
-<!-- PRO-MAX ACADEMIE -->
-
+<!-- ACADEMIE -->
 <section id="academy" class="center">
 <h2>🎓 PRO-MAX ACADÉMIE</h2>
 <p class="intro" data-t="Sant fòmasyon, Real Estate School, Insurance School, Journalism School ak AI.|Training center, Real Estate School, Insurance School, Journalism School and AI.|Centre de formation, écoles d’immobilier, d’assurances, de journalisme et IA."></p>
 <a class="btn" href="./academy/index.html">ENTER PRO-MAX ACADÉMIE</a>
 </section>
 
-<!-- PRO-MAX BEAT LAB -->
-
+<!-- BEAT LAB -->
 <section id="beat-lab" class="center">
 <h2>🎹 PRO-MAX BEAT LAB</h2>
 <p data-t="Beat Maker, melodi, piano, mixaj ak pwodiksyon mizik.|Beat making, melody, piano, mixing and music production.|Beatmaking, mélodie, piano, mixage et production musicale."></p>
@@ -294,7 +266,6 @@ section{padding:30px 8px}
 </section>
 
 <!-- LEOGANE INFO -->
-
 <section id="leogane-info">
 <h2>📰 LÉOGÂNE INFO</h2>
 <p class="intro">PON ANT FLORID AK LAKAY. YON VWA KI RASANBLE NOU.</p>
@@ -317,8 +288,7 @@ section{padding:30px 8px}
 </div>
 </section>
 
-<!-- DEVAN DEVAN NET -->
-
+<!-- DDN -->
 <section id="ddn" class="center">
 <h2>🌎 DEVAN DEVAN NÈT™</h2>
 <p data-t="BATI POU JODI A • PARE POU DEMEN|BUILD FOR TODAY • READY FOR TOMORROW|BÂTIR AUJOURD’HUI • PRÊTS POUR DEMAIN"></p>
@@ -326,7 +296,6 @@ section{padding:30px 8px}
 </section>
 
 <!-- CONTACT -->
-
 <section id="contact">
 <h2 data-t="KONTAK & REZO SOSYAL|CONTACT & SOCIAL NETWORKS|CONTACT & RÉSEAUX SOCIAUX"></h2>
 <div class="grid contact">
@@ -348,7 +317,6 @@ section{padding:30px 8px}
 <h2 data-t="10 REZO SOSYAL|10 SOCIAL NETWORKS|10 RÉSEAUX SOCIAUX"></h2>
 <div id="socialGrid" class="social"></div>
 </section>
-
 </main>
 
 <footer>
@@ -428,7 +396,7 @@ a.append(node('h3',name),label('p',desc),link(url,'ANTRE|ENTER|ENTRER','btn'));
 $('ecosystemGrid').append(a);
 });
 
-/* 22 MODULES */
+/* DIGITAL MANAGEMENT MODULES */
 
 const modules=[
 ['🤖 AI CENTER|🤖 AI CENTER|🤖 CENTRE IA','./ai-center.html'],
@@ -463,7 +431,7 @@ a.append(node('span',first,'symbol'),label('h3',name),label('p','OUVRI MODIL|OPE
 $('modulesGrid').append(a);
 });
 
-/* 10 SOCIAL NETWORKS */
+/* SOCIAL NETWORKS */
 
 const socials=[
 ['Facebook','facebook','1877F2','https://www.facebook.com/share/1By3KvYRrM/'],
@@ -492,7 +460,7 @@ a.append(img,node('span',name));
 $('socialGrid').append(a);
 });
 
-/* MEMORANDUM — ORIGINAL FOUR HEROES */
+/* MEMORANDUM */
 
 const heroes=[
 ['LECLERC FÉLIX',['Leclercfélix.jpg','Leclercfélix.jpg','Leclercfelix.jpg'],'Moun ki te trase chemen an.|The pioneer who paved the way.|Le pionnier qui a tracé la voie.'],
@@ -501,37 +469,27 @@ const heroes=[
 ['PIERRE MARTHONE ALIAS TI RAT 🐀',['ti-rat.jpg','prez-tirat.jpg'],'Moun ki te kenbe flanbo BSS la.|The guardian of the BSS torch.|Le gardien du flambeau de BSS.']
 ];
 
-const bases=[
-'./',
-'./assets/slideshow/',
-'./assets/',
-'./images/',
-'./media/',
-'./photos/'
-];
+const bases=['./','./assets/slideshow/','./assets/','./images/','./media/','./photos/'];
 
 heroes.forEach(([name,files,desc])=>{
 const card=node('article','','card tribute center'),
 img=node('img'),
 missing=label('p','Foto pa disponib.|Photo unavailable.|Photo indisponible.');
-
 missing.hidden=true;
 img.alt=name;
 
 const paths=files.flatMap(f=>bases.map(b=>b+encodeURIComponent(f)));
 let i=0;
-
 img.onerror=()=>{
 if(++i<paths.length)img.src=paths[i];
 else{img.hidden=true;missing.hidden=false}
 };
-
 card.append(img,node('h3',name),label('p',desc),missing);
 $('memorial-grid').append(card);
 img.src=paths[0];
 });
 
-/* ORIGINAL TEAMS */
+/* FOUR TEAMS + SUPER FANCLUB */
 
 const teams=[
 ['MIAMI AN AKSYON',['la-difference.mp4']],
@@ -543,7 +501,6 @@ const teams=[
 
 function teamMedia(name,files){
 const e=node(/\.mp4$/i.test(files[0])?'video':'img');
-
 if(e.tagName==='VIDEO'){
 e.controls=true;
 e.playsInline=true;
@@ -552,12 +509,10 @@ e.preload='metadata';
 
 const paths=files.flatMap(f=>bases.map(b=>b+encodeURIComponent(f)));
 let i=0;
-
 e.onerror=()=>{
 if(++i<paths.length)e.src=paths[i];
 else e.onerror=null;
 };
-
 e.src=paths[0];
 return e;
 }
@@ -565,21 +520,17 @@ return e;
 teams.forEach(([name,files])=>{
 const card=node('article','','card team center'),
 b=label('button','OUVRI TEAM|OPEN TEAM|OUVRIR L’ÉQUIPE');
-
 b.type='button';
-
 b.onclick=()=>{
 $('teamTitle').textContent=name;
 $('teamMedia').replaceChildren(teamMedia(name,files));
 $('teamDialog').showModal();
 };
-
 card.append(teamMedia(name,files),node('h3',name),b);
 $('teamGrid').append(card);
 });
 
 $('teamClose').onclick=()=>$('teamDialog').close();
-
 $('teamDialog').addEventListener('close',()=>{
 $('teamMedia').querySelectorAll('video').forEach(v=>v.pause());
 $('teamMedia').replaceChildren();
@@ -591,7 +542,6 @@ const music=$('istwa-audio'),
 musicPaths=bases.map(b=>b+'istwa-pap-janm-ka-efase2.mp3');
 
 let mi=0;
-
 music.addEventListener('error',()=>{
 if(++mi<musicPaths.length){
 music.src=musicPaths[mi];
@@ -601,10 +551,9 @@ $('musicStatus').dataset.t='Mizik la pa chaje.|Audio unavailable.|Audio indispon
 $('musicStatus').textContent=t($('musicStatus').dataset.t);
 }
 });
-
 music.src=musicPaths[0];
 
-/* ALL 212 ORIGINAL COMMUNITY MEDIA */
+/* ORIGINAL 212 COMMUNITY MEDIA */
 
 const slides=`
 bss.jpg maa.jpg max.jpg alèt.jpg andy.jpg dèdè.jpg maxl.jpg ralph.jpg cols1.jpg nadou.jpg
@@ -631,52 +580,41 @@ devan-devannèt.jpg system-akayik2.jpg private-zone.webp admin_super_admin.png e
 leader.mp4 bss1815pro-max-ap-bati.mp4
 `.trim().split(/\s+/);
 
-/* AUTOMATIC SLIDESHOW */
+/* SLIDESHOW + AUDIO */
 
 let sound=false;
-
 let si=0,playing=true,media=null,loaded=false,
 advance,timeout,generation=0,exhausted=false;
 
 function slideText(){
 $('slidePause').textContent=playing?'⏸ PAUSE':t('▶ JWE|▶ PLAY|▶ LIRE');
-
 $('slideStatus').textContent=exhausted
 ?t('Okenn medya pa chaje.|No media could load.|Aucun média disponible.')
-:'MEDIA '+(si+1)+' / '+slides.length+
-(loaded?'':' — '+t('Chajman...|Loading...|Chargement...'));
+:'MEDIA '+(si+1)+' / '+slides.length+(loaded?'':' — '+t('Chajman...|Loading...|Chargement...'));
 }
 
 function stopMedia(){
 clearTimeout(advance);
 clearTimeout(timeout);
-
 if(media?.tagName==='VIDEO'){
 media.pause();
 media.removeAttribute('src');
 media.load();
 }
-
 media=null;
 loaded=false;
 }
 
 function schedule(){
 clearTimeout(advance);
-
 if(!playing||!loaded||document.hidden)return;
-
 if(media.tagName==='VIDEO')media.play().catch(()=>{});
-
 advance=setTimeout(()=>show(si+1),media.tagName==='VIDEO'?8000:4000);
 }
 
 function show(n,dir=1,skips=0){
-
 const ticket=++generation;
-
 stopMedia();
-
 if(skips>=slides.length){
 playing=false;
 exhausted=true;
@@ -684,49 +622,30 @@ $('slideStage').replaceChildren();
 slideText();
 return;
 }
-
 exhausted=false;
-
 si=(n%slides.length+slides.length)%slides.length;
-
-const file=slides[si],
-v=/\.mp4$/i.test(file);
-
-$('slideCaption').textContent=file
-.replace(/\.[^.]+$/,'')
-.replace(/[-_]/g,' ')
-.toUpperCase();
-
+const file=slides[si],v=/\.mp4$/i.test(file);
+$('slideCaption').textContent=file.replace(/\.[^.]+$/,'').replace(/[-_]/g,' ').toUpperCase();
 slideText();
-
 const paths=['./assets/slideshow/','./'];
 
 function tryPath(i){
-
 if(ticket!==generation)return;
-
 stopMedia();
-
 if(i>=paths.length){
 show(si+dir,dir,skips+1);
 return;
 }
-
 const e=node(v?'video':'img');
-
 media=e;
-
 if(v){
 e.muted=!sound;
 e.playsInline=true;
 e.controls=true;
 e.preload='auto';
-}else{
-e.alt=$('slideCaption').textContent;
-}
+}else e.alt=$('slideCaption').textContent;
 
 let settled=false;
-
 function fail(){
 if(settled||ticket!==generation||media!==e)return;
 settled=true;
@@ -734,7 +653,6 @@ tryPath(i+1);
 }
 
 e.addEventListener('error',fail,{once:true});
-
 e.addEventListener(v?'loadeddata':'load',()=>{
 if(settled||ticket!==generation||media!==e)return;
 settled=true;
@@ -749,19 +667,15 @@ if(ticket===generation&&media===e&&playing)show(si+1);
 });
 
 $('slideStage').replaceChildren(e);
-
 timeout=setTimeout(fail,10000);
-
 e.src=paths[i]+encodeURIComponent(file);
 }
-
 tryPath(0);
 }
 
 $('slideSound').onclick=()=>{
 sound=!sound;
 $('slideSound').textContent=sound?'🔊 SON ON':'🔇 SON OFF';
-
 if(media?.tagName==='VIDEO'){
 media.muted=!sound;
 if(playing)media.play().catch(()=>{});
@@ -770,11 +684,9 @@ if(playing)media.play().catch(()=>{});
 
 $('slidePrev').onclick=()=>show(si-1,-1);
 $('slideNext').onclick=()=>show(si+1);
-
 $('slidePause').onclick=()=>{
 playing=!playing;
 slideText();
-
 if(playing){
 if(exhausted)show(si);
 else schedule();
@@ -791,7 +703,7 @@ if(media?.tagName==='VIDEO')media.pause();
 }else schedule();
 });
 
-/* CENTRAL AI — PROJECT REGISTRY */
+/* CENTRAL AI PROJECTS */
 
 const projects=[
 ['BSS1815 PRO-MAX DMP','bss1815','BSS1815 COMMUNITY'],
@@ -809,13 +721,7 @@ const u=window.BSS1815_AVATAR_UI?.getStatus();
 return !!(u?.active||u?.busy);
 }
 
-const board=[
-'#promaxfm',
-'#maximax',
-'#academy',
-'#ddn',
-'#leogane-info'
-];
+const board=['#promaxfm','#maximax','#academy','#ddn','#leogane-info'];
 
 projects.slice(1).forEach(([name],i)=>
 $('projectBoard').append(link(board[i],name))
@@ -825,29 +731,20 @@ projects.forEach(([name],i)=>{
 const b=node('button',name);
 b.type='button';
 b.dataset.project=i;
-
 b.onclick=()=>{
 if(busy||liveLocked())return;
-
 active=i;
-
 $('provider').value=projects[i][1]==='academy'?'professor':'openai';
-
 sync();
-
 if(!chatStarted)notice();
 };
-
 $('projectGrid').append(b);
 });
 
 function sync(){
-
 const [name,project,internal]=projects[active];
-
 $('projectName').textContent=name;
 $('activeProject').textContent=internal||name;
-
 $('ecolesAcademie').hidden=project!=='academy';
 
 all('[data-project]').forEach(b=>
@@ -855,31 +752,22 @@ b.setAttribute('aria-pressed',String(+b.dataset.project===active))
 );
 
 const q=new URLSearchParams({lang,project});
-
 if(project==='academy')q.set('school',$('school').value);
-
 $('fullAI').href='./ai-center.html?'+q;
-
 $('ddnLink').href='./devan-devan-net.html?lang='+lang;
 }
 
 $('school').onchange=sync;
 
 function notice(){
-
-$('aiResponse').textContent=projects[active][0]+' — '+
-
-t('Bonjou! Poze kesyon ou.|Hello! Ask your question.|Bonjour ! Posez votre question.');
+$('aiResponse').textContent=projects[active][0]+' — '+t('Bonjou! Poze kesyon ou.|Hello! Ask your question.|Bonjour ! Posez votre question.');
 }
 
-/* LANGUAGE TOGGLE */
+/* LANGUAGE SYSTEM */
 
 function setLang(l){
-
 if(!langs.includes(l)||liveLocked())return;
-
 lang=l;
-
 document.documentElement.lang=l;
 
 all('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
@@ -888,9 +776,7 @@ all('[data-lang]').forEach(b=>
 b.setAttribute('aria-pressed',String(b.dataset.lang===lang))
 );
 
-$('aiPrompt').placeholder=t(
-'Poze kesyon ou la...|Ask your question here...|Posez votre question ici...'
-);
+$('aiPrompt').placeholder=t('Poze kesyon ou la...|Ask your question here...|Posez votre question ici...');
 
 try{
 localStorage.setItem('bss1815-language',l);
@@ -898,13 +784,10 @@ localStorage.setItem('bss1815-language',l);
 
 sync();
 slideText();
-
 if(!chatStarted)notice();
 }
 
-all('[data-lang]').forEach(b=>
-b.onclick=()=>setLang(b.dataset.lang)
-);
+all('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 
 $('clearAI').onclick=()=>{
 if(!busy&&!liveLocked()){
@@ -913,25 +796,19 @@ notice();
 }
 };
 
-/* CENTRAL AI BACKEND */
+/* CENTRAL AI API */
 
 $('centralAIForm').addEventListener('submit',async e=>{
-
 e.preventDefault();
-
 const q=$('aiPrompt').value.trim();
 
 if(busy||liveLocked()||!q||q.length>8000)return;
 
 busy=true;
 chatStarted=true;
-
 $('sendAI').disabled=true;
 
-const p=node('p',t(
-'AI AP TRETE KESYON AN...|AI IS PROCESSING...|L’IA TRAITE LA QUESTION...'
-));
-
+const p=node('p',t('AI AP TRETE KESYON AN...|AI IS PROCESSING...|L’IA TRAITE LA QUESTION...'));
 $('aiResponse').append(node('p',q),p);
 
 const [,project]=projects[active],
@@ -941,48 +818,32 @@ c=new AbortController(),
 timer=setTimeout(()=>c.abort(),50000);
 
 try{
-
 const r=await fetch('/.netlify/functions/central-ai',{
-
 method:'POST',
-
 headers:{
 'Content-Type':'application/json',
 Accept:'application/json'
 },
-
 cache:'no-store',
-
 signal:c.signal,
-
 body:JSON.stringify({
-
 message:q,
-
 project,
-
 school,
-
 language:lang,
-
 provider,
-
 mode:school?'tutor':'assistant'
-
 })
-
 });
 
 const d=await r.json();
 
 if(!r.ok||d.success!==true){
-
 throw Error(
 typeof d.error==='string'
 ?d.error
 :d.error?.code||d.error?.message||d.code||'HTTP '+r.status
 );
-
 }
 
 const answer=[
@@ -992,27 +853,16 @@ d.answer,d.reply,d.response,d.content,d.text
 if(!answer)throw Error('EMPTY_BACKEND_RESPONSE');
 
 p.textContent=answer;
-
 if($('aiPrompt').value===q)$('aiPrompt').value='';
 
 }catch(e){
-
-p.textContent=t(
-'KONEKSYON AI ECHWE|AI CONNECTION FAILED|ÉCHEC DE CONNEXION IA'
-)+' — '+e.message;
-
+p.textContent=t('KONEKSYON AI ECHWE|AI CONNECTION FAILED|ÉCHEC DE CONNEXION IA')+' — '+e.message;
 }finally{
-
 clearTimeout(timer);
-
 busy=false;
-
 $('sendAI').disabled=false;
-
 $('aiResponse').scrollTop=$('aiResponse').scrollHeight;
-
 }
-
 });
 
 /* INITIALIZATION */
@@ -1026,7 +876,6 @@ start=localStorage.getItem('bss1815-language')||'ht';
 }catch{}
 
 const query=new URLSearchParams(location.search);
-
 const idx=projects.findIndex(p=>p[1]===query.get('project'));
 
 if(idx>=0){
@@ -1046,25 +895,17 @@ langs.includes(query.get('lang'))
 
 show(0);
 
-/* LIVE AVATAR MODULE STATUS */
-
 window.addEventListener('load',()=>{
-
 const u=window.BSS1815_AVATAR_UI?.getStatus();
 
 if(!u?.mounted||!u.authorizedTransport){
-
-$('liveStatus').textContent=t(
-'Modil LIVE yo poko disponib. Chat tèks rete disponib.|LIVE modules unavailable. Text chat remains available.|Modules LIVE indisponibles. Le chat texte reste disponible.'
-);
-
+$('liveStatus').textContent=t('Modil LIVE yo poko disponib. Chat tèks rete disponib.|LIVE modules unavailable. Text chat remains available.|Modules LIVE indisponibles. Le chat texte reste disponible.');
 }
-
 });
 
 </script>
 
-<!-- EXISTING PROF AVATAR FILES -->
+<!-- EXISTING PROF AVATAR INTEGRATION -->
 
 <script src="./prof-avatar-controller.js" defer></script>
 <script src="./prof-avatar-live-adapter.js" defer></script>
