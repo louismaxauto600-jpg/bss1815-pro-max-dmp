@@ -38,6 +38,7 @@ header p{font-weight:bold;letter-spacing:2px}
 .main-logo{
 width:min(100%,800px);
 height:auto;
+min-height:220px;
 margin:12px auto 24px;
 padding:0;
 border:2px solid var(--orange);
@@ -50,7 +51,7 @@ box-shadow:0 0 28px rgba(255,121,0,.35)
 display:block;
 width:100%;
 height:auto;
-max-height:none;
+min-height:220px;
 object-fit:contain;
 margin:0;
 padding:0;
@@ -61,21 +62,27 @@ transform:none
 }
 .logo-box{
 width:min(100%,520px);
+min-height:200px;
 margin:18px auto;
 border:2px solid var(--orange);
 border-radius:18px;
 overflow:hidden;
 background:#000;
-box-shadow:0 0 22px rgba(255,121,0,.30)
+box-shadow:0 0 22px rgba(255,121,0,.30);
+display:flex;
+align-items:center;
+justify-content:center
 }
 .logo-box img{
 display:block;
 width:100%;
 height:auto;
+min-height:200px;
 object-fit:contain
 }
 .logo-box-circle{
 width:min(100%,520px);
+min-height:200px;
 margin:18px auto;
 border:2px solid var(--orange);
 border-radius:50%;
@@ -87,11 +94,13 @@ box-shadow:0 0 28px rgba(255,121,0,.45)
 display:block;
 width:100%;
 height:auto;
+min-height:200px;
 object-fit:contain
 }
 .card-logo{
 width:100%;
 height:auto;
+min-height:160px;
 border:2px solid var(--orange);
 border-radius:12px;
 margin-bottom:12px;
@@ -164,6 +173,92 @@ justify-content:center;
 flex-wrap:wrap;
 gap:12px;
 margin-top:22px
+}
+/* ===== ECOSYSTEM — JIS 6 TI BOUTON YO KLIKAB ===== */
+.eco-wrap{max-width:700px;margin:0 auto;text-align:center}
+.eco-title{font-size:clamp(20px,4vw,30px);letter-spacing:1px;color:var(--apricot)}
+.eco-diagram{
+position:relative;
+width:min(100%,560px);
+aspect-ratio:1/1;
+margin:18px auto 8px;
+border:2px solid var(--orange);
+border-radius:50%;
+background:radial-gradient(circle,#2a1000 0%,#000 65%);
+box-shadow:0 0 30px rgba(255,121,0,.35)
+}
+.eco-ring{
+position:absolute;
+inset:14%;
+border:2px solid var(--orange);
+border-radius:50%;
+opacity:.9
+}
+.eco-center{
+position:absolute;
+left:50%;top:50%;
+transform:translate(-50%,-50%);
+width:42%;aspect-ratio:1/1;
+border:2px solid var(--apricot);
+border-radius:50%;
+background:#180800;
+display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+text-align:center;
+padding:10px;
+z-index:2
+}
+.eco-center b{font-size:clamp(24px,6vw,44px);line-height:1;color:var(--apricot)}
+.eco-center span{font-size:clamp(14px,3.5vw,22px);font-weight:bold;margin-top:4px}
+.eco-center small{font-size:clamp(11px,2.5vw,15px);letter-spacing:1px;margin-top:4px}
+/* SÈK YO — PA KLIKAB — JIS POU MONTRE */
+.eco-node{
+position:absolute;
+width:27%;aspect-ratio:1/1;
+border:2px solid var(--apricot);
+border-radius:50%;
+background:#1d0c00;
+display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+text-align:center;
+padding:8px;
+font-weight:bold;
+font-size:clamp(11px,2.8vw,16px);
+line-height:1.2;
+z-index:3;
+cursor:default
+}
+.eco-node small{display:block;font-size:clamp(9px,2.2vw,12px);margin-top:4px;color:var(--apricot)}
+.eco-n1{left:50%;top:0;transform:translate(-50%,-8%)}
+.eco-n2{right:0;top:18%}
+.eco-n3{right:0;bottom:18%}
+.eco-n4{left:50%;bottom:0;transform:translate(-50%,8%)}
+.eco-n5{left:0;bottom:18%}
+.eco-n6{left:0;top:18%}
+.eco-buttons{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+margin-top:22px
+}
+/* JIS 6 TI BOUTON SA YO KLIKAB */
+.eco-btn{
+display:flex;align-items:center;justify-content:center;
+gap:8px;
+min-height:64px;
+padding:14px 10px;
+border:2px solid var(--orange);
+border-radius:12px;
+background:linear-gradient(145deg,#1d0c00,#000);
+color:var(--apricot);
+font-weight:bold;
+font-size:clamp(13px,3vw,17px);
+text-align:center
+}
+.eco-btn:hover{background:var(--orange);color:#000}
+@media(max-width:560px){
+.eco-buttons{grid-template-columns:1fr}
+.eco-node{font-size:11px}
 }
 .radio-panel{
 border:2px solid var(--orange);
@@ -316,7 +411,7 @@ section{padding:30px 10px}
 <body>
 <!-- BSS1815 PRO-MAX DMP — HEADER -->
 <header id="home">
-<!-- HEADER — LOGO RANPLASE — SE LI MENM POU METE — VRE NON: briyant-soley-signo-1815.png -->
+<!-- FOTO #1 — LOGO BRIYANT SOLEY SIGNO 1815 BYEN PLASE — VRE NON: briyant-soley-signo-1815.png -->
 <div class="main-logo">
 <img
 id="bssMainLogo"
@@ -481,47 +576,69 @@ DEVAN DEVAN NÈT™ — ONE MAN • ONE VISION
 </p>
 </div>
 </section>
-<!-- ECOSYSTEM — FOTO #1 — LOGO ANDEDAN CHAK KAT -->
+<!-- ECOSYSTEM — JIS 6 TI BOUTON YO KLIKAB -->
 <section id="ecosystem">
-<h2>YON SÈL EKOSISTÈM</h2>
-<p class="intro">Pwojè BSS1815 PRO-MAX DMP yo.</p>
-<div class="grid">
+<div class="eco-wrap">
+<p class="eco-title">BSS1815 PRO-MAX ECOSYSTEM</p>
+<p style="font-weight:bold;letter-spacing:2px">ONE MAN • ONE VISION</p>
+<!-- DYAGRAM — SÈK YO PA KLIKAB -->
+<div class="eco-diagram">
+<div class="eco-ring"></div>
+<div class="eco-center">
+<b>BSS1815</b>
+<span>PRO-MAX</span>
+<small>ECOSYSTEM</small>
+</div>
+<div class="eco-node eco-n1">BSS1815<small>COMMUNITY</small></div>
+<div class="eco-node eco-n2">MAXIMAX<small>MULTI SERVICES</small></div>
+<div class="eco-node eco-n3">PRO-MAX<small>BEAT LAB</small></div>
+<div class="eco-node eco-n4">LÉOGÂNE<small>INFO</small></div>
+<div class="eco-node eco-n5">PRO-MAX<small>ACADÉMIE</small></div>
+<div class="eco-node eco-n6">PRO-MAX<small>FM 106.5</small></div>
+</div>
+<!-- JIS 6 TI BOUTON SA YO KLIKAB — MENNEN W EKZAK NAN PWOP PLAS YO -->
+<div class="eco-buttons">
+<a class="eco-btn" href="#community">🏛 BSS1815 COMMUNITY</a>
+<a class="eco-btn" href="#promaxfm">📻 PRO-MAX FM 106.5 FM</a>
+<a class="eco-btn" href="#maximax">💼 MAXIMAX MULTI SERVICES</a>
+<a class="eco-btn" href="#academy">🎓 PRO-MAX ACADÉMIE</a>
+<a class="eco-btn" href="#beat-lab">🎹 PRO-MAX BEAT LAB</a>
+<a class="eco-btn" href="#leogane-info">📰 LÉOGÂNE INFO</a>
+</div>
+<p class="intro">Jis 6 ti bouton sa yo klikab — yo mennen w EKZAK nan pwòp plas yo nan platfòm nan menm.</p>
+</div>
+<!-- KAT YO — CHAK GEN PWOP LOGO YO — PA GEN BOUTON LADAN YO -->
+<div class="grid" style="margin-top:30px">
 <article class="card">
 <img src="./briyant-soley-signo-1815.png" alt="BSS1815 COMMUNITY" class="card-logo">
 <h3>🏛 BSS1815 COMMUNITY</h3>
 <p>Manm, dirijan, mizisyen, fanatik, eritaj ak kominote.</p>
-<a href="#community" class="btn">ANTRE</a>
 </article>
 <article class="card">
 <img src="./pro-max-fm106.5" alt="PRO-MAX FM 106.5 FM" class="card-logo">
 <h3>📻 PRO-MAX FM 106.5 FM</h3>
 <p>Radyo LIVE, nouvèl, mizik, podcast ak medya dijital.</p>
-<a href="https://pro-maxfm.com/" class="btn">ENTER PRO-MAX FM</a>
 </article>
 <article class="card">
 <img src="./maximax-multi-services.png" alt="MAXIMAX MULTI SERVICES" class="card-logo">
 <h3>💼 MAXIMAX MULTI SERVICES</h3>
 <p>Imigrasyon, sèvis administratif ak asistans pwofesyonèl.</p>
-<a href="#maximax" class="btn">ANTRE</a>
 </article>
 <article class="card">
 <img src="./pro-max-academie.png" alt="PRO-MAX ACADÉMIE" class="card-logo">
 <h3>🎓 PRO-MAX ACADÉMIE</h3>
 <p>Fòmasyon, teknoloji, AI ak sètifikasyon.</p>
-<a href="#academy" class="btn">ANTRE</a>
 </article>
 <article class="card">
 <img src="./maxi-max-beatlab.png" alt="PRO-MAX BEAT LAB" class="card-logo">
 <h3>🎹 PRO-MAX BEAT LAB</h3>
 <p>Beat Maker, piano, aranjman ak pwodiksyon mizik.</p>
-<a href="#beat-lab" class="btn">ANTRE</a>
 </article>
 <article class="card">
 <!-- KÒD LEOGANE INFO — VRE NON: leogane-info.jpg -->
 <img src="./leogane-info.jpg" alt="LÉOGÂNE INFO" class="card-logo">
 <h3>📰 LÉOGÂNE INFO</h3>
 <p>PON ANT FLORID AK LAKAY. Nouvèl, kominote, jounalis ak enfòmasyon.</p>
-<a href="#leogane-info" class="btn">ANTRE</a>
 </article>
 </div>
 </section>
@@ -566,12 +683,40 @@ NEXT ▶
 </div>
 </div>
 </section>
+<!-- MEMORANDUM — 4 EWO NOU PAP JANM BLIYE — FOTO #5 LECLERC F DWE CHAJE -->
+<section id="memorandum">
+<h2>MEMORANDUM — 4 EWO NOU PAP JANM BLIYE</h2>
+<p class="intro">Nou pap janm bliye nou. Eritaj la rete vivan.</p>
+<div class="grid">
+<article class="card" style="text-align:center">
+<h3>LECLERC F</h3>
+<p>Yon ewo nou pap janm bliye. Non l rete nan istwa BSS1815 la.</p>
+<p>NOU PAP JANM BLIYE NOU</p>
+</article>
+<article class="card" style="text-align:center">
+<h3>KONKONT</h3>
+<p>Transmisyon BSS la. San li, band lan te ap bloke.</p>
+<p>NOU PAP JANM BLIYE NOU</p>
+</article>
+<article class="card" style="text-align:center">
+<h3>PAPOUCHE STRATEJ</h3>
+<p>Toujou jwenn yon plan pou debloke BSS pa nenpòt mwayen.</p>
+<p>NOU PAP JANM BLIYE NOU</p>
+</article>
+<article class="card" style="text-align:center">
+<h3>MARTHONE PIERRE ALIAS TI RAT</h3>
+<p>Fondasyon istwa BSS la. San Ti Rat, BSS jodi a pa ta egziste.</p>
+<p>NOU PAP JANM BLIYE NOU</p>
+</article>
+</div>
+</section>
+<!-- FIN MEMORANDUM -->
 <!-- PRO-MAX FM 106.5 FM -->
 <section id="promaxfm">
 <h2>📻 PRO-MAX FM 106.5 FM — LA FORCE DU SON</h2>
-<!-- FOTO #3 — LOGO PROMAX FM — VRE NON: pro-max-fm106.5 -->
+<!-- FOTO #6 — LOGO PRO-MAX FM 106.5 DWE CHAJE — VRE NON: pro-max-fm106.5 -->
 <div class="logo-box">
-<img src="./pro-max-fm106.5" alt="PRO-MAX FM 106.5 FM">
+<img src="./pro-max-fm106.5" alt="PRO-MAX FM 106.5 FM" width="520" height="200">
 </div>
 <p class="intro">
 Radyo LIVE PRO-MAX FM 106.5 FM konekte ak platfòm BSS1815 PRO-MAX DMP.
@@ -608,9 +753,9 @@ referrerpolicy="strict-origin-when-cross-origin">
 <!-- MAXIMAX MULTI SERVICES -->
 <section id="maximax">
 <h2>💼 MAXIMAX MULTI SERVICES</h2>
-<!-- FOTO #5 — LOGO MAXIMAX MULTI SERVICES — VRE NON: maximax-multi-services.png -->
+<!-- FOTO #7 — LOGO MAXIMAX MULTI SERVICES DWE CHAJE — VRE NON: maximax-multi-services.png -->
 <div class="logo-box">
-<img src="./maximax-multi-services.png" alt="MAXIMAX MULTI SERVICES">
+<img src="./maximax-multi-services.png" alt="MAXIMAX MULTI SERVICES" width="520" height="200">
 </div>
 <p class="intro">
 Immigration, Notary, Taxes, Insurance, Real Estate, Business, Translation, Travel ak lòt sèvis pwofesyonèl.
@@ -626,14 +771,14 @@ ENTER MAXIMAX MULTI SERVICES
 <h2>🎓 PRO-MAX ACADÉMIE</h2>
 <!-- LOGO PRO-MAX ACADÉMIE — VRE NON: pro-max-academie.png -->
 <div class="logo-box">
-<img src="./pro-max-academie.png" alt="PRO-MAX ACADÉMIE">
+<img src="./pro-max-academie.png" alt="PRO-MAX ACADÉMIE" width="520" height="200">
 </div>
 <p class="intro">
 Sant fòmasyon, Real Estate School, Insurance School, Journalism School ak teknoloji AI.
 </p>
 <!-- LEKÒL JOUNALIS — ANBA PRO-MAX ACADÉMIE — KÒD: lekol-jounalis.png -->
 <div class="logo-box">
-<img src="./lekol-jounalis.png" alt="LEKÒL JOUNALIS — PRO-MAX ACADÉMIE">
+<img src="./lekol-jounalis.png" alt="LEKÒL JOUNALIS — PRO-MAX ACADÉMIE" width="520" height="200">
 </div>
 <h2>📰 LEKÒL JOUNALIS</h2>
 <p class="intro">
@@ -649,9 +794,9 @@ ENTER PRO-MAX ACADÉMIE
 <!-- PRO-MAX BEAT LAB -->
 <section id="beat-lab">
 <h2>🎹 PRO-MAX BEAT LAB</h2>
-<!-- LOGO PRO-MAX BEAT LAB — VRE NON: maxi-max-beatlab.png -->
+<!-- FOTO #8 — PRO-MAX BEAT LAB PWOP LOGO L — VRE NON: maxi-max-beatlab.png -->
 <div class="logo-box">
-<img src="./maxi-max-beatlab.png" alt="PRO-MAX BEAT LAB">
+<img src="./maxi-max-beatlab.png" alt="PRO-MAX BEAT LAB" width="520" height="200">
 </div>
 <p class="intro">
 Espas pou Beat Maker, melodi, piano, mixaj ak pwodiksyon mizik.
@@ -665,9 +810,9 @@ ENTER BEAT LAB
 <!-- LEOGANE INFO -->
 <section id="leogane-info">
 <h2>📰 LÉOGÂNE INFO</h2>
-<!-- LOGO / FLYER LÉOGÂNE INFO — VRE NON: leogane-info.jpg -->
+<!-- FOTO LEOGANE INFO — VRE NON: leogane-info.jpg -->
 <div class="logo-box">
-<img src="./leogane-info.jpg" alt="LÉOGÂNE INFO — NOUVÈL KILTI KOMINOTE">
+<img src="./leogane-info.jpg" alt="LÉOGÂNE INFO — NOUVÈL KILTI KOMINOTE" width="520" height="200">
 </div>
 <p class="intro">
 PON ANT FLORID AK LAKAY. YON VWA KI RASANBLE NOU.
@@ -687,8 +832,8 @@ PON ANT FLORID AK LAKAY. YON VWA KI RASANBLE NOU.
 </article>
 </div>
 <div class="actions">
-<!-- LINK LEOGANE INFO — SUNO — MEN LINK LA -->
-<a href="https://suno.com/s/CqXyVomNyErlpG6t" class="btn" target="_blank" rel="noopener noreferrer">
+<!-- VRÈ LINK LEOGANE INFO — 【entity-FACEBOOK¦canonical_name=Facebook】 -->
+<a href="https://www.facebook.com/share/1CydsMYFqV/?mibextid=wwXIfr" class="btn" target="_blank" rel="noopener noreferrer">
 ENTER LÉOGÂNE INFO
 </a>
 </div>
@@ -698,7 +843,7 @@ ENTER LÉOGÂNE INFO
 <h2>🌎 DEVAN DEVAN NÈT™</h2>
 <!-- DEVAN DEVAN NÈT — JAN OU TE BA LI A — VRE NON: devan-devan-net.png -->
 <div class="logo-box">
-<img src="./devan-devan-net.png" alt="DEVAN DEVAN NÈT">
+<img src="./devan-devan-net.png" alt="DEVAN DEVAN NÈT" width="520" height="200">
 </div>
 <p class="intro">
 BATI POU JODI A • PARE POU DEMEN.
