@@ -1,7 +1,7 @@
 
 name: INTEGRATE MAXIMAX MULTI SERVICES
 
-on:
+"on":
   workflow_dispatch:
     inputs:
       source_repository:
@@ -18,144 +18,106 @@ jobs:
 
     steps:
 
-      - name: Checkout BSS1815 PRO-MAX DMP
+      - name: Checkout central repository
         uses: actions/checkout@v4
 
-      - name: Import MAXIMAX MULTI SERVICES
+      - name: Import and verify MAXIMAX
         shell: bash
         env:
           SOURCE_REPO: ${{ inputs.source_repository }}
-          GITHUB_OWNER: ${{ github.repository_owner }}
           GH_TOKEN: ${{ secrets.MAXIMAX_IMPORT_TOKEN || github.token }}
         run: |
           set -euo pipefail
 
-          SOURCE="${SOURCE_REPO:-$GITHUB_OWNER/maximax-multi-services}"
+          SOURCE="${SOURCE_REPO:-${GITHUB_REPOSITORY_OWNER}/maximax-multi-services}"
           TEMP="$RUNNER_TEMP/maximax-source"
 
-          echo "Importing $SOURCE"
-
-          if [[ ! "$SOURCE" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
-            echo "Invalid source repository"
-            exit 1
-          fi
-
-          if [[ "$SOURCE" == "$GITHUB_REPOSITORY" ]]; then
-            echo "Source cannot be the central repository"
-            exit 1
-          fi
+          [[ "$SOURCE" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]
+          [[ "$SOURCE" != "$GITHUB_REPOSITORY" ]]
 
           gh repo clone "$SOURCE" "$TEMP" -- --depth=1
 
           test -f "$TEMP/index.html"
           test -d "$TEMP/pages"
-
-          if [ -L maximax ]; then
-            echo "Invalid destination"
-            exit 1
-          fi
+          test ! -L maximax
 
           mkdir -p maximax
 
-          rsync -a --delete \
+          rsync -a \
             --exclude='.git' \
             --exclude='.github/' \
             --exclude='.env*' \
             --exclude='node_modules/' \
             "$TEMP/" maximax/
 
-      - name: Verify MAXIMAX files
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          python3 <<'PY'
+          python3 <<'PYCODE'
           from pathlib import Path
           from html.parser import HTMLParser
           from urllib.parse import urlsplit, unquote
 
-          root = Path("maximax").resolve()
-          homepage = root / "index.html"
+          root = Path('maximax').resolve()
 
-          if not homepage.is_file():
-              raise SystemExit("MAXIMAX index.html missing")
-
-          class Checker(HTMLParser):
+          class Check(HTMLParser):
               def __init__(self):
                   super().__init__()
-                  self.missing = []
-                  self.checked = set()
+                  self.cards = {
+                      'service-card': 0,
+                      'center-card': 0
+                  }
+                  self.missing = set()
 
               def handle_starttag(self, tag, attrs):
-                  for key, value in attrs:
-                      if key not in ("href", "src") or not value:
+                  a = dict(attrs)
+
+                  for cls in a.get('class', '').split():
+                      if tag == 'a' and cls in self.cards:
+                          self.cards[cls] += 1
+
+                  for key in ('href', 'src'):
+                      url = urlsplit(a.get(key) or '')
+
+                      if url.scheme or url.netloc or not url.path or url.path.startswith('/'):
                           continue
 
-                      url = urlsplit(value)
+                      p = (root / unquote(url.path)).resolve()
 
-                      if url.scheme or url.netloc:
-                          continue
+                      if not p.exists():
+                          self.missing.add(url.path)
 
-                      path = unquote(url.path)
+          c = Check()
+          c.feed((root / 'index.html').read_text(encoding='utf-8'))
 
-                      if not path or path.startswith("/"):
-                          continue
+          if c.cards['service-card'] < 16 or c.cards['center-card'] < 11:
+              raise SystemExit(f'Incomplete MAXIMAX homepage: {c.cards}')
 
-                      target = (root / path).resolve()
+          if c.missing:
+              raise SystemExit('Missing files: ' + ', '.join(sorted(c.missing)))
 
-                      if not target.is_relative_to(root):
-                          continue
+          print('MAXIMAX homepage verified:', c.cards)
+          PYCODE
 
-                      self.checked.add(path)
-
-                      if not target.exists():
-                          self.missing.append(path)
-
-          checker = Checker()
-          checker.feed(homepage.read_text(encoding="utf-8"))
-
-          if checker.missing:
-              print("MISSING FILES:")
-              for file in sorted(set(checker.missing)):
-                  print(file)
-              raise SystemExit(1)
-
-          pages = list((root / "pages").rglob("*.html"))
-
-          if not pages:
-              raise SystemExit("Service pages missing")
-
-          print("MAXIMAX MULTI SERVICES VERIFIED")
-          print("HTML pages:", len(pages))
-          print("Local references:", len(checker.checked))
-          PY
-
-      - name: Prepare MAXIMAX integration branch
+      - name: Prepare integration branch
         shell: bash
         run: |
           set -euo pipefail
 
-          BRANCH="integration/maximax-${GITHUB_RUN_ID}"
+          BRANCH="integration/maximax-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name 'github-actions[bot]'
+
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
           git switch -c "$BRANCH"
 
           git add -A -- maximax/
 
           if git diff --cached --quiet; then
-            echo "MAXIMAX already synchronized"
+            echo 'MAXIMAX already synchronized' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
 
-          git commit -m "Integrate MAXIMAX MULTI SERVICES into BSS1815 PRO-MAX DMP"
+          git commit -m 'Integrate complete MAXIMAX MULTI SERVICES'
 
           git push origin "$BRANCH"
 
-          echo "MAXIMAX INTEGRATION READY"
-          echo "BRANCH: $BRANCH"
-
-          echo "## MAXIMAX INTEGRATION READY" >> "$GITHUB_STEP_SUMMARY"
-          echo "Branch: $BRANCH" >> "$GITHUB_STEP_SUMMARY"
-          echo "Review and merge into the production branch." >> "$GITHUB_STEP_SUMMARY"
+          echo "Review and merge branch: $BRANCH" >> "$GITHUB_STEP_SUMMARY"
