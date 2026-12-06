@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEOGANE ENFO</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:#ffb366;
+  background:#080300
+}
+
+header{
+  padding:12px 20px;
+  border-bottom:2px solid #ff7900
+}
+
+.hero{
+  max-width:900px;
+  margin:auto;
+  padding:40px 20px;
+  text-align:center
+}
+
+.hero h1{
+  color:#ffce8c;
+  font-size:56px
+}
+
+.wrap{
+  max-width:600px;
+  margin:20px auto;
+  padding:20px;
+  border:2px solid #ff7900;
+  border-radius:20px;
+  background:#2d1000
+}
+
+.bubble{
+  background:#1a0a00;
+  color:#ffce8c;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid #ff7900;
+  margin:0 0 14px;
+  font-weight:700;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere
+}
+
+.frame{
+  width:100%;
+  aspect-ratio:1/1;
+  background:#000;
+  border:3px solid #ff7900;
+  border-radius:20px;
+  overflow:hidden;
+  position:relative;
+  box-sizing:border-box
+}
+
+.frame video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block
+}
+
+.btn{
+  display:block;
+  box-sizing:border-box;
+  cursor:pointer;
+  width:100%;
+  margin-top:12px;
+  background:#ff7900;
+  color:#100500;
+  font-weight:900;
+  border:none;
+  border-radius:12px;
+  padding:14px;
+  text-align:center;
+  text-decoration:none
+}
+
+.row{
+  display:flex;
+  gap:10px;
+  margin-top:14px
+}
+
+.row input{
+  flex:1;
+  min-width:0;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid #ff7900;
+  background:#140700;
+  color:#ffce8c
+}
+
+.row button{
+  background:#ff7900;
+  color:#100500;
+  font-weight:900;
+  border:none;
+  border-radius:12px;
+  padding:14px 20px;
+  cursor:pointer
+}
+
+.row button:disabled{
+  opacity:.6;
+  cursor:wait
+}
+
+section{
+  max-width:900px;
+  margin:auto;
+  padding:40px 20px;
+  border-top:1px solid rgba(255,140,20,.38)
+}
+
+section h2{
+  color:#ffce8c
+}
+
+.customer-service{
+  text-align:center
+}
+
+.customer-service video{
+  display:block;
+  width:min(100%,600px);
+  height:auto;
+  margin:20px auto;
+  border:2px solid #ff7900;
+  border-radius:20px;
+  background:#000;
+  box-sizing:border-box
+}
+
+.customer-service .btn{
+  max-width:600px;
+  margin:15px auto
+}
+
+footer{
+  text-align:center;
+  padding:40px 20px;
+  border-top:2px solid #ff7900
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <strong>LEOGANE ENFO</strong>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>LEOGANE ENFO</h1>
+  <p>YON VWA KI RASANBLE NOU</p>
+</section>
+
+<!-- PROF AVATAR SANTRAL -->
+
+<div class="wrap">
+
+  <div class="bubble"
+       id="avatarBubble"
+       role="status"
+       aria-live="polite">
+    BONJOUR BONSOIR LÉOGÂNE INFO,
+    ÉCOUTEZ-NOUS, C’EST DÉJÀ NOUS AIMER
+  </div>
+
+  <div class="frame">
+
+    <video
+      id="avatarVideo"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata">
+
+      <source
+        src="/prof-avatar.mp4"
+        type="video/mp4">
+
+    </video>
+
+  </div>
+
+  <button
+    id="soundBtn"
+    class="btn"
+    type="button"
+    onclick="toggleSound()">
+
+    🔊 TANDE VWA A
+
+  </button>
+
+  <div class="row">
+
+    <input
+      id="qaInput"
+      type="text"
+      maxlength="8000"
+      placeholder="Ekri kesyon w la...">
+
+    <button id="qaBtn" type="button">
+      Reponn mwen
+    </button>
+
+  </div>
+
+  <a class="btn" href="#customer-service">
+    CUSTOMER SERVICE
+  </a>
+
+</div>
+
+<!-- CUSTOMER SERVICE SANTRAL -->
+
+<section
+  id="customer-service"
+  class="customer-service">
+
+  <h2>PROF AVATAR — CUSTOMER SERVICE</h2>
+
+  <video
+    id="customerServiceVideo"
+    controls
+    playsinline
+    preload="metadata">
+
+    <source
+      src="/customer-service-avatar.mp4"
+      type="video/mp4">
+
+  </video>
+
+  <p>
+    Asistans ak oryantasyon pou vizitè
+    platfòm BSS1815 la.
+  </p>
+
+  <a class="btn" href="/#customer-service">
+    CONTACT CUSTOMER SERVICE
+  </a>
+
+  <a class="btn" href="/ai-center.html">
+    🤖 PALE AK AI CENTER — PROF AVATAR
+  </a>
+
+</section>
+
+<!-- NOUVEL -->
+
+<section>
+
+  <h2>NOUVEL</h2>
+
+  <p>
+    Nouvel verifye sou Leogane,
+    Ayiti ak dyaspora a.
+  </p>
+
+</section>
+
+<!-- KILTI -->
+
+<section>
+
+  <h2>KILTI</h2>
+
+  <p>
+    Rara, istwa Leogane,
+    mizik, tradisyon.
+  </p>
+
+</section>
+
+<!-- KONTAK -->
+
+<section>
+
+  <h2>KONTAK</h2>
+
+  <p>
+    USA (317) 538-1150 —
+    Florida (407) 640-5166 —
+    Ayiti +509 4482-9869
+  </p>
+
+</section>
+
+</main>
+
+<footer>
+
+  <p>LEOGANE ENFO — DEVAN DEVAN NET!</p>
+
+</footer>
+
+<script>
+"use strict";
+
+/* CENTRAL AI API — BSS1815 PRO-MAX DMP */
+
+const CENTRAL_AI_API =
+"/.netlify/functions/central-ai";
+
+const LEOGANE_PROJECT = Object.freeze({
+  project:"leogane-info",
+  school:"",
+  language:"ht",
+  provider:"openai",
+  mode:"assistant"
+});
+
+let on=false;
+let busy=false;
+
+/* PROF AVATAR */
+
+async function toggleSound(){
+
+  const v=document.getElementById("avatarVideo");
+  const b=document.getElementById("soundBtn");
+
+  if(!v || !b)return;
+
+  on=!on;
+  v.muted=!on;
+  v.volume=1;
+
+  if(on){
+
+    try{
+
+      await v.play();
+
+      b.textContent="🔇 FEMEN VWA A";
+
+    }catch(error){
+
+      on=false;
+      v.muted=true;
+      b.textContent="🔊 TANDE VWA A";
+
+    }
+
+  }else{
+
+    b.textContent="🔊 TANDE VWA A";
+
+  }
+
+}
+
+/* MENM API SANTRAL BSS1815 PRO-MAX DMP A */
+
+async function askCentralAI(question){
+
+  if(
+    typeof question!=="string" ||
+    !question.trim() ||
+    question.trim().length>8000
+  ){
+
+    throw new Error(
+      "Kesyon an dwe genyen ant 1 ak 8000 karaktè."
+    );
+
+  }
+
+  const controller=new AbortController();
+
+  const timer=setTimeout(
+    ()=>controller.abort(),
+    50000
+  );
+
+  try{
+
+    const response=await fetch(
+      CENTRAL_AI_API,
+      {
+        method:"POST",
+        cache:"no-store",
+        headers:{
+          "Content-Type":"application/json",
+          "Accept":"application/json"
+        },
+        signal:controller.signal,
+        body:JSON.stringify({
+          message:question.trim(),
+          project:LEOGANE_PROJECT.project,
+          school:LEOGANE_PROJECT.school,
+          language:LEOGANE_PROJECT.language,
+          provider:LEOGANE_PROJECT.provider,
+          mode:LEOGANE_PROJECT.mode
+        })
+      }
+    );
+
+    let data;
+
+    try{
+
+      data=await response.json();
+
+    }catch(error){
+
+      if(error.name==="AbortError")throw error;
+
+      throw new Error(
+        "Repons API envalid — HTTP "+response.status
+      );
+
+    }
+
+    if(
+      !response.ok ||
+      !data ||
+      data.success!==true
+    ){
+
+      throw new Error(
+        typeof data?.error==="string"
+        ? data.error
+        : "HTTP "+response.status
+      );
+
+    }
+
+    const answer=[
+      data.answer,
+      data.reply,
+      data.response,
+      data.content,
+      data.text
+    ].find(
+      value=>typeof value==="string" &&
+      value.trim()
+    );
+
+    if(!answer){
+
+      throw new Error(
+        "API santral la pa retounen repons."
+      );
+
+    }
+
+    return answer;
+
+  }finally{
+
+    clearTimeout(timer);
+
+  }
+
+}
+
+/* LÉOGÂNE INFO — AI CENTER */
+
+async function sendQuestion(){
+
+  const input=
+  document.getElementById("qaInput");
+
+  const button=
+  document.getElementById("qaBtn");
+
+  const bubble=
+  document.getElementById("avatarBubble");
+
+  const question=input.value.trim();
+
+  if(!question || busy)return;
+
+  busy=true;
+
+  button.disabled=true;
+  button.textContent="AI AP REPONN...";
+
+  bubble.textContent=
+  "LÉOGÂNE INFO — AI AP TRETE KESYON OU AN...";
+
+  input.value="";
+
+  try{
+
+    const answer=await askCentralAI(question);
+
+    bubble.textContent=answer;
+
+  }catch(error){
+
+    bubble.textContent=
+    "KONEKSYON AK BSS1815 PRO-MAX DMP ECHWE — "+
+    (
+      error.name==="AbortError"
+      ? "Tan koneksyon an ekspire."
+      : error.message
+    );
+
+    if(!input.value){
+
+      input.value=question;
+
+    }
+
+  }finally{
+
+    busy=false;
+    button.disabled=false;
+    button.textContent="Reponn mwen";
+
+  }
+
+}
+
+/* BUTTON CONNECTION */
+
+document.getElementById("qaBtn")
+.addEventListener("click",sendQuestion);
+
+/* ENTER KEY CONNECTION */
+
+document.getElementById("qaInput")
+.addEventListener("keydown",event=>{
+
+  if(
+    event.key==="Enter" &&
+    !event.isComposing
+  ){
+
+    event.preventDefault();
+
+    sendQuestion();
+
+  }
+
+});
+
+/* LÉOGÂNE INFO
+   POWERED BY BSS1815 PRO-MAX DMP */
+
+</script>
+
+</body>
+</html>
