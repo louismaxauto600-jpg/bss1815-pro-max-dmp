@@ -1,265 +1,196 @@
-<!DOCTYPE html>
-<html lang="ht" translate="no">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
-<meta name="google" content="notranslate">
-<meta name="description" content="BSS1815 PRO-MAX DMP — Yon sèl platfòm, yon sèl vizyon.">
-<title>BSS1815 PRO-MAX DMP</title>
-<style>
-:root{
---orange:#ff7900;
---apricot:#ffac57;
---panel:#130900;
---border:rgba(255,121,0,.45)
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-margin:0;
-background:linear-gradient(140deg,#000,#1b0b00,#000);
-color:var(--orange);
-font-family:Arial,Helvetica,sans-serif
-}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer}
-header{
-padding:22px;
-border-bottom:2px solid var(--orange);
-text-align:center;
-background:linear-gradient(180deg,#000,#190900,#000)
-}
-header h1{
-margin:8px 0;
-font-size:clamp(32px,6vw,60px)
-}
-header p{font-weight:bold;letter-spacing:2px}
-.main-logo{
-width:min(100%,800px);
-height:auto;
-min-height:220px;
-margin:12px auto 24px;
-padding:0;
-border:2px solid var(--orange);
-border-radius:20px;
-overflow:hidden;
-background:#000;
-box-shadow:0 0 28px rgba(255,121,0,.35)
-}
-.main-logo img{
-display:block;
-width:100%;
-height:auto;
-min-height:220px;
-object-fit:contain;
-margin:0;
-padding:0;
-border:0;
-border-radius:0;
-box-shadow:none;
-transform:none
-}
-.logo-box{
-width:min(100%,520px);
-min-height:200px;
-margin:18px auto;
-border:2px solid var(--orange);
-border-radius:18px;
-overflow:hidden;
-background:#000;
-box-shadow:0 0 22px rgba(255,121,0,.30);
-display:flex;
-align-items:center;
-justify-content:center
-}
-.logo-box img{
-display:block;
-width:100%;
-height:auto;
-min-height:200px;
-object-fit:contain
-}
-.logo-box-circle{
-width:min(100%,520px);
-min-height:200px;
-margin:18px auto;
-border:2px solid var(--orange);
-border-radius:50%;
-overflow:hidden;
-background:#000;
-box-shadow:0 0 28px rgba(255,121,0,.45)
-}
-.logo-box-circle img{
-display:block;
-width:100%;
-height:auto;
-min-height:200px;
-object-fit:contain
-}
-.card-logo{
-width:100%;
-height:auto;
-min-height:160px;
-border:2px solid var(--orange);
-border-radius:12px;
-margin-bottom:12px;
-display:block;
-background:#000;
-object-fit:contain
-}
-nav{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:9px;
-padding:16px
-}
-nav a,.btn,button{
-display:inline-block;
-padding:12px 18px;
-border:1px solid var(--orange);
-border-radius:10px;
-background:#100700;
-color:var(--orange);
-font-weight:bold
-}
-nav a:hover,.btn:hover,button:hover{
-background:var(--orange);
-color:#000
-}
-main{max-width:1250px;margin:auto;padding:20px}
-section{
-padding:45px 16px;
-border-bottom:1px solid var(--border)
-}
-h2{
-text-align:center;
-font-size:clamp(25px,4vw,40px)
-}
-.intro{
-max-width:800px;
-margin:12px auto 26px;
-text-align:center;
-line-height:1.7
-}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:18px
-}
-.card{
-background:linear-gradient(140deg,#241000,#050505);
-padding:24px;
-border:1px solid var(--border);
-border-radius:17px
-}
-.card h3{margin-top:0}
-.card p{line-height:1.7;color:var(--apricot)}
-.card .btn{margin-top:15px}
-.hero{text-align:center;padding:55px 18px}
-.hero video{
-display:block;
-width:min(100%,680px);
-margin:20px auto;
-border:2px solid var(--orange);
-border-radius:22px
-}
-.hero h2{font-size:clamp(24px,5vw,44px)}
-.center{text-align:center}
-.actions{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:12px;
-margin-top:22px
-}
-/* ===== ECOSYSTEM — JIS 6 TI BOUTON YO KLIKAB ===== */
-.eco-wrap{max-width:700px;margin:0 auto;text-align:center}
+<!DOCTYPE html>  <html lang="ht" translate="no">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width,initial-scale=1">  
+<meta name="theme-color" content="#000000">  
+<meta name="google" content="notranslate">  
+<meta name="description" content="BSS1815 PRO-MAX DMP — Yon sèl platfòm, yon sèl vizyon.">  
+<title>BSS1815 PRO-MAX DMP</title>  
+<style>  
+:root{  
+--orange:#ff7900;  
+--apricot:#ffac57;  
+--panel:#130900;  
+--border:rgba(255,121,0,.45)  
+}  
+*{box-sizing:border-box}  
+html{scroll-behavior:smooth}  
+body{  
+margin:0;  
+background:linear-gradient(140deg,#000,#1b0b00,#000);  
+color:var(--orange);  
+font-family:Arial,Helvetica,sans-serif  
+}  
+a{color:inherit;text-decoration:none}  
+button{font:inherit;cursor:pointer}  
+header{  
+padding:22px;  
+border-bottom:2px solid var(--orange);  
+text-align:center;  
+background:linear-gradient(180deg,#000,#190900,#000)  
+}  
+header h1{  
+margin:8px 0;  
+font-size:clamp(32px,6vw,60px)  
+}  
+header p{font-weight:bold;letter-spacing:2px}  
+.main-logo{  
+width:min(100%,800px);  
+height:auto;  
+min-height:220px;  
+margin:12px auto 24px;  
+padding:0;  
+border:2px solid var(--orange);  
+border-radius:20px;  
+overflow:hidden;  
+background:#000;  
+box-shadow:0 0 28px rgba(255,121,0,.35)  
+}  
+.main-logo img{  
+display:block;  
+width:100%;  
+height:auto;  
+min-height:220px;  
+object-fit:contain;  
+margin:0;  
+padding:0;  
+border:0;  
+border-radius:0;  
+box-shadow:none;  
+transform:none  
+}  
+.logo-box{  
+width:min(100%,520px);  
+min-height:200px;  
+margin:18px auto;  
+border:2px solid var(--orange);  
+border-radius:18px;  
+overflow:hidden;  
+background:#000;  
+box-shadow:0 0 22px rgba(255,121,0,.30);  
+display:flex;  
+align-items:center;  
+justify-content:center  
+}  
+.logo-box img{  
+display:block;  
+width:100%;  
+height:auto;  
+min-height:200px;  
+object-fit:contain  
+}  
+.logo-box-circle{  
+width:min(100%,520px);  
+min-height:200px;  
+margin:18px auto;  
+border:2px solid var(--orange);  
+border-radius:50%;  
+overflow:hidden;  
+background:#000;  
+box-shadow:0 0 28px rgba(255,121,0,.45)  
+}  
+.logo-box-circle img{  
+display:block;  
+width:100%;  
+height:auto;  
+min-height:200px;  
+object-fit:contain  
+}  
+.card-logo{  
+width:100%;  
+height:auto;  
+min-height:160px;  
+border:2px solid var(--orange);  
+border-radius:12px;  
+margin-bottom:12px;  
+display:block;  
+background:#000;  
+object-fit:contain  
+}  
+nav{  
+display:flex;  
+flex-wrap:wrap;  
+justify-content:center;  
+gap:9px;  
+padding:16px  
+}  
+nav a,.btn,button{  
+display:inline-block;  
+padding:12px 18px;  
+border:1px solid var(--orange);  
+border-radius:10px;  
+background:#100700;  
+color:var(--orange);  
+font-weight:bold  
+}  
+nav a:hover,.btn:hover,button:hover{  
+background:var(--orange);  
+color:#000  
+}  
+main{max-width:1250px;margin:auto;padding:20px}  
+section{  
+padding:45px 16px;  
+border-bottom:1px solid var(--border)  
+}  
+h2{  
+text-align:center;  
+font-size:clamp(25px,4vw,40px)  
+}  
+.intro{  
+max-width:800px;  
+margin:12px auto 26px;  
+text-align:center;  
+line-height:1.7  
+}  
+.grid{  
+display:grid;  
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));  
+gap:18px  
+}  
+.card{  
+background:linear-gradient(140deg,#241000,#050505);  
+padding:24px;  
+border:1px solid var(--border);  
+border-radius:17px  
+}  
+.card h3{margin-top:0}  
+.card p{line-height:1.7;color:var(--apricot)}  
+.card .btn{margin-top:15px}  
+.hero{text-align:center;padding:55px 18px}  
+.hero video{  
+display:block;  
+width:min(100%,680px);  
+margin:20px auto;  
+border:2px solid var(--orange);  
+border-radius:22px  
+}  
+.hero h2{font-size:clamp(24px,5vw,44px)}  
+.center{text-align:center}  
+.actions{  
+display:flex;  
+justify-content:center;  
+flex-wrap:wrap;  
+gap:12px;  
+margin-top:22px  
+}  .eco-wrap{max-width:700px;margin:0 auto;text-align:center}
 .eco-title{font-size:clamp(20px,4vw,30px);letter-spacing:1px;color:var(--apricot)}
-.eco-diagram{
-position:relative;
-width:min(100%,560px);
-aspect-ratio:1/1;
-margin:18px auto 8px;
-border:2px solid var(--orange);
-border-radius:50%;
-background:radial-gradient(circle,#2a1000 0%,#000 65%);
-box-shadow:0 0 30px rgba(255,121,0,.35)
-}
-.eco-ring{
-position:absolute;
-inset:14%;
-border:2px solid var(--orange);
-border-radius:50%;
-opacity:.9
-}
-.eco-center{
-position:absolute;
-left:50%;top:50%;
-transform:translate(-50%,-50%);
-width:42%;aspect-ratio:1/1;
-border:2px solid var(--apricot);
-border-radius:50%;
-background:#180800;
-display:flex;flex-direction:column;
-align-items:center;justify-content:center;
-text-align:center;
-padding:10px;
-z-index:2
-}
+.eco-diagram{position:relative;width:min(100%,560px);aspect-ratio:1/1;margin:18px auto 8px;border:2px solid var(--orange);border-radius:50%;background:radial-gradient(circle,#2a1000 0%,#000 65%);box-shadow:0 0 30px rgba(255,121,0,.35)}
+.eco-ring{position:absolute;inset:14%;border:2px solid var(--orange);border-radius:50%;opacity:.9}
+.eco-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42%;aspect-ratio:1/1;border:2px solid var(--apricot);border-radius:50%;background:#180800;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;z-index:2}
 .eco-center b{font-size:clamp(24px,6vw,44px);line-height:1;color:var(--apricot)}
 .eco-center span{font-size:clamp(14px,3.5vw,22px);font-weight:bold;margin-top:4px}
 .eco-center small{font-size:clamp(11px,2.5vw,15px);letter-spacing:1px;margin-top:4px}
-/* SÈK YO — PA KLIKAB — JIS POU MONTRE */
-.eco-node{
-position:absolute;
-width:27%;aspect-ratio:1/1;
-border:2px solid var(--apricot);
-border-radius:50%;
-background:#1d0c00;
-display:flex;flex-direction:column;
-align-items:center;justify-content:center;
-text-align:center;
-padding:8px;
-font-weight:bold;
-font-size:clamp(11px,2.8vw,16px);
-line-height:1.2;
-z-index:3;
-cursor:default
-}
+.eco-node{position:absolute;width:27%;aspect-ratio:1/1;border:2px solid var(--apricot);border-radius:50%;background:#1d0c00;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;font-weight:bold;font-size:clamp(11px,2.8vw,16px);line-height:1.2;z-index:3;cursor:default}
 .eco-node small{display:block;font-size:clamp(9px,2.2vw,12px);margin-top:4px;color:var(--apricot)}
 .eco-n1{left:50%;top:0;transform:translate(-50%,-8%)}
-.eco-n2{right:0;top:18%}
-.eco-n3{right:0;bottom:18%}
+.eco-n2{right:0;top:18%}.eco-n3{right:0;bottom:18%}
 .eco-n4{left:50%;bottom:0;transform:translate(-50%,8%)}
-.eco-n5{left:0;bottom:18%}
-.eco-n6{left:0;top:18%}
-.eco-buttons{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;
-margin-top:22px
-}
-/* JIS 6 TI BOUTON SA YO KLIKAB */
-.eco-btn{
-display:flex;align-items:center;justify-content:center;
-gap:8px;
-min-height:64px;
-padding:14px 10px;
-border:2px solid var(--orange);
-border-radius:12px;
-background:linear-gradient(145deg,#1d0c00,#000);
-color:var(--apricot);
-font-weight:bold;
-font-size:clamp(13px,3vw,17px);
-text-align:center
-}
+.eco-n5{left:0;bottom:18%}.eco-n6{left:0;top:18%}
+.eco-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.eco-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;padding:14px 10px;border:2px solid var(--orange);border-radius:12px;background:linear-gradient(145deg,#1d0c00,#000);color:var(--apricot);font-weight:bold;font-size:clamp(13px,3vw,17px);text-align:center}
 .eco-btn:hover{background:var(--orange);color:#000}
-@media(max-width:560px){
-.eco-buttons{grid-template-columns:1fr}
-.eco-node{font-size:11px}
-}
+@media(max-width:560px){.eco-buttons{grid-template-columns:1fr}.eco-node{font-size:11px}}
+
 .radio-panel{
 border:2px solid var(--orange);
 border-radius:20px;
@@ -382,7 +313,7 @@ flex-shrink:0
 .instagram{--social-color:#e4405f!important}
 .telegram{--social-color:#26a5e4!important}
 .youtube{--social-color:#ff0033!important}
-.【entity-spotify¦canonical_name=Spotify】{--social-color:#1ed760!important}
+.spotify{--social-color:#1ed760!important}
 .twitter{--social-color:#aaa!important}
 .truth{--social-color:#7866ff!important}
 .linkedin{--social-color:#0a66c2!important}
@@ -406,1013 +337,1222 @@ section{padding:30px 10px}
 .socials a{font-size:13px;min-height:60px;gap:7px}
 .socials img{width:25px;height:25px}
 }
+
+/* =====================================================
+MAXIMAX MULTI SERVICES — DMP INTEGRATION ONLY
+16 CORE SERVICES + 11 DIGITAL CENTERS
+===================================================== */
+#maximax .maximax-module-block{
+margin-top:40px;
+padding:24px 14px;
+border:2px solid var(--orange);
+border-radius:20px;
+background:linear-gradient(140deg,#190900,#000);
+box-shadow:0 0 22px rgba(255,121,0,.18)
+}
+#maximax .maximax-module-block h2{
+margin:8px 0 16px;
+color:var(--apricot)
+}
+#maximax .maximax-card{
+display:flex;
+flex-direction:column;
+position:relative;
+min-width:0;
+min-height:240px;
+border:1px solid var(--orange);
+background:linear-gradient(145deg,#241000,#000);
+transition:transform .2s,border-color .2s,box-shadow .2s
+}
+#maximax .maximax-card:hover,
+#maximax .maximax-card:focus-visible{
+transform:translateY(-3px);
+border-color:var(--apricot);
+box-shadow:0 0 20px rgba(255,121,0,.35)
+}
+#maximax .maximax-number{
+font-size:13px;
+font-weight:bold;
+color:var(--apricot);
+letter-spacing:2px
+}
+#maximax .maximax-icon{
+font-size:36px;
+margin:12px 0
+}
+#maximax .maximax-card h3{
+margin:0 0 8px;
+font-size:20px
+}
+#maximax .maximax-card p{
+flex:1;
+margin:5px 0 20px
+}
+#maximax .maximax-open{
+display:block;
+padding:12px;
+border:1px solid var(--orange);
+border-radius:10px;
+background:#100700;
+color:var(--apricot);
+font-weight:bold;
+text-align:center
+}
+#maximax .maximax-card:hover .maximax-open{
+background:var(--orange);
+color:#000
+}
+@media(max-width:650px){
+#maximax .maximax-module-block{
+padding:18px 10px
+}
+#maximax .maximax-module-block .grid{
+grid-template-columns:1fr
+}
+}
 </style>
-</head>
-<body>
-<!-- BSS1815 PRO-MAX DMP — HEADER -->
-<header id="home">
-<!-- FOTO #1 — LOGO BRIYANT SOLEY SIGNO 1815 BYEN PLASE — VRE NON: briyant-soley-signo-1815.png -->
-<div class="main-logo">
-<img
-id="bssMainLogo"
-src="./briyant-soley-signo-1815.png"
-alt="BRIYANT SOLÈY SIGNO 1815"
-width="800"
-loading="eager"
-decoding="async"
-fetchpriority="high">
-</div>
-<h1>BSS1815 PRO-MAX DMP</h1>
-<p>DEVAN DEVAN NÈT™</p>
-<p>BATI POU JODI A • PARE POU DEMEN</p>
-<div class="lang-switch">
-<button type="button" onclick="setLang('fr')">FRA</button>
-<button type="button" onclick="setLang('en')">ENG</button>
-<button type="button" onclick="setLang('ht')">KRE</button>
-</div>
-<nav>
-<a href="#home">AKÈY</a>
-<a href="#customer-service">CUSTOMER SERVICE</a>
-<a href="./ai-center.html">AI CENTER</a>
-<a href="#ecosystem">EKOSISTÈM</a>
-<a href="#modules">MODIL</a>
-<a href="#community">COMMUNITY</a>
-<a href="#promaxfm">PRO-MAX FM</a>
-<a href="#maximax">MAXIMAX</a>
-<a href="#academy">ACADÉMIE</a>
-<a href="#beat-lab">BEAT LAB</a>
-<a href="#leogane-info">LÉOGÂNE INFO</a>
-<a href="#ddn">DDN</a>
-<a href="#contact">KONTAK</a>
-</nav>
-</header>
-<main>
-<!-- LOGO ECOSYSTEM — VRE NON: logo_5_ecosystem_final.png — PA CHANJE -->
-<section id="logo-5-ecosystem" style="text-align:center;padding:40px 16px;">
-<h2>5 ECOSYSTEM — YON SÈL VIZYON</h2>
-<div class="logo-box-circle">
-<img src="./logo_5_ecosystem_final.png" alt="BSS1815 - 5 Ecosystem Logo - PRO-MAX FM, BSS1815 DMP, LEOGANE INFO, MAXIMAX MULTI SERVICES, PRO-MAX ACADEMIE">
-</div>
-<p class="intro">PRO-MAX FM 106.5 • BSS1815 DMP • LÉOGÂNE INFO • MAXIMAX MULTI SERVICES • PRO-MAX ACADÉMIE</p>
-</section>
-<!-- FIN LOGO ECOSYSTEM -->
-<!-- HERO -->
-<section class="hero">
-<h2>YON SÈL PLATFÒM • YON SÈL VIZYON</h2>
-<video id="heroVideo" autoplay muted loop playsinline controls>
-<source src="./bati-pou-jodi-a.mp4" type="video/mp4">
-</video>
-<p class="intro">
-BSS1815 PRO-MAX DMP konekte kominote BSS1815, PRO-MAX FM 106.5 FM, Maximax Multi Services, PRO-MAX Académie, PRO-MAX Beat Lab ak LÉOGÂNE INFO nan yon sèl ekosistèm dijital.
-</p>
-<div class="actions">
-<a class="btn" href="#ecosystem">DEKOUVRI PLATFÒM NAN</a>
-<a class="btn" href="#promaxfm">📻 PRO-MAX FM 106.5 FM LIVE</a>
-</div>
-</section>
-<!-- CUSTOMER SERVICE -->
-<section id="customer-service">
-<h2>PROF AVATAR — CUSTOMER SERVICE</h2>
-<p class="intro">
-Asistans ak oryantasyon pou vizitè platfòm BSS1815 la.
-</p>
-<!-- CUSTOMER SERVICE VIDEO AVATAR — VRE NON: customer-service-avatar.mp4 -->
-<video
-id="profAvatarMain"
-class="avatar-video"
-controls
-playsinline
-preload="metadata">
-<source src="./customer-service-avatar.mp4" type="video/mp4">
-</video>
-<div class="center">
-<p>Pou asistans, kontakte ekip BSS1815 PRO-MAX DMP la.</p>
-<a class="btn" href="#contact">
-CONTACT CUSTOMER SERVICE
-</a>
-<a class="btn" href="./ai-center.html">
-🤖 PALE AK AI CENTER — PROF AVATAR
-</a>
-</div>
-</section>
-<!-- CENTRAL AI CENTER -->
-<section id="ai-center">
-<h2>🤖 BSS1815 PRO-MAX DMP — AI CENTER</h2>
-<p class="intro">
-YON SÈL AI CENTER • API SANTRAL. Chwazi yon pwojè.
-</p>
-<div style="max-width:900px;margin:auto;background:linear-gradient(140deg,#241000,#050505);border:2px solid var(--orange);border-radius:20px;padding:24px;text-align:center">
-<h3>BSS1815 PRO-MAX DMP — AI CENTER</h3>
-<p style="color:var(--apricot);font-size:13px">
-1 sèl AI • API santral • PRO-MAX ACADÉMIE: 1 Paran, 3 Lekòl Anba l
-</p>
-<!-- PROFESSOR VIDEO AVATAR — VRE NON: prof-avatar.mp4 -->
-<video
-id="aiProfAvatar"
-class="avatar-video"
-controls
-playsinline
-preload="metadata"
-style="width:min(100%,560px)">
-<source src="./prof-avatar.mp4" type="video/mp4">
-</video>
-<p>👤 PROF AVATAR — VIDEYO PREZANTASYON</p>
-<div class="actions">
-<button type="button" id="aiAvatarPlay">
-▶ JWE PROF AVATAR
-</button>
-<a class="btn" href="./ai-center.html">
-ALE NAN PROF AVATAR LIVE
-</a>
-<a class="btn" href="./ai-center.html">
-OUVRI CENTRAL AI CENTER
-</a>
-</div>
-<div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:16px 0">
-<button class="ai-proj" data-proj="community">
-BSS1815 COMMUNITY
-</button>
-<button class="ai-proj" data-proj="fm">
-PRO-MAX FM 106.5 FM
-</button>
-<button class="ai-proj" data-proj="maximax">
-MAXIMAX MULTI SERVICES
-</button>
-<button class="ai-proj" data-proj="academie-parent">
-PRO-MAX ACADÉMIE ▼
-</button>
-<button class="ai-proj" data-proj="leogane">
-LÉOGÂNE INFO
-</button>
-</div>
-<div id="ecolesAcademie" style="display:none;gap:9px;flex-wrap:wrap;justify-content:center;margin:0 0 16px">
-<button class="ai-proj" data-proj="academie">
-LEKÒL 1: ACADÉMIE — Fòmasyon Jeneral
-</button>
-<button class="ai-proj" data-proj="beatmaker">
-LEKÒL 2: BEAT MAKER — Mizik &amp; Beat
-</button>
-<button class="ai-proj" data-proj="journalisme">
-LEKÒL 3: JOURNALISME — Jounalis &amp; Radyo
-</button>
-</div>
-<div
-id="aiChat"
-style="background:#000;border:2px solid var(--orange);border-radius:12px;padding:16px;min-height:180px;text-align:left;color:var(--apricot);font-size:14px;line-height:1.7;overflow-y:auto">
-Bonjou! Mwen se AI BSS1815 PRO-MAX DMP. Chwazi yon pwojè epi poze kesyon ou.
-</div>
-<div style="display:flex;gap:9px;margin-top:14px">
-<input
-id="aiInput"
-maxlength="8000"
-placeholder="Poze kesyon ou la..."
-style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid var(--orange);background:#000;color:var(--apricot)">
-<button type="button" id="aiSend">
-VOYE ▶
-</button>
-</div>
-<p style="font-size:12px;color:var(--apricot)">
-DEVAN DEVAN NÈT™ — ONE MAN • ONE VISION
-</p>
-</div>
-</section>
-<!-- ECOSYSTEM — JIS 6 TI BOUTON YO KLIKAB — PA CHANJE -->
-<section id="ecosystem">
-<div class="eco-wrap">
-<p class="eco-title">BSS1815 PRO-MAX ECOSYSTEM</p>
-<p style="font-weight:bold;letter-spacing:2px">ONE MAN • ONE VISION</p>
-<!-- DYAGRAM — SÈK YO PA KLIKAB — PA CHANJE -->
-<div class="eco-diagram">
-<div class="eco-ring"></div>
-<div class="eco-center">
-<b>BSS1815</b>
-<span>PRO-MAX</span>
-<small>ECOSYSTEM</small>
-</div>
-<div class="eco-node eco-n1">BSS1815<small>COMMUNITY</small></div>
-<div class="eco-node eco-n2">MAXIMAX<small>MULTI SERVICES</small></div>
-<div class="eco-node eco-n3">PRO-MAX<small>BEAT LAB</small></div>
-<div class="eco-node eco-n4">LÉOGÂNE<small>INFO</small></div>
-<div class="eco-node eco-n5">PRO-MAX<small>ACADÉMIE</small></div>
-<div class="eco-node eco-n6">PRO-MAX<small>FM 106.5</small></div>
-</div>
-<!-- JIS 6 TI BOUTON SA YO KLIKAB — MENNEN W EKZAK NAN PWOP PLAS YO -->
-<div class="eco-buttons">
-<a class="eco-btn" href="#community">🏛 BSS1815 COMMUNITY</a>
-<a class="eco-btn" href="#promaxfm">📻 PRO-MAX FM 106.5 FM</a>
-<a class="eco-btn" href="#maximax">💼 MAXIMAX MULTI SERVICES</a>
-<a class="eco-btn" href="#academy">🎓 PRO-MAX ACADÉMIE</a>
-<a class="eco-btn" href="#beat-lab">🎹 PRO-MAX BEAT LAB</a>
-<a class="eco-btn" href="#leogane-info">📰 LÉOGÂNE INFO</a>
-</div>
-<p class="intro">Jis 6 ti bouton sa yo klikab — yo mennen w EKZAK nan pwòp plas yo nan platfòm nan menm.</p>
-</div>
-<!-- KAT YO — TOUT 6 LA — PA GEN ANYEN RETIRE -->
-<div class="grid" style="margin-top:30px">
-<article class="card">
-<img src="./briyant-soley-signo-1815.png" alt="BSS1815 COMMUNITY" class="card-logo">
-<h3>🏛 BSS1815 COMMUNITY</h3>
-<p>Manm, dirijan, mizisyen, fanatik, eritaj ak kominote.</p>
-</article>
-<article class="card">
-<!-- PRO-MAX FM — PA RETIRE — VRE NON: pro-max-fm106.5 -->
-<img src="./pro-max-fm106.5" alt="PRO-MAX FM 106.5 FM" class="card-logo">
-<h3>📻 PRO-MAX FM 106.5 FM</h3>
-<p>Radyo LIVE, nouvèl, mizik, podcast ak medya dijital.</p>
-</article>
-<article class="card">
-<!-- MAXIMAX — LOGO BYEN PLASE — VRE NON: maximax-multi-services.jpg -->
-<img src="./maximax-multi-services.jpg" alt="MAXIMAX MULTI SERVICES" class="card-logo">
-<h3>💼 MAXIMAX MULTI SERVICES</h3>
-<p>Imigrasyon, sèvis administratif ak asistans pwofesyonèl.</p>
-</article>
-<article class="card">
-<img src="./pro-max-academie.png" alt="PRO-MAX ACADÉMIE" class="card-logo">
-<h3>🎓 PRO-MAX ACADÉMIE</h3>
-<p>Fòmasyon, teknoloji, AI ak sètifikasyon.</p>
-</article>
-<article class="card">
-<!-- PRO-MAX BEAT LAB — NAN TROU A — VRE NON: maxi-max-beatlab.png -->
-<img src="./maxi-max-beatlab.png" alt="PRO-MAX BEAT LAB" class="card-logo">
-<h3>🎹 PRO-MAX BEAT LAB</h3>
-<p>Beat Maker, piano, aranjman ak pwodiksyon mizik.</p>
-</article>
-<article class="card">
-<!-- KÒD LEOGANE INFO — VRE NON: leogane-info.jpg -->
-<img src="./leogane-info.jpg" alt="LÉOGÂNE INFO" class="card-logo">
-<h3>📰 LÉOGÂNE INFO</h3>
-<p>PON ANT FLORID AK LAKAY. Nouvèl, kominote, jounalis ak enfòmasyon.</p>
-</article>
-</div>
-</section>
-<!-- DIGITAL MANAGEMENT MODULES -->
-<section id="modules">
-<h2>MODIL PRENSIPAL YO</h2>
-<div class="grid" id="modulesGrid"></div>
-</section>
-<!-- =====================================================
-     BSS1815 COMMUNITY
-     RESTORED AUTOMATIC SLIDESHOW — 212 MEDIA
-     ===================================================== -->
-<section id="community">
-<h2>BRIYANT SOLÈY SIGNO 1815</h2>
-<!-- LOGO BRIYANT SOLÈY SIGNO 1815 — HOMEPAGE — VRE NON: briyant-soley-signo-1815.png -->
-<div class="logo-box">
-<img src="./briyant-soley-signo-1815.png" alt="BRIYANT SOLÈY SIGNO 1815">
-</div>
-<p class="intro">
-Istwa, eritaj ak kominote BSS1815.
-</p>
-<div class="slideshow">
-<div id="slideStage"
-style="min-height:220px;display:grid;place-items:center;background:#000;border:2px solid var(--orange);border-radius:15px;overflow:hidden">
-<img
-src="./bss1815.jpg"
-id="slideImage"
-alt="BSS1815 Community">
-</div>
-<p id="slideCaption" style="overflow-wrap:anywhere"></p>
-<p id="slideStatus" role="status" aria-live="polite"></p>
-<div class="actions">
-<button type="button" id="slidePrev">
-◀ PREVIOUS
-</button>
-<button type="button" id="slidePause">
-⏸ PAUSE
-</button>
-<button type="button" id="slideNext">
-NEXT ▶
-</button>
-</div>
-</div>
-</section>
-<!-- MEMORANDUM — 4 EWO NOU PAP JANM BLIYE — FOTO #5 LECLERC F DWE CHAJE -->
-<section id="memorandum">
-<h2>MEMORANDUM — 4 EWO NOU PAP JANM BLIYE</h2>
-<p class="intro">Nou pap janm bliye nou. Eritaj la rete vivan.</p>
-<div class="grid">
-<article class="card" style="text-align:center">
-<h3>LECLERC F</h3>
-<p>Yon ewo nou pap janm bliye. Non l rete nan istwa BSS1815 la.</p>
-<p>NOU PAP JANM BLIYE NOU</p>
-</article>
-<article class="card" style="text-align:center">
-<h3>KONKONT</h3>
-<p>Transmisyon BSS la. San li, band lan te ap bloke.</p>
-<p>NOU PAP JANM BLIYE NOU</p>
-</article>
-<article class="card" style="text-align:center">
-<h3>PAPOUCHE STRATEJ</h3>
-<p>Toujou jwenn yon plan pou debloke BSS pa nenpòt mwayen.</p>
-<p>NOU PAP JANM BLIYE NOU</p>
-</article>
-<article class="card" style="text-align:center">
-<h3>MARTHONE PIERRE ALIAS TI RAT</h3>
-<p>Fondasyon istwa BSS la. San Ti Rat, BSS jodi a pa ta egziste.</p>
-<p>NOU PAP JANM BLIYE NOU</p>
-</article>
-</div>
-</section>
-<!-- FIN MEMORANDUM -->
-<!-- PRO-MAX FM 106.5 FM -->
-<section id="promaxfm">
-<h2>📻 PRO-MAX FM 106.5 FM — LA FORCE DU SON</h2>
-<!-- FOTO #6 — LOGO PRO-MAX FM 106.5 DWE CHAJE — VRE NON: pro-max-fm106.5 -->
-<div class="logo-box">
-<img src="./pro-max-fm106.5" alt="PRO-MAX FM 106.5 FM" width="520" height="200">
-</div>
-<p class="intro">
-Radyo LIVE PRO-MAX FM 106.5 FM konekte ak platfòm BSS1815 PRO-MAX DMP.
-</p>
-<div class="radio-panel">
-<div class="radio-panel-header">
-<h3>● ON AIR — PRO-MAX FM 106.5 FM</h3>
-<p>LA RADIO DE TOUS, PARTOUT ET TOUJOURS.</p>
-<div class="actions">
-<a class="btn"
-href="https://pro-maxfm.com/"
-target="_blank"
-rel="noopener noreferrer">
-📻 ENTER PRO-MAX FM
-</a>
-<a class="btn"
-href="https://pro-maxfm.com/#live"
-target="_blank"
-rel="noopener noreferrer">
-▶ ÉCOUTER EN DIRECT
-</a>
-</div>
-</div>
-<iframe
-class="radio-frame"
-title="PRO-MAX FM 106.5 FM — LIVE RADIO"
-src="https://pro-maxfm.com/"
-loading="lazy"
-allow="autoplay; fullscreen"
-referrerpolicy="strict-origin-when-cross-origin">
-</iframe>
-</div>
-</section>
-<!-- MAXIMAX MULTI SERVICES -->
-<section id="maximax">
-<h2>💼 MAXIMAX MULTI SERVICES</h2>
-<!-- LOGO MAXIMAX — BYEN PLASE — PA KOUPÉ — VRE NON: maximax-multi-services.jpg -->
-<div class="logo-box">
-<img src="./maximax-multi-services.jpg" alt="MAXIMAX MULTI SERVICES" width="520" height="200" style="object-fit:contain">
-</div>
-<p class="intro">
-Immigration, Notary, Taxes, Insurance, Real Estate, Business, Translation, Travel ak lòt sèvis pwofesyonèl.
-</p>
-<div class="center">
-<a href="./maximax/index.html" class="btn">
-ENTER MAXIMAX MULTI SERVICES
-</a>
-</div>
-</section>
-<!-- PRO-MAX ACADEMIE -->
-<section id="academy">
-<h2>🎓 PRO-MAX ACADÉMIE</h2>
-<!-- LOGO PRO-MAX ACADÉMIE — VRE NON: pro-max-academie.png -->
-<div class="logo-box">
-<img src="./pro-max-academie.png" alt="PRO-MAX ACADÉMIE" width="520" height="200">
-</div>
-<p class="intro">
-Sant fòmasyon, Real Estate School, Insurance School, Journalism School ak teknoloji AI.
-</p>
-<!-- LEKÒL JOUNALIS — ANBA PRO-MAX ACADÉMIE — KÒD: lekol-jounalis.png -->
-<div class="logo-box">
-<img src="./lekol-jounalis.png" alt="LEKÒL JOUNALIS — PRO-MAX ACADÉMIE" width="520" height="200">
-</div>
-<h2>📰 LEKÒL JOUNALIS</h2>
-<p class="intro">
-Anba PRO-MAX ACADÉMIE — Fòmasyon Jounalis, Radyo, Repòtaj ak Kominikasyon.
-</p>
-<!-- FIN LEKÒL JOUNALIS -->
-<div class="center">
-<a href="./academy/index.html" class="btn">
-ENTER PRO-MAX ACADÉMIE
-</a>
-</div>
-</section>
-<!-- PRO-MAX BEAT LAB -->
-<section id="beat-lab">
-<h2>🎹 PRO-MAX BEAT LAB</h2>
-<!-- PRO-MAX BEAT LAB PWOP LOGO L — NAN TROU A — VRE NON: maxi-max-beatlab.png -->
-<div class="logo-box">
-<img src="./maxi-max-beatlab.png" alt="PRO-MAX BEAT LAB" width="520" height="200">
-</div>
-<p class="intro">
-Espas pou Beat Maker, melodi, piano, mixaj ak pwodiksyon mizik.
-</p>
-<div class="center">
-<a href="./pro-max-beat-lab.html" class="btn">
-ENTER BEAT LAB
-</a>
-</div>
-</section>
-<!-- LEOGANE INFO -->
-<section id="leogane-info">
-<h2>📰 LÉOGÂNE INFO</h2>
-<!-- FOTO LEOGANE INFO — VRE NON: leogane-info.jpg -->
-<div class="logo-box">
-<img src="./leogane-info.jpg" alt="LÉOGÂNE INFO — NOUVÈL KILTI KOMINOTE" width="520" height="200">
-</div>
-<p class="intro">
-PON ANT FLORID AK LAKAY. YON VWA KI RASANBLE NOU.
-</p>
-<div class="grid">
-<article class="card">
-<h3>SE PA ONFOS, SE INFO</h3>
-<p>Enfòmasyon, nouvèl, repòtaj ak lavi kominotè.</p>
-</article>
-<article class="card">
-<h3>SE PA VEVWA, SE VWA</h3>
-<p>Yon medya ki pote vwa kominote a pi lwen.</p>
-</article>
-<article class="card">
-<h3>PON ANT FLORID AK LAKAY</h3>
-<p>Léogâne, Florid, Ayiti ak dyaspora a ansanm.</p>
-</article>
-</div>
-<div class="actions">
-<!-- VRÈ LINK LEOGANE INFO — FACEBOOK -->
-<a href="https://www.facebook.com/share/1CydsMYFqV/?mibextid=wwXIfr" class="btn" target="_blank" rel="noopener noreferrer">
-ENTER LÉOGÂNE INFO
-</a>
-</div>
-</section>
-<!-- DEVAN DEVAN NET -->
-<section id="ddn">
-<h2>🌎 DEVAN DEVAN NÈT™</h2>
-<!-- DEVAN DEVAN NÈT — JAN OU TE BA LI A — VRE NON: devan-devan-net.png -->
-<div class="logo-box">
-<img src="./devan-devan-net.png" alt="DEVAN DEVAN NÈT" width="520" height="200">
-</div>
-<p class="intro">
-BATI POU JODI A • PARE POU DEMEN.
-</p>
-<div class="center">
-<a href="./devan-devan-net.html" class="btn">
-ENTER DEVAN DEVAN NÈT
-</a>
-</div>
-</section>
-<!-- CONTACT -->
-<section id="contact">
-<h2>KONTAK &amp; REZO SOSYAL</h2>
-<div class="contact-grid">
-<div class="contact-card">
-<h3>🇺🇸 USA</h3>
-<p class="contact-line">
-📞 <a href="tel:+14076405166">(407) 640-5166</a>
-</p>
-<p class="contact-line">
-📞 <a href="tel:+13175381150">(317) 538-1150</a>
-</p>
-</div>
-<div class="contact-card">
-<h3>🇭🇹 HAÏTI</h3>
-<p class="contact-line">
-📞 <a href="tel:+50942544447">+509 4254 4447</a>
-</p>
-<p class="contact-line">
-📞 <a href="tel:+50943437488">+509 4343 7488</a>
-</p>
-</div>
-<div class="contact-card">
-<h3>✉ EMAIL</h3>
-<p>
-<a href="mailto:bss1815promaxdmp@gmail.com">
-bss1815promaxdmp@gmail.com
-</a>
-</p>
-</div>
-</div>
-<h2>10 REZO SOSYAL</h2>
-<div class="socials">
-<a class="facebook" href="https://www.facebook.com/share/1By3KvYRrM/" target="_blank" rel="noopener noreferrer">
-<img src="https://cdn.simpleicons.org/facebook/1877F2" alt="">
-<span>Facebook</span>
-</a>
-<a class="whatsapp" href="https://wa.me/50943437488" target="_blank" rel="noopener noreferrer">
-<img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="">
-<span>WhatsApp</span>
-</a>
-<a class="tiktok" href="https://www.tiktok.com/@maximax1960" target="_blank" rel="noopener noreferrer">
-<img src="https://cdn.simpleicons.org/tiktok/FE2C55" alt="">
-<span>TikTok</span>
-</a>
-<a class="instagram" href="https://www.instagram.com/lebaron072/" target="_blank" rel="noopener noreferrer">
-<img src="https://cdn.simpleicons.org/instagram/E4405F" alt="">
-<span>Instagram</span>
-</a>
-<a class="telegram" href="https://t.me/bss1815dmp" target="_blank" rel="noopener noreferrer">
-<img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="">
-<span>Telegram</span>
-</a>
-<a class="youtube" href="https://www.youtube.com/@BSS1815PROMAXDMP" target="_blank" rel="noopener noreferrer">
-<img src="https://cdn.simpleicons.org/youtube/FF0033" alt="">
-<span>YouTube</span>
-</a>
-<a class="spotify" href="https://open.spotify.com/user/31tjmtdar45qgcpjpiwps5rqrici" target="_blank" rel="noopener noreferrer">
-<img src="https://cdn.simpleicons.org/spotify/1ED760" alt="">
-<span>Spotify</span>
-</a>
-<a class="twitter" href="https://x.com/w05g2m" target="_blank" rel="noopener noreferrer">
-<img src="https://cdn.simpleicons.org/x/FFFFFF" alt="">
-<span>X / Twitter</span>
-</a>
-<a class="truth" href="https://truthsocial.com/@briyant_soley_1815" target="_blank" rel="noopener noreferrer">
-<img src="https://cdn.simpleicons.org/truthsocial/7866FF" alt="">
-<span>Truth Social</span>
-</a>
-<a class="linkedin" href="https://www.linkedin.com/in/maximax-multi-services-075ba2314" target="_blank" rel="noopener noreferrer">
-<img src="https://cdn.simpleicons.org/linkedin/0A66C2" alt="">
-<span>LinkedIn</span>
-</a>
-</div>
-</section>
-</main>
-<!-- FOOTER -->
-<footer>
-<strong>BSS1815 PRO-MAX DMP</strong>
-<p>DEVAN DEVAN NÈT™</p>
-<p>BATI POU JODI A • PARE POU DEMEN</p>
-<p>© <span id="year"></span> BSS1815 PRO-MAX DMP</p>
-</footer>
-<script>
-"use strict";
-document.getElementById("year").textContent =
-new Date().getFullYear();
-/* LANGUAGE */
-function setLang(lang){
-document.documentElement.lang=lang;
-}
-/* DIGITAL MANAGEMENT MODULES */
-const moduleData=[
-["🤖","AI CENTER","./ai-center.html"],
-["👥","CRM SYSTEM","./modules/crm/index.html"],
-["📢","COMMUNICATION CENTER","./modules/communication/index.html"],
-["🎨","FLYER STUDIO","./modules/flyer-studio/index.html"],
-["📋","DIGITAL REGISTRY","./modules/registry/index.html"],
-["📅","EVENT MANAGEMENT","./modules/events/index.html"],
-["📄","DOCUMENT CENTER","./modules/documents/index.html"],
-["📣","ANNOUNCEMENT CENTER","./modules/announcements/index.html"],
-["💰","FINANCE","./modules/finance/index.html"],
-["🎥","MEDIA GALLERY","./modules/media/index.html"],
-["📊","REPORTS & ANALYTICS","./modules/reports/index.html"],
-["🎫","HELP DESK","./modules/help-desk/index.html"],
-["📻","PRO-MAX FM 106.5 FM","https://pro-maxfm.com/"],
-["🔐","ADMIN DASHBOARD","./admin-login.html"],
-["📰","LÉOGÂNE INFO","#leogane-info"]
-];
-const modulesGrid=document.getElementById("modulesGrid");
-moduleData.forEach(([icon,name,url])=>{
-const a=document.createElement("a");
-a.href=url;
-a.className="card";
-const h3=document.createElement("h3");
-h3.textContent=icon+" "+name;
-const p=document.createElement("p");
-p.textContent="OPEN MODULE";
-a.append(h3,p);
-modulesGrid.appendChild(a);
-});
-/* =====================================================
-   COMMUNITY SLIDESHOW
-   ALL 212 ORIGINAL MEDIA FILES
-   ===================================================== */
-const slides=Object.freeze([
-"bss.jpg","maa.jpg","max.jpg","alèt.jpg",
-"andy.jpg","dèdè.jpg","maxl.jpg","ralph.jpg",
-"cols1.jpg","nadou.jpg","tifrè.jpg","jq-max.jpg",
-"brunel.jpg","kendy2.jpg","landry.jpg","madina.jpg",
-"michel.jpg","nadou2.jpg","roro8.jpg","rorony.jpg",
-"soson.jpg","tania.jpg","ti-frè.jpg","ti-rat.jpg",
-"valery.jpg","yguens.jpg","badin-s.jpg","bouboul.jpg",
-"bss1815.jpg","cange-d.jpg","lebaron.jpg","marassa.jpg",
-"montina.jpg","paulema.jpg","pro-max.jpg","pèrodin.jpg",
-"sindy-b.jpg","la-difference.mp4","ralph-florial.jpg","leroy.mp4",
-"bonjou.mp4","max-in-blue.jpg","maximax_multi_serv.jpeg","why-max.mp4",
-"promax.mp4","maximax.mp4","montina.mp4","promax1.mp4",
-"promax2.mp4","promax3.mp4","the-done.mp4","l'orateur.mp4",
-"roro-laja.mp4","pro-max-fm.mp4","instructor.mp4","l'orateur2.mp4",
-"the-vision.mp4","yeah-he-is.mp4","pro-max-dmp.mp4","montina-prof.mp4",
-"ti-marasa-yo.mp4","formé-jodi-a.mp4","la-confusion.mp4","max-is-the-man.mp4",
-"pro-max-dmp-II.mp4","montina-le-prof.mp4","max-alias-baron.mp4","bati-pou-jodi-a.mp4",
-"devan-devan-net.mp4","ersulie-danthor.mp4","laforce-du-son.mp4","la-presentation.mp4",
-"pro-max-academie.mp4","pro-max-beat-lab.mp4","confusion-totale.mp4","insurance-school.mp4",
-"majistra-mauclaire.mp4","bss1815pro-maxdmp.mp4","videoprof.mp4","why-me.mp4",
-"ti-chery.jpg","warrens.jpg","fanfan.decoline.jpg","asmide.jpg",
-"yole.jpg","tania2.jpg","papouche.jpg","heritage.jpg",
-"team-angrenay.jpg","sfc-5-stars.jpg","team-angrenaye.jpg","team-san-presyon.jpg",
-"max-on-the-air.jpg","perodin.jpg","maxle.jpg","doodly.jpg",
-"roro-8.jpg","warrens-v.jpg","ones-g.jpg","dede.jpg",
-"jij-mayan-1.jpg","mass-vokal.jpg","maximax-m-s.jpg","max-the-man.jpg",
-"ti-fre.jpg","the-change.jpg","jij-mayan2.jpg","montinat.jpg",
-"ti-la-france.jpg","jij-mayan-3.jpg","ti-marassa.jpg","the-change-1.jpg",
-"the-plan.jpg","sonsonn.jpeg","thin-khard.jpg","maximax-2.jpg",
-"y-max.jpg","roro-ny.jpg","le-baron.jpg","prez-tirat.jpg",
-"the-one.jpg","andy.jpeg","roro-1lajan.jpg","roro-p-p.jpg",
-"prez-papit.jpg","may-1.jpg","fanfan-d.jpg","ti-renold.jpg",
-"asmide1.jpg","jeff-c.jpg","tania-f.jpg","jude.jpg",
-"andre-a.jpg","nadege.jpg","macu-1.jpg","prez-aly.jpg",
-"sonson-m.jpg","brunel-t.jpg","roro-lj.jpg","ti-papouche.jpg",
-"michel-b.jpg","tatane.jpg","la-belle-yole.jpg","tila-france.jpg",
-"ralph-p.jpg","ti-marassa2.jpg","vp-ernso.jpg","fanfan2.jpg",
-"paulema2.jpg","tifre2.jpg","tichery.jpg","jij-mayan.jpg",
-"yguens2.jpg","heuch-love.jpg","cange-0.jpg","prez-aly-2.jpg",
-"anpere-doudou.jpg","rivelino.jpg","tatane-vp.jpg","montinat2.jpg",
-"prezidan-aly.jpg","max-louis.jpg","paulema21.jpg","le-baron1.jpg",
-"devan-devan-net.jpg","system-akayik.jpg","montina-prof.jpg","systeme-akayik.jpg",
-"derosier.jpg","odeline-ademe.jpg","nadia-lafortune.jpg","max-is-the-man.jpg",
-"maxi-max.mp4","bss1815-pro-max-dmp.jpg","sonson-felix.jpg","maximax-multi-services.mp4",
-"tania-felix.jpg","ladifference1.jpg","la-difference1.jpg","ralph-florial.webp",
-"whyme.mp4","la-force-du-son.mp4","majistra-mauclair.mp4","video-prof-avatar.mp4",
-"warens-v.jpg","fanfan-decoline.jpg","max-louis-game-changer.jpg","ti-lafrance.jpg",
-"think-hard.jpg","the-man.jpg","the-done.jpg","jeff-colin.jpg",
-"andre-asouman.jpg","nadiala-fortune2.jpg","sindy-andrevil.jpg","max-louis-alias-le-baron-la-seule-difference.jpg",
-"michel-enfatigab.jpg","vice-president-tatane.jpg","vice-president-ernso.jpg","anperè-doudou.jpg",
-"devan-devannèt.jpg","system-akayik2.jpg","private-zone.webp","admin_super_admin.png",
-"entegrasyon.mp4","yon-baron-pa-yon-jwèt.mp4","one-platform.jpg","one_man_one_vision.jpg",
-"it-is-what-it-is.jpg","ou-atake-move-lè.mp4",
-"leader.mp4","bss1815pro-max-ap-bati.mp4"
-]);
-/* =====================================================
-   AUTOMATIC SLIDESHOW ENGINE
-   ===================================================== */
-(()=>{
-const stage=document.getElementById("slideStage");
-const caption=document.getElementById("slideCaption");
-const status=document.getElementById("slideStatus");
-const pause=document.getElementById("slidePause");
-const paths=[
-"./assets/slideshow/",
-"./"
-];
-let index=0;
-let playing=true;
-let ready=false;
-let media=null;
-let advanceTimer=null;
-let loadTimer=null;
-let generation=0;
-const clearAdvance=()=>clearTimeout(advanceTimer);
-function discard(){
-clearAdvance();
-clearTimeout(loadTimer);
-if(media&&media.tagName==="VIDEO"){
-media.pause();
-media.removeAttribute("src");
-media.load();
-}
-media=null;
-ready=false;
-}
-function schedule(){
-clearAdvance();
-if(!playing||!ready||document.hidden)return;
-if(media.tagName==="VIDEO"){
-media.play().catch(()=>{});
-}
-advanceTimer=setTimeout(
-()=>show(index+1),
-media.tagName==="VIDEO"?8000:4000
-);
-}
-function show(next,direction=1,attempts=0){
-const ticket=++generation;
-discard();
-if(attempts>=slides.length){
-playing=false;
-pause.textContent="▶ PLAY";
-caption.textContent="";
-stage.textContent="Okenn medya pa chaje.";
-status.textContent=
-"Verifye fichye yo nan assets/slideshow oswa rasin pwojè a.";
-return;
-}
-index=((next%slides.length)+slides.length)%slides.length;
-const file=slides[index];
-const video=/\.mp4$/i.test(file);
-caption.textContent=file
-.replace(/\.[^.]+$/,"")
-.replace(/[-_]/g," ")
-.toUpperCase();
-status.textContent=
-"MEDIA "+(index+1)+" / "+slides.length+" — Chajman...";
-function attempt(pathIndex){
-if(ticket!==generation)return;
-if(pathIndex>=paths.length){
-show(index+direction,direction,attempts+1);
-return;
-}
-clearTimeout(loadTimer);
-if(media&&media.tagName==="VIDEO"){
-media.pause();
-media.removeAttribute("src");
-media.load();
-}
-const el=document.createElement(
-video?"video":"img"
-);
-media=el;
-ready=false;
-el.style.cssText=
-"display:block;width:100%;height:auto;max-height:600px;object-fit:contain;background:#000;margin:auto;border:0;border-radius:12px";
-if(video){
-el.muted=true;
-el.playsInline=true;
-el.controls=true;
-el.preload="auto";
-}else{
-el.id="slideImage";
-el.alt=caption.textContent;
-}
-let settled=false;
-function failed(){
-if(
-settled||
-ticket!==generation||
-media!==el
-)return;
-settled=true;
-clearTimeout(loadTimer);
-attempt(pathIndex+1);
-}
-function loaded(){
-if(
-settled||
-ticket!==generation||
-media!==el
-)return;
-settled=true;
-clearTimeout(loadTimer);
-ready=true;
-status.textContent=
-"MEDIA "+(index+1)+" / "+slides.length;
-schedule();
-}
-el.addEventListener(
-video?"loadeddata":"load",
-loaded,
-{once:true}
-);
-el.addEventListener(
-"error",
-failed,
-{once:true}
-);
-if(video){
-el.addEventListener("ended",()=>{
-if(
-ticket===generation&&
-media===el&&
-playing
-){
-show(index+1);
-}
-});
-}
-stage.replaceChildren(el);
-loadTimer=setTimeout(failed,10000);
-el.src=paths[pathIndex]+encodeURIComponent(file);
-}
-attempt(0);
-}
-function toggle(){
-playing=!playing;
-pause.textContent=playing?"⏸ PAUSE":"▶ PLAY";
-if(playing){
-if(!media){
-show(index);
-}else{
-schedule();
-}
-}else{
-clearAdvance();
-if(media?.tagName==="VIDEO"){
-media.pause();
-}
-}
-}
-document.getElementById("slidePrev")
-.addEventListener("click",()=>show(index-1,-1));
-document.getElementById("slideNext")
-.addEventListener("click",()=>show(index+1));
-pause.addEventListener("click",toggle);
-document.addEventListener("visibilitychange",()=>{
-if(document.hidden){
-clearAdvance();
-if(media?.tagName==="VIDEO"){
-media.pause();
-}
-}else{
-schedule();
-}
-});
-show(0);
-})();
-/* =====================================================
-   CENTRAL AI — LIVE CHAT
-   API BACKEND KENBE — PA TOUCHE — SOU NETLIFY
-   ===================================================== */
-const AI_PROJECTS=Object.freeze({
-community:{project:"bss1815"},
-fm:{project:"pro-max-fm"},
-maximax:{project:"maximax"},
-"academie-parent":{
-project:"academy",
-school:"General Academy"
-},
-academie:{
-project:"academy",
-school:"General Academy"
-},
-beatmaker:{
-project:"academy",
-school:"Beat Maker AI School"
-},
-journalisme:{
-project:"academy",
-school:"Journalism School"
-},
-leogane:{project:"leogane-info"}
-});
-/* CENTRAL AI BACKEND CONNECTION — KENBE — PA TOUCHE */
-const BSS_AI={
-current:"community",
-busy:false,
-async ask(q){
-if(
-typeof q!=="string"||
-!q.trim()||
-q.trim().length>8000
-){
-throw new Error(
-"Kesyon an dwe genyen ant 1 ak 8000 karaktè."
-);
-}
-const target=
-AI_PROJECTS[this.current]||
-AI_PROJECTS.community;
-const language=
-["ht","fr","en"].includes(document.documentElement.lang)
-?document.documentElement.lang
-:"ht";
-const controller=new AbortController();
-const timer=setTimeout(
-()=>controller.abort(),
-50000
-);
-try{
-const r=await fetch(
-"/.netlify/functions/central-ai",
-{
-method:"POST",
-cache:"no-store",
-headers:{
-"Content-Type":"application/json",
-"Accept":"application/json"
-},
-signal:controller.signal,
-body:JSON.stringify({
-message:q.trim(),
-project:target.project,
-school:target.school||"",
-language,
-provider:target.school
-?"professor"
-:"openai",
-mode:target.school
-?"tutor"
-:"assistant"
-})
-}
-);
-let data;
-try{
-data=await r.json();
-}catch(error){
-if(error.name==="AbortError")throw error;
-throw new Error(
-"Repons API envalid — HTTP "+r.status
-);
-}
-if(!r.ok||!data||data.success!==true){
-throw new Error(
-typeof data?.error==="string"
-?data.error
-:"HTTP "+r.status
-);
-}
-const answer=[
-data.answer,
-data.reply,
-data.response,
-data.content,
-data.text
-].find(
-v=>typeof v==="string"&&v.trim()
-);
-if(!answer){
-throw new Error(
-"API a pa retounen repons."
-);
-}
-return answer;
-}finally{
-clearTimeout(timer);
-}
-}
-};
-/* ORIGINAL PROF AVATAR PRESENTATION */
-function playProfAvatar(){
-const v=document.getElementById("aiProfAvatar");
-if(v){
-v.muted=false;
-const p=v.play();
-if(p&&typeof p.catch==="function"){
-p.catch(()=>{});
-}
-}
-}
-/* PROJECT SELECTION */
-document.querySelectorAll(".ai-proj").forEach(b=>{
-b.addEventListener("click",()=>{
-if(BSS_AI.busy)return;
-const proj=b.dataset.proj;
-if(
-!Object.prototype.hasOwnProperty.call(
-AI_PROJECTS,
-proj
-)
-)return;
-BSS_AI.current=proj;
-if(proj==="academie-parent"){
-const box=document.getElementById("ecolesAcademie");
-box.style.display=
-box.style.display==="flex"
-?"none"
-:"flex";
-document.getElementById("aiChat").textContent=
-"PRO-MAX ACADÉMIE — PARAN. Chwazi youn nan 3 lekòl anba l oswa poze kesyon ou.";
-return;
-}
-document.getElementById("aiChat").textContent=
-"Ou kounye a nan "+b.textContent.trim()+". Poze kesyon ou.";
-});
-});
-/* LIVE AI CHAT */
-async function sendBSSAI(){
-const inp=document.getElementById("aiInput");
-const q=inp.value.trim();
-const send=document.getElementById("aiSend");
-if(!q||BSS_AI.busy)return;
-const chat=document.getElementById("aiChat");
-const msg=document.createElement("p");
-const response=document.createElement("p");
-BSS_AI.busy=true;
-send.disabled=true;
-inp.value="";
-msg.textContent="OU: "+q;
-response.style.whiteSpace="pre-wrap";
-response.textContent="AI AP TRETE KESYON AN...";
-chat.append(msg,response);
-chat.scrollTop=chat.scrollHeight;
-try{
-response.textContent=await BSS_AI.ask(q);
-}catch(error){
-response.textContent=
-"KONEKSYON AI ECHWE — "+
-(
-error.name==="AbortError"
-?"Tan koneksyon an ekspire."
-:error.message
-);
-if(!inp.value)inp.value=q;
-}finally{
-BSS_AI.busy=false;
-send.disabled=false;
-chat.scrollTop=chat.scrollHeight;
-}
-}
-/* CHAT EVENT CONNECTIONS */
-document.getElementById("aiSend")
-.addEventListener("click",sendBSSAI);
-document.getElementById("aiInput")
-.addEventListener("keydown",e=>{
-if(e.key==="Enter"&&!e.isComposing){
-e.preventDefault();
-sendBSSAI();
-}
-});
-document.getElementById("aiAvatarPlay")
-.addEventListener("click",playProfAvatar);
-/* =====================================================
-   END — BSS1815 PRO-MAX DMP
-   DEVAN DEVAN NÈT
-   ===================================================== */
-</script>
-</body>
-</html>
+
+</head>  
+<body>  
+<!-- BSS1815 PRO-MAX DMP — HEADER -->  
+<header id="home">  
+<!-- HEADER — LOGO RANPLASE — SE LI MENM POU METE — VRE NON: briyant-soley-signo-1815.png -->  
+<div class="main-logo">  
+<img  
+id="bssMainLogo"  
+src="./briyant-soley-signo-1815.png"  
+alt="BRIYANT SOLÈY SIGNO 1815"  
+width="800"  
+loading="eager"  
+decoding="async"  
+fetchpriority="high">  
+</div>  
+<h1>BSS1815 PRO-MAX DMP</h1>  
+<p>DEVAN DEVAN NÈT™</p>  
+<p>BATI POU JODI A • PARE POU DEMEN</p>  
+<div class="lang-switch">  
+<button type="button" onclick="setLang('fr')">FRA</button>  
+<button type="button" onclick="setLang('en')">ENG</button>  
+<button type="button" onclick="setLang('ht')">KRE</button>  
+</div>  
+<nav>  
+<a href="#home">AKÈY</a>  
+<a href="#customer-service">CUSTOMER SERVICE</a>  
+<a href="./ai-center.html">AI CENTER</a>  
+<a href="#ecosystem">EKOSISTÈM</a>  
+<a href="#modules">MODIL</a>  
+<a href="#community">COMMUNITY</a>  
+<a href="#promaxfm">PRO-MAX FM</a>  
+<a href="#maximax">MAXIMAX</a>  
+<a href="#academy">ACADÉMIE</a>  
+<a href="#beat-lab">BEAT LAB</a>  
+<a href="#leogane-info">LÉOGÂNE INFO</a>  
+<a href="#ddn">DDN</a>  
+<a href="#contact">KONTAK</a>  
+</nav>  
+</header>  
+<main>  
+<!-- FOTO #4 — LOGO ECOSYSTEM — VRE NON: logo_5_ecosystem_final.png -->  
+<section id="logo-5-ecosystem" style="text-align:center;padding:40px 16px;">  
+<h2>5 ECOSYSTEM — YON SÈL VIZYON</h2>  
+<div class="logo-box-circle">  
+<img src="./logo_5_ecosystem_final.png" alt="BSS1815 - 5 Ecosystem Logo - PRO-MAX FM, BSS1815 DMP, LEOGANE INFO, MAXIMAX MULTI SERVICES, PRO-MAX ACADEMIE">  
+</div>  
+<p class="intro">PRO-MAX FM 106.5 • BSS1815 DMP • LÉOGÂNE INFO • MAXIMAX MULTI SERVICES • PRO-MAX ACADÉMIE</p>  
+</section>  
+<!-- FIN LOGO ECOSYSTEM -->  
+<!-- HERO -->  
+<section class="hero">  
+<h2>YON SÈL PLATFÒM • YON SÈL VIZYON</h2>  
+<video id="heroVideo" autoplay muted loop playsinline controls>  
+<source src="./bati-pou-jodi-a.mp4" type="video/mp4">  
+</video>  
+<p class="intro">  
+BSS1815 PRO-MAX DMP konekte kominote BSS1815, PRO-MAX FM 106.5 FM, Maximax Multi Services, PRO-MAX Académie, PRO-MAX Beat Lab ak LÉOGÂNE INFO nan yon sèl ekosistèm dijital.  
+</p>  
+<div class="actions">  
+<a class="btn" href="#ecosystem">DEKOUVRI PLATFÒM NAN</a>  
+<a class="btn" href="#promaxfm">📻 PRO-MAX FM 106.5 FM LIVE</a>  
+</div>  
+</section>  
+<!-- CUSTOMER SERVICE -->  
+<section id="customer-service">  
+<h2>PROF AVATAR — CUSTOMER SERVICE</h2>  
+<p class="intro">  
+Asistans ak oryantasyon pou vizitè platfòm BSS1815 la.  
+</p>  
+<!-- CUSTOMER SERVICE VIDEO AVATAR — VRE NON: customer-service-avatar.mp4 -->  
+<video  
+id="profAvatarMain"  
+class="avatar-video"  
+controls  
+playsinline  
+preload="metadata">  
+<source src="./customer-service-avatar.mp4" type="video/mp4">  
+</video>  
+<div class="center">  
+<p>Pou asistans, kontakte ekip BSS1815 PRO-MAX DMP la.</p>  
+<a class="btn" href="#contact">  
+CONTACT CUSTOMER SERVICE  
+</a>  
+<a class="btn" href="./ai-center.html">  
+🤖 PALE AK AI CENTER — PROF AVATAR  
+</a>  
+</div>  
+</section>  
+<!-- CENTRAL AI CENTER -->  
+<section id="ai-center">  
+<h2>🤖 BSS1815 PRO-MAX DMP — AI CENTER</h2>  
+<p class="intro">  
+YON SÈL AI CENTER • API SANTRAL. Chwazi yon pwojè.  
+</p>  
+<div style="max-width:900px;margin:auto;background:linear-gradient(140deg,#241000,#050505);border:2px solid var(--orange);border-radius:20px;padding:24px;text-align:center">  
+<h3>BSS1815 PRO-MAX DMP — AI CENTER</h3>  
+<p style="color:var(--apricot);font-size:13px">  
+1 sèl AI • API santral • PRO-MAX ACADÉMIE: 1 Paran, 3 Lekòl Anba l  
+</p>  
+<!-- PROFESSOR VIDEO AVATAR — VRE NON: prof-avatar.mp4 -->  
+<video  
+id="aiProfAvatar"  
+class="avatar-video"  
+controls  
+playsinline  
+preload="metadata"  
+style="width:min(100%,560px)">  
+<source src="./prof-avatar.mp4" type="video/mp4">  
+</video>  
+<p>👤 PROF AVATAR — VIDEYO PREZANTASYON</p>  
+<div class="actions">  
+<button type="button" id="aiAvatarPlay">  
+▶ JWE PROF AVATAR  
+</button>  
+<a class="btn" href="./ai-center.html">  
+ALE NAN PROF AVATAR LIVE  
+</a>  
+<a class="btn" href="./ai-center.html">  
+OUVRI CENTRAL AI CENTER  
+</a>  
+</div>  
+<div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:16px 0">  
+<button class="ai-proj" data-proj="community">  
+BSS1815 COMMUNITY  
+</button>  
+<button class="ai-proj" data-proj="fm">  
+PRO-MAX FM 106.5 FM  
+</button>  
+<button class="ai-proj" data-proj="maximax">  
+MAXIMAX MULTI SERVICES  
+</button>  
+<button class="ai-proj" data-proj="academie-parent">  
+PRO-MAX ACADÉMIE ▼  
+</button>  
+<button class="ai-proj" data-proj="leogane">  
+LÉOGÂNE INFO  
+</button>  
+</div>  
+<div id="ecolesAcademie" style="display:none;gap:9px;flex-wrap:wrap;justify-content:center;margin:0 0 16px">  
+<button class="ai-proj" data-proj="academie">  
+LEKÒL 1: ACADÉMIE — Fòmasyon Jeneral  
+</button>  
+<button class="ai-proj" data-proj="beatmaker">  
+LEKÒL 2: BEAT MAKER — Mizik &amp; Beat  
+</button>  
+<button class="ai-proj" data-proj="journalisme">  
+LEKÒL 3: JOURNALISME — Jounalis &amp; Radyo  
+</button>  
+</div>  
+<div  
+id="aiChat"  
+style="background:#000;border:2px solid var(--orange);border-radius:12px;padding:16px;min-height:180px;text-align:left;color:var(--apricot);font-size:14px;line-height:1.7;overflow-y:auto">  
+Bonjou! Mwen se AI BSS1815 PRO-MAX DMP. Chwazi yon pwojè epi poze kesyon ou.  
+</div>  
+<div style="display:flex;gap:9px;margin-top:14px">  
+<input  
+id="aiInput"  
+maxlength="8000"  
+placeholder="Poze kesyon ou la..."  
+style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid var(--orange);background:#000;color:var(--apricot)">  
+<button type="button" id="aiSend">  
+VOYE ▶  
+</button>  
+</div>  
+<p style="font-size:12px;color:var(--apricot)">  
+DEVAN DEVAN NÈT™ — ONE MAN • ONE VISION  
+</p>  
+</div>  
+</section>  
+<!-- ECOSYSTEM — FOTO #1 — LOGO ANDEDAN CHAK KAT -->  
+<section id="ecosystem">  
+<div class="eco-wrap">  
+<p class="eco-title">BSS1815 PRO-MAX ECOSYSTEM</p>  
+<p style="font-weight:bold;letter-spacing:2px">ONE MAN • ONE VISION</p>  
+<div class="eco-diagram">  
+<div class="eco-ring"></div>  
+<div class="eco-center"><b>BSS1815</b><span>PRO-MAX</span><small>ECOSYSTEM</small></div>  
+<div class="eco-node eco-n1">BSS1815<small>COMMUNITY</small></div>  
+<div class="eco-node eco-n2">MAXIMAX<small>MULTI SERVICES</small></div>  
+<div class="eco-node eco-n3">PRO-MAX<small>BEAT LAB</small></div>  
+<div class="eco-node eco-n4">LÉOGÂNE<small>INFO</small></div>  
+<div class="eco-node eco-n5">PRO-MAX<small>ACADÉMIE</small></div>  
+<div class="eco-node eco-n6">PRO-MAX<small>FM 106.5</small></div>  
+</div>  
+<div class="eco-buttons">  
+<a class="eco-btn" href="#community">🏛 BSS1815 COMMUNITY</a>  
+<a class="eco-btn" href="#promaxfm">📻 PRO-MAX FM 106.5 FM</a>  
+<a class="eco-btn" href="#maximax">💼 MAXIMAX MULTI SERVICES</a>  
+<a class="eco-btn" href="#academy">🎓 PRO-MAX ACADÉMIE</a>  
+<a class="eco-btn" href="#beat-lab">🎹 PRO-MAX BEAT LAB</a>  
+<a class="eco-btn" href="#leogane-info">📰 LÉOGÂNE INFO</a>  
+</div>  
+<p class="intro">Jis 6 ti bouton sa yo klikab — yo mennen w EKZAK nan pwòp plas yo nan platfòm nan menm.</p>  
+</div>  
+<div class="grid" style="margin-top:30px">  
+<article class="card">  
+<img src="./briyant-soley-signo-1815.png" alt="BSS1815 COMMUNITY" class="card-logo">  
+<h3>🏛 BSS1815 COMMUNITY</h3>  
+<p>Manm, dirijan, mizisyen, fanatik, eritaj ak kominote.</p>  </article>  
+<article class="card">  
+<img src="./pro-max-fm106.5" alt="PRO-MAX FM 106.5 FM" class="card-logo">  
+<h3>📻 PRO-MAX FM 106.5 FM</h3>  
+<p>Radyo LIVE, nouvèl, mizik, podcast ak medya dijital.</p>  </article>  
+<article class="card">  
+<img src="./maximax-multi-services.jpg" alt="MAXIMAX MULTI SERVICES" class="card-logo">  
+<h3>💼 MAXIMAX MULTI SERVICES</h3>  
+<p>Imigrasyon, sèvis administratif ak asistans pwofesyonèl.</p>  </article>  
+<article class="card">  
+<img src="./pro-max-academie.png" alt="PRO-MAX ACADÉMIE" class="card-logo">  
+<h3>🎓 PRO-MAX ACADÉMIE</h3>  
+<p>Fòmasyon, teknoloji, AI ak sètifikasyon.</p>  </article>  
+<article class="card">  
+<img src="./maxi-max-beatlab.png" alt="PRO-MAX BEAT LAB" class="card-logo">  
+<h3>🎹 PRO-MAX BEAT LAB</h3>  
+<p>Beat Maker, piano, aranjman ak pwodiksyon mizik.</p>  </article>  
+<article class="card">  
+<img src="./leogane-info.jpg" alt="LÉOGÂNE INFO" class="card-logo">  
+<h3>📰 LÉOGÂNE INFO</h3>  
+<p>PON ANT FLORID AK LAKAY. Nouvèl, kominote, jounalis ak enfòmasyon.</p>  </article>  
+</div>  
+</section>  
+<!-- DIGITAL MANAGEMENT MODULES -->  
+<section id="modules">  
+<h2>MODIL PRENSIPAL YO</h2>  
+<div class="grid" id="modulesGrid"></div>  
+</section>  
+<!-- =====================================================  
+     BSS1815 COMMUNITY  
+     RESTORED AUTOMATIC SLIDESHOW — 212 MEDIA  
+     ===================================================== -->  
+<section id="community">  
+<h2>BRIYANT SOLÈY SIGNO 1815</h2>  
+<!-- LOGO BRIYANT SOLÈY SIGNO 1815 — HOMEPAGE — VRE NON: briyant-soley-signo-1815.png -->  
+<div class="logo-box">  
+<img src="./briyant-soley-signo-1815.png" alt="BRIYANT SOLÈY SIGNO 1815">  
+</div>  
+<p class="intro">  
+Istwa, eritaj ak kominote BSS1815.  
+</p>  
+<div class="slideshow">  
+<div id="slideStage"  
+style="min-height:220px;display:grid;place-items:center;background:#000;border:2px solid var(--orange);border-radius:15px;overflow:hidden">  
+<img  
+src="./bss1815.jpg"  
+id="slideImage"  
+alt="BSS1815 Community">  
+</div>  
+<p id="slideCaption" style="overflow-wrap:anywhere"></p>  
+<p id="slideStatus" role="status" aria-live="polite"></p>  
+<div class="actions">  
+<button type="button" id="slidePrev">  
+◀ PREVIOUS  
+</button>  
+<button type="button" id="slidePause">  
+⏸ PAUSE  
+</button>  
+<button type="button" id="slideNext">  
+NEXT ▶  
+</button>  
+</div>  
+</div>  
+</section>  
+<!-- PRO-MAX FM 106.5 FM -->  
+<section id="memorandum">  
+<h2>MEMORANDUM — 4 EWO NOU PAP JANM BLIYE</h2>  
+<p class="intro">Nou pap janm bliye nou. Eritaj la rete vivan.</p>  
+<div class="grid">  
+<article class="card" style="text-align:center"><h3>LECLERC F</h3><p>Yon ewo nou pap janm bliye. Non l rete nan istwa BSS1815 la.</p><p>NOU PAP JANM BLIYE NOU</p></article>  
+<article class="card" style="text-align:center"><h3>KONKONT</h3><p>Transmisyon BSS la. San li, band lan te ap bloke.</p><p>NOU PAP JANM BLIYE NOU</p></article>  
+<article class="card" style="text-align:center"><h3>PAPOUCHE STRATEJ</h3><p>Toujou jwenn yon plan pou debloke BSS pa nenpòt mwayen.</p><p>NOU PAP JANM BLIYE NOU</p></article>  
+<article class="card" style="text-align:center"><h3>MARTHONE PIERRE ALIAS TI RAT</h3><p>Fondasyon istwa BSS la. San Ti Rat, BSS jodi a pa ta egziste.</p><p>NOU PAP JANM BLIYE NOU</p></article>  
+</div></section>  <section id="promaxfm">  
+<h2>📻 PRO-MAX FM 106.5 FM — LA FORCE DU SON</h2>  
+<!-- FOTO #3 — LOGO PROMAX FM — VRE NON: pro-max-fm106.5 -->  
+<div class="logo-box">  
+<img src="./pro-max-fm106.5" alt="PRO-MAX FM 106.5 FM" width="520" height="200">  
+</div>  
+<p class="intro">  
+Radyo LIVE PRO-MAX FM 106.5 FM konekte ak platfòm BSS1815 PRO-MAX DMP.  
+</p>  
+<div class="radio-panel">  
+<div class="radio-panel-header">  
+<h3>● ON AIR — PRO-MAX FM 106.5 FM</h3>  
+<p>LA RADIO DE TOUS, PARTOUT ET TOUJOURS.</p>  
+<div class="actions">  
+<a class="btn"  
+href="https://pro-maxfm.com/"  
+target="_blank"  
+rel="noopener noreferrer">  
+📻 ENTER PRO-MAX FM  
+</a>  
+<a class="btn"  
+href="https://pro-maxfm.com/#live"  
+target="_blank"  
+rel="noopener noreferrer">  
+▶ ÉCOUTER EN DIRECT  
+</a>  
+</div>  
+</div>  
+<iframe  
+class="radio-frame"  
+title="PRO-MAX FM 106.5 FM — LIVE RADIO"  
+src="https://pro-maxfm.com/"  
+loading="lazy"  
+allow="autoplay; fullscreen"  
+referrerpolicy="strict-origin-when-cross-origin">  
+</iframe>  
+</div>  
+</section>  
+<!-- MAXIMAX MULTI SERVICES -->  
+<section id="maximax">  
+<h2>💼 MAXIMAX MULTI SERVICES</h2>  
+<!-- LOGO MAXIMAX — BYEN PLASE — PA KOUPÉ — VRE NON: maximax-multi-services.jpg -->  
+<div class="logo-box">  
+<img src="./maximax-multi-services.jpg" alt="MAXIMAX MULTI SERVICES" width="520" height="200" style="object-fit:contain">  
+</div>  
+<p class="intro">  
+Immigration, Notary, Taxes, Insurance, Real Estate, Business, Translation, Travel ak lòt sèvis pwofesyonèl.  
+</p>  
+<div class="center">  
+<a href="./maximax/index.html" class="btn">  
+ENTER MAXIMAX MULTI SERVICES  
+</a>  
+</div>  <div id="maximax-services" class="maximax-module-block">  
+<h2>16 CORE SERVICES</h2>  
+<p class="intro">Every service opens its real dedicated page.</p>  
+<div class="grid">  <a class="card maximax-card" href="/maximax/pages/notary.html">  
+<span class="maximax-number">01</span>  
+<div class="maximax-icon">✍🏽</div>  
+<h3>Notary Services</h3>  
+<p>Professional notary assistance and document services.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/taxes.html">  
+<span class="maximax-number">02</span>  
+<div class="maximax-icon">🧾</div>  
+<h3>Tax Services</h3>  
+<p>Tax preparation and professional tax support.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/immigration-services.html#immigrationForms">  
+<span class="maximax-number">03</span>  
+<div class="maximax-icon">🗽</div>  
+<h3>Immigration Services</h3>  
+<p>USCIS immigration forms and administrative assistance.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/immigration-services.html#eoirForms">  
+<span class="maximax-number">04</span>  
+<div class="maximax-icon">⚖️</div>  
+<h3>EOIR + BIA</h3>  
+<p>Immigration court information, forms and administrative resources.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/insurance.html">  
+<span class="maximax-number">05</span>  
+<div class="maximax-icon">🛡️</div>  
+<h3>Insurance Services</h3>  
+<p>Life, health, auto and property insurance resources.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/real-estate.html">  
+<span class="maximax-number">06</span>  
+<div class="maximax-icon">🏠</div>  
+<h3>Real Estate Services</h3>  
+<p>Real estate information and professional service resources.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/business.html">  
+<span class="maximax-number">07</span>  
+<div class="maximax-icon">💼</div>  
+<h3>Business Services</h3>  
+<p>Business registration and administrative assistance.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/apostille.html">  
+<span class="maximax-number">08</span>  
+<div class="maximax-icon">📜</div>  
+<h3>Apostille Services</h3>  
+<p>Document authentication and apostille assistance.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/travel-dmv.html">  
+<span class="maximax-number">09</span>  
+<div class="maximax-icon">✈️</div>  
+<h3>Travel + DMV</h3>  
+<p>Travel documentation and motor vehicle service resources.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/ai-center.html">  
+<span class="maximax-number">10</span>  
+<div class="maximax-icon">🤖</div>  
+<h3>AI Center</h3>  
+<p>Intelligent assistance and digital service support.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/form-helper.html">  
+<span class="maximax-number">11</span>  
+<div class="maximax-icon">📋</div>  
+<h3>Form Helper</h3>  
+<p>Administrative form completion assistance.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/career-tracker.html">  
+<span class="maximax-number">12</span>  
+<div class="maximax-icon">📈</div>  
+<h3>Career Tracker</h3>  
+<p>Career development and employment tracking resources.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/translation-ai.html">  
+<span class="maximax-number">13</span>  
+<div class="maximax-icon">🌐</div>  
+<h3>Translation AI</h3>  
+<p>Multilingual translation and communication assistance.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/chat.html">  
+<span class="maximax-number">14</span>  
+<div class="maximax-icon">💬</div>  
+<h3>Chat 24/7</h3>  
+<p>Digital communication and customer assistance.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/try-ai.html">  
+<span class="maximax-number">15</span>  
+<div class="maximax-icon">⚡</div>  
+<h3>Try AI</h3>  
+<p>Explore intelligent tools and AI-powered assistance.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/credit-repair.html">  
+<span class="maximax-number">16</span>  
+<div class="maximax-icon">💳</div>  
+<h3>Credit Repair</h3>  
+<p>Credit education and credit improvement resources.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  
+</div>  
+</div>  <div id="maximax-centers" class="maximax-module-block">  
+<h2>11 DIGITAL &amp; SPECIALIZED CENTERS</h2>  
+<p class="intro">Professional digital resources, administrative services and client management centers.</p>  
+<div class="grid">  <a class="card maximax-card" href="/maximax/pages/government-forms.html">  
+<span class="maximax-number">01</span>  
+<div class="maximax-icon">🏛️</div>  
+<h3>Government Forms</h3>  
+<p>Government forms and official administrative resources.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/non-contested-divorce.html">  
+<span class="maximax-number">02</span>  
+<div class="maximax-icon">📑</div>  
+<h3>Non-Contested Divorce</h3>  
+<p>Uncontested divorce document preparation resources.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/document-checklist.html">  
+<span class="maximax-number">03</span>  
+<div class="maximax-icon">✅</div>  
+<h3>Document Checklist</h3>  
+<p>Document requirements and preparation checklists.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/document-center.html">  
+<span class="maximax-number">04</span>  
+<div class="maximax-icon">📂</div>  
+<h3>Document Center</h3>  
+<p>Document organization and digital document services.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/appointment-center.html">  
+<span class="maximax-number">05</span>  
+<div class="maximax-icon">📅</div>  
+<h3>Appointment Center</h3>  
+<p>Appointment requests and service scheduling.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/client-portal.html">  
+<span class="maximax-number">06</span>  
+<div class="maximax-icon">👤</div>  
+<h3>Client Portal</h3>  
+<p>Client access and professional service management.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/contact-center.html">  
+<span class="maximax-number">07</span>  
+<div class="maximax-icon">☎️</div>  
+<h3>Contact Center</h3>  
+<p>Contact Maximax Multi Services for assistance.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/payment-center.html">  
+<span class="maximax-number">08</span>  
+<div class="maximax-icon">💰</div>  
+<h3>Payment Center</h3>  
+<p>Service payment information and payment access.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/receipt-center.html">  
+<span class="maximax-number">09</span>  
+<div class="maximax-icon">🧾</div>  
+<h3>Receipt Center</h3>  
+<p>Payment receipts and transaction documentation.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/invoice-center.html">  
+<span class="maximax-number">10</span>  
+<div class="maximax-icon">📄</div>  
+<h3>Invoice Center</h3>  
+<p>Professional service invoices and billing information.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  <a class="card maximax-card" href="/maximax/pages/service-request-center.html">  
+<span class="maximax-number">11</span>  
+<div class="maximax-icon">📨</div>  
+<h3>Service Request Center</h3>  
+<p>Submit professional service requests to Maximax Multi Services.</p>  
+<span class="maximax-open">OPEN CENTER →</span>  
+</a>  
+</div>  
+</div>  
+</section>  
+<!-- PRO-MAX ACADEMIE -->  
+<section id="academy">  
+<h2>🎓 PRO-MAX ACADÉMIE</h2>  
+<!-- LOGO PRO-MAX ACADÉMIE — VRE NON: pro-max-academie.png -->  
+<div class="logo-box">  
+<img src="./pro-max-academie.png" alt="PRO-MAX ACADÉMIE" width="520" height="200">  
+</div>  
+<p class="intro">  
+Sant fòmasyon, Real Estate School, Insurance School, Journalism School ak teknoloji AI.  
+</p>  
+<!-- LEKÒL JOUNALIS — ANBA PRO-MAX ACADÉMIE — KÒD: lekol-jounalis.png -->  
+<div class="logo-box">  
+<img src="./lekol-jounalis.png" alt="LEKÒL JOUNALIS — PRO-MAX ACADÉMIE" width="520" height="200">  
+</div>  
+<h2>📰 LEKÒL JOUNALIS</h2>  
+<p class="intro">  
+Anba PRO-MAX ACADÉMIE — Fòmasyon Jounalis, Radyo, Repòtaj ak Kominikasyon.  
+</p>  
+<!-- FIN LEKÒL JOUNALIS -->  
+<div class="center">  
+<a href="./academy/index.html" class="btn">  
+ENTER PRO-MAX ACADÉMIE  
+</a>  
+</div>  
+</section>  
+<!-- PRO-MAX BEAT LAB -->  
+<section id="beat-lab">  
+<h2>🎹 PRO-MAX BEAT LAB</h2>  
+<!-- LOGO PRO-MAX BEAT LAB — VRE NON: maxi-max-beatlab.png -->  
+<div class="logo-box">  
+<img src="./maxi-max-beatlab.png" alt="PRO-MAX BEAT LAB" width="520" height="200">  
+</div>  
+<p class="intro">  
+Espas pou Beat Maker, melodi, piano, mixaj ak pwodiksyon mizik.  
+</p>  
+<div class="center">  
+<a href="./pro-max-beat-lab.html" class="btn">  
+ENTER BEAT LAB  
+</a>  
+</div>  
+</section>  
+<!-- LEOGANE INFO -->  
+<section id="leogane-info">  
+<h2>📰 LÉOGÂNE INFO</h2>  
+<!-- LOGO LÉOGÂNE INFO — VRE NON: leogane-info.jpg -->  
+<div class="logo-box">  
+<img src="./leogane-info.jpg" alt="LÉOGÂNE INFO" width="520" height="200">  
+</div>  
+<p class="intro">  
+PON ANT FLORID AK LAKAY. YON VWA KI RASANBLE NOU.  
+</p>  
+<div class="grid">  
+<article class="card">  
+<h3>SE PA ONFOS, SE INFO</h3>  
+<p>Enfòmasyon, nouvèl, repòtaj ak lavi kominotè.</p>  
+</article>  
+<article class="card">  
+<h3>SE PA VEVWA, SE VWA</h3>  
+<p>Yon medya ki pote vwa kominote a pi lwen.</p>  
+</article>  
+<article class="card">  
+<h3>PON ANT FLORID AK LAKAY</h3>  
+<p>Léogâne, Florid, Ayiti ak dyaspora a ansanm.</p>  
+</article>  
+</div>  
+<div class="actions">  
+<a href="https://www.facebook.com/share/1CydsMYFqV/?mibextid=wwXIfr" class="btn" target="_blank" rel="noopener noreferrer">  
+ENTER LÉOGÂNE INFO  
+</a>  
+</div>  
+</section>  
+<!-- DEVAN DEVAN NET -->  
+<section id="ddn">  
+<h2>🌎 DEVAN DEVAN NÈT™</h2>  
+<!-- DEVAN DEVAN NÈT — JAN OU TE BA LI A — VRE NON: devan-devan-net.png -->  
+<div class="logo-box">  
+<img src="./devan-devan-net.png" alt="DEVAN DEVAN NÈT" width="520" height="200">  
+</div>  
+<p class="intro">  
+BATI POU JODI A • PARE POU DEMEN.  
+</p>  
+<div class="center">  
+<a href="./devan-devan-net.html" class="btn">  
+ENTER DEVAN DEVAN NÈT  
+</a>  
+</div>  
+</section>  
+<!-- CONTACT -->  
+<section id="contact">  
+<h2>KONTAK &amp; REZO SOSYAL</h2>  
+<div class="contact-grid">  
+<div class="contact-card">  
+<h3>🇺🇸 USA</h3>  
+<p class="contact-line">  
+📞 <a href="tel:+14076405166">(407) 640-5166</a>  
+</p>  
+<p class="contact-line">  
+📞 <a href="tel:+13175381150">(317) 538-1150</a>  
+</p>  
+</div>  
+<div class="contact-card">  
+<h3>🇭🇹 HAÏTI</h3>  
+<p class="contact-line">  
+📞 <a href="tel:+50942544447">+509 4254 4447</a>  
+</p>  
+<p class="contact-line">  
+📞 <a href="tel:+50943437488">+509 4343 7488</a>  
+</p>  
+</div>  
+<div class="contact-card">  
+<h3>✉ EMAIL</h3>  
+<p>  
+<a href="mailto:bss1815promaxdmp@gmail.com">  
+bss1815promaxdmp@gmail.com  
+</a>  
+</p>  
+</div>  
+</div>  
+<h2>10 REZO SOSYAL</h2>  
+<div class="socials">  
+<a class="facebook" href="https://www.facebook.com/share/1By3KvYRrM/" target="_blank" rel="noopener noreferrer">  
+<img src="https://cdn.simpleicons.org/facebook/1877F2" alt="">  
+<span>Facebook</span>  
+</a>  
+<a class="whatsapp" href="https://wa.me/50943437488" target="_blank" rel="noopener noreferrer">  
+<img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="">  
+<span>WhatsApp</span>  
+</a>  
+<a class="tiktok" href="https://www.tiktok.com/@maximax1960" target="_blank" rel="noopener noreferrer">  
+<img src="https://cdn.simpleicons.org/tiktok/FE2C55" alt="">  
+<span>TikTok</span>  
+</a>  
+<a class="instagram" href="https://www.instagram.com/lebaron072/" target="_blank" rel="noopener noreferrer">  
+<img src="https://cdn.simpleicons.org/instagram/E4405F" alt="">  
+<span>Instagram</span>  
+</a>  
+<a class="telegram" href="https://t.me/bss1815dmp" target="_blank" rel="noopener noreferrer">  
+<img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="">  
+<span>Telegram</span>  
+</a>  
+<a class="youtube" href="https://www.youtube.com/@BSS1815PROMAXDMP" target="_blank" rel="noopener noreferrer">  
+<img src="https://cdn.simpleicons.org/youtube/FF0033" alt="">  
+<span>YouTube</span>  
+</a>  
+<a class="spotify" href="https://open.spotify.com/user/31tjmtdar45qgcpjpiwps5rqrici" target="_blank" rel="noopener noreferrer">  
+<img src="https://cdn.simpleicons.org/spotify/1ED760" alt="">  
+<span>Spotify</span>  
+</a>  
+<a class="twitter" href="https://x.com/w05g2m" target="_blank" rel="noopener noreferrer">  
+<img src="https://cdn.simpleicons.org/x/FFFFFF" alt="">  
+<span>X / Twitter</span>  
+</a>  
+<a class="truth" href="https://truthsocial.com/@briyant_soley_1815" target="_blank" rel="noopener noreferrer">  
+<img src="https://cdn.simpleicons.org/truthsocial/7866FF" alt="">  
+<span>Truth Social</span>  
+</a>  
+<a class="linkedin" href="https://www.linkedin.com/in/maximax-multi-services-075ba2314" target="_blank" rel="noopener noreferrer">  
+<img src="https://cdn.simpleicons.org/linkedin/0A66C2" alt="">  
+<span>LinkedIn</span>  
+</a>  
+</div>  
+</section>  
+</main>  
+<!-- FOOTER -->  
+<footer>  
+<strong>BSS1815 PRO-MAX DMP</strong>  
+<p>DEVAN DEVAN NÈT™</p>  
+<p>BATI POU JODI A • PARE POU DEMEN</p>  
+<p>© <span id="year"></span> BSS1815 PRO-MAX DMP</p>  
+</footer>  
+<script>  
+"use strict";  
+document.getElementById("year").textContent =  
+new Date().getFullYear();  
+/* LANGUAGE */  
+function setLang(lang){  
+document.documentElement.lang=lang;  
+}  
+/* DIGITAL MANAGEMENT MODULES */  
+const moduleData=[  
+["🤖","AI CENTER","./ai-center.html"],  
+["👥","CRM SYSTEM","./modules/crm/index.html"],  
+["📢","COMMUNICATION CENTER","./modules/communication/index.html"],  
+["🎨","FLYER STUDIO","./modules/flyer-studio/index.html"],  
+["📋","DIGITAL REGISTRY","./modules/registry/index.html"],  
+["📅","EVENT MANAGEMENT","./modules/events/index.html"],  
+["📄","DOCUMENT CENTER","./modules/documents/index.html"],  
+["📣","ANNOUNCEMENT CENTER","./modules/announcements/index.html"],  
+["💰","FINANCE","./modules/finance/index.html"],  
+["🎥","MEDIA GALLERY","./modules/media/index.html"],  
+["📊","REPORTS & ANALYTICS","./modules/reports/index.html"],  
+["🎫","HELP DESK","./modules/help-desk/index.html"],  
+["📻","PRO-MAX FM 106.5 FM","https://pro-maxfm.com/"],  
+["🔐","ADMIN DASHBOARD","./admin-login.html"],  
+["📰","LÉOGÂNE INFO","#leogane-info"]  
+];  
+const modulesGrid=document.getElementById("modulesGrid");  
+moduleData.forEach(([icon,name,url])=>{  
+const a=document.createElement("a");  
+a.href=url;  
+a.className="card";  
+const h3=document.createElement("h3");  
+h3.textContent=icon+" "+name;  
+const p=document.createElement("p");  
+p.textContent="OPEN MODULE";  
+a.append(h3,p);  
+modulesGrid.appendChild(a);  
+});  
+/* =====================================================  
+   COMMUNITY SLIDESHOW  
+   ALL 212 ORIGINAL MEDIA FILES  
+   ===================================================== */  
+const slides=Object.freeze([  
+"bss.jpg","maa.jpg","max.jpg","alèt.jpg",  
+"andy.jpg","dèdè.jpg","maxl.jpg","ralph.jpg",  
+"cols1.jpg","nadou.jpg","tifrè.jpg","jq-max.jpg",  
+"brunel.jpg","kendy2.jpg","landry.jpg","madina.jpg",  
+"michel.jpg","nadou2.jpg","roro8.jpg","rorony.jpg",  
+"soson.jpg","tania.jpg","ti-frè.jpg","ti-rat.jpg",  
+"valery.jpg","yguens.jpg","badin-s.jpg","bouboul.jpg",  
+"bss1815.jpg","cange-d.jpg","lebaron.jpg","marassa.jpg",  
+"montina.jpg","paulema.jpg","pro-max.jpg","pèrodin.jpg",  
+"sindy-b.jpg","la-difference.mp4","ralph-florial.jpg","leroy.mp4",  
+"bonjou.mp4","max-in-blue.jpg","maximax_multi_serv.jpeg","why-max.mp4",  
+"promax.mp4","maximax.mp4","montina.mp4","promax1.mp4",  
+"promax2.mp4","promax3.mp4","the-done.mp4","l'orateur.mp4",  
+"roro-laja.mp4","pro-max-fm.mp4","instructor.mp4","l'orateur2.mp4",  
+"the-vision.mp4","yeah-he-is.mp4","pro-max-dmp.mp4","montina-prof.mp4",  
+"ti-marasa-yo.mp4","formé-jodi-a.mp4","la-confusion.mp4","max-is-the-man.mp4",  
+"pro-max-dmp-II.mp4","montina-le-prof.mp4","max-alias-baron.mp4","bati-pou-jodi-a.mp4",  
+"devan-devan-net.mp4","ersulie-danthor.mp4","laforce-du-son.mp4","la-presentation.mp4",  
+"pro-max-academie.mp4","pro-max-beat-lab.mp4","confusion-totale.mp4","insurance-school.mp4",  
+"majistra-mauclaire.mp4","bss1815pro-maxdmp.mp4","videoprof.mp4","why-me.mp4",  
+"ti-chery.jpg","warrens.jpg","fanfan.decoline.jpg","asmide.jpg",  
+"yole.jpg","tania2.jpg","papouche.jpg","heritage.jpg",  
+"team-angrenay.jpg","sfc-5-stars.jpg","team-angrenaye.jpg","team-san-presyon.jpg",  
+"max-on-the-air.jpg","perodin.jpg","maxle.jpg","doodly.jpg",  
+"roro-8.jpg","warrens-v.jpg","ones-g.jpg","dede.jpg",  
+"jij-mayan-1.jpg","mass-vokal.jpg","maximax-m-s.jpg","max-the-man.jpg",  
+"ti-fre.jpg","the-change.jpg","jij-mayan2.jpg","montinat.jpg",  
+"ti-la-france.jpg","jij-mayan-3.jpg","ti-marassa.jpg","the-change-1.jpg",  
+"the-plan.jpg","sonsonn.jpeg","thin-khard.jpg","maximax-2.jpg",  
+"y-max.jpg","roro-ny.jpg","le-baron.jpg","prez-tirat.jpg",  
+"the-one.jpg","andy.jpeg","roro-1lajan.jpg","roro-p-p.jpg",  
+"prez-papit.jpg","may-1.jpg","fanfan-d.jpg","ti-renold.jpg",  
+"asmide1.jpg","jeff-c.jpg","tania-f.jpg","jude.jpg",  
+"andre-a.jpg","nadege.jpg","macu-1.jpg","prez-aly.jpg",  
+"sonson-m.jpg","brunel-t.jpg","roro-lj.jpg","ti-papouche.jpg",  
+"michel-b.jpg","tatane.jpg","la-belle-yole.jpg","tila-france.jpg",  
+"ralph-p.jpg","ti-marassa2.jpg","vp-ernso.jpg","fanfan2.jpg",  
+"paulema2.jpg","tifre2.jpg","tichery.jpg","jij-mayan.jpg",  
+"yguens2.jpg","heuch-love.jpg","cange-0.jpg","prez-aly-2.jpg",  
+"anpere-doudou.jpg","rivelino.jpg","tatane-vp.jpg","montinat2.jpg",  
+"prezidan-aly.jpg","max-louis.jpg","paulema21.jpg","le-baron1.jpg",  
+"devan-devan-net.jpg","system-akayik.jpg","montina-prof.jpg","systeme-akayik.jpg",  
+"derosier.jpg","odeline-ademe.jpg","nadia-lafortune.jpg","max-is-the-man.jpg",  
+"maxi-max.mp4","bss1815-pro-max-dmp.jpg","sonson-felix.jpg","maximax-multi-services.mp4",  
+"tania-felix.jpg","ladifference1.jpg","la-difference1.jpg","ralph-florial.webp",  
+"whyme.mp4","la-force-du-son.mp4","majistra-mauclair.mp4","video-prof-avatar.mp4",  
+"warens-v.jpg","fanfan-decoline.jpg","max-louis-game-changer.jpg","ti-lafrance.jpg",  
+"think-hard.jpg","the-man.jpg","the-done.jpg","jeff-colin.jpg",  
+"andre-asouman.jpg","nadiala-fortune2.jpg","sindy-andrevil.jpg","max-louis-alias-le-baron-la-seule-difference.jpg",  
+"michel-enfatigab.jpg","vice-president-tatane.jpg","vice-president-ernso.jpg","anperè-doudou.jpg",  
+"devan-devannèt.jpg","system-akayik2.jpg","private-zone.webp","admin_super_admin.png",  
+"entegrasyon.mp4","yon-baron-pa-yon-jwèt.mp4","one-platform.jpg","one_man_one_vision.jpg",  
+"it-is-what-it-is.jpg","ou-atake-move-lè.mp4",  
+"leader.mp4","bss1815pro-max-ap-bati.mp4"  
+]);  
+/* =====================================================  
+   AUTOMATIC SLIDESHOW ENGINE  
+   ===================================================== */  
+(()=>{  
+const stage=document.getElementById("slideStage");  
+const caption=document.getElementById("slideCaption");  
+const status=document.getElementById("slideStatus");  
+const pause=document.getElementById("slidePause");  
+const paths=[  
+"./assets/slideshow/",  
+"./"  
+];  
+let index=0;  
+let playing=true;  
+let ready=false;  
+let media=null;  
+let advanceTimer=null;  
+let loadTimer=null;  
+let generation=0;  
+const clearAdvance=()=>clearTimeout(advanceTimer);  
+function discard(){  
+clearAdvance();  
+clearTimeout(loadTimer);  
+if(media&&media.tagName==="VIDEO"){  
+media.pause();  
+media.removeAttribute("src");  
+media.load();  
+}  
+media=null;  
+ready=false;  
+}  
+function schedule(){  
+clearAdvance();  
+if(!playing||!ready||document.hidden)return;  
+if(media.tagName==="VIDEO"){  
+media.play().catch(()=>{});  
+}  
+advanceTimer=setTimeout(  
+()=>show(index+1),  
+media.tagName==="VIDEO"?8000:4000  
+);  
+}  
+function show(next,direction=1,attempts=0){  
+const ticket=++generation;  
+discard();  
+if(attempts>=slides.length){  
+playing=false;  
+pause.textContent="▶ PLAY";  
+caption.textContent="";  
+stage.textContent="Okenn medya pa chaje.";  
+status.textContent=  
+"Verifye fichye yo nan assets/slideshow oswa rasin pwojè a.";  
+return;  
+}  
+index=((next%slides.length)+slides.length)%slides.length;  
+const file=slides[index];  
+const video=/\.mp4$/i.test(file);  
+caption.textContent=file  
+.replace(/\.[^.]+$/,"")  
+.replace(/[-_]/g," ")  
+.toUpperCase();  
+status.textContent=  
+"MEDIA "+(index+1)+" / "+slides.length+" — Chajman...";  
+function attempt(pathIndex){  
+if(ticket!==generation)return;  
+if(pathIndex>=paths.length){  
+show(index+direction,direction,attempts+1);  
+return;  
+}  
+clearTimeout(loadTimer);  
+if(media&&media.tagName==="VIDEO"){  
+media.pause();  
+media.removeAttribute("src");  
+media.load();  
+}  
+const el=document.createElement(  
+video?"video":"img"  
+);  
+media=el;  
+ready=false;  
+el.style.cssText=  
+"display:block;width:100%;height:auto;max-height:600px;object-fit:contain;background:#000;margin:auto;border:0;border-radius:12px";  
+if(video){  
+el.muted=true;  
+el.playsInline=true;  
+el.controls=true;  
+el.preload="auto";  
+}else{  
+el.id="slideImage";  
+el.alt=caption.textContent;  
+}  
+let settled=false;  
+function failed(){  
+if(  
+settled||  
+ticket!==generation||  
+media!==el  
+)return;  
+settled=true;  
+clearTimeout(loadTimer);  
+attempt(pathIndex+1);  
+}  
+function loaded(){  
+if(  
+settled||  
+ticket!==generation||  
+media!==el  
+)return;  
+settled=true;  
+clearTimeout(loadTimer);  
+ready=true;  
+status.textContent=  
+"MEDIA "+(index+1)+" / "+slides.length;  
+schedule();  
+}  
+el.addEventListener(  
+video?"loadeddata":"load",  
+loaded,  
+{once:true}  
+);  
+el.addEventListener(  
+"error",  
+failed,  
+{once:true}  
+);  
+if(video){  
+el.addEventListener("ended",()=>{  
+if(  
+ticket===generation&&  
+media===el&&  
+playing  
+){  
+show(index+1);  
+}  
+});  
+}  
+stage.replaceChildren(el);  
+loadTimer=setTimeout(failed,10000);  
+el.src=paths[pathIndex]+encodeURIComponent(file);  
+}  
+attempt(0);  
+}  
+function toggle(){  
+playing=!playing;  
+pause.textContent=playing?"⏸ PAUSE":"▶ PLAY";  
+if(playing){  
+if(!media){  
+show(index);  
+}else{  
+schedule();  
+}  
+}else{  
+clearAdvance();  
+if(media?.tagName==="VIDEO"){  
+media.pause();  
+}  
+}  
+}  
+document.getElementById("slidePrev")  
+.addEventListener("click",()=>show(index-1,-1));  
+document.getElementById("slideNext")  
+.addEventListener("click",()=>show(index+1));  
+pause.addEventListener("click",toggle);  
+document.addEventListener("visibilitychange",()=>{  
+if(document.hidden){  
+clearAdvance();  
+if(media?.tagName==="VIDEO"){  
+media.pause();  
+}  
+}else{  
+schedule();  
+}  
+});  
+show(0);  
+})();  
+/* =====================================================  
+   CENTRAL AI — LIVE CHAT  
+   API BACKEND KENBE — PA TOUCHE — SOU NETLIFY  
+   ===================================================== */  
+const AI_PROJECTS=Object.freeze({  
+community:{project:"bss1815"},  
+fm:{project:"pro-max-fm"},  
+maximax:{project:"maximax"},  
+"academie-parent":{  
+project:"academy",  
+school:"General Academy"  
+},  
+academie:{  
+project:"academy",  
+school:"General Academy"  
+},  
+beatmaker:{  
+project:"academy",  
+school:"Beat Maker AI School"  
+},  
+journalisme:{  
+project:"academy",  
+school:"Journalism School"  
+},  
+leogane:{project:"leogane-info"}  
+});  
+/* CENTRAL AI BACKEND CONNECTION — KENBE — PA TOUCHE */  
+const BSS_AI={  
+current:"community",  
+busy:false,  
+async ask(q){  
+if(  
+typeof q!=="string"||  
+!q.trim()||  
+q.trim().length>8000  
+){  
+throw new Error(  
+"Kesyon an dwe genyen ant 1 ak 8000 karaktè."  
+);  
+}  
+const target=  
+AI_PROJECTS[this.current]||  
+AI_PROJECTS.community;  
+const language=  
+["ht","fr","en"].includes(document.documentElement.lang)  
+?document.documentElement.lang  
+:"ht";  
+const controller=new AbortController();  
+const timer=setTimeout(  
+()=>controller.abort(),  
+50000  
+);  
+try{  
+const r=await fetch(  
+"/.netlify/functions/central-ai",  
+{  
+method:"POST",  
+cache:"no-store",  
+headers:{  
+"Content-Type":"application/json",  
+"Accept":"application/json"  
+},  
+signal:controller.signal,  
+body:JSON.stringify({  
+message:q.trim(),  
+project:target.project,  
+school:target.school||"",  
+language,  
+provider:target.school  
+?"professor"  
+:"openai",  
+mode:target.school  
+?"tutor"  
+:"assistant"  
+})  
+}  
+);  
+let data;  
+try{  
+data=await r.json();  
+}catch(error){  
+if(error.name==="AbortError")throw error;  
+throw new Error(  
+"Repons API envalid — HTTP "+r.status  
+);  
+}  
+if(!r.ok||!data||data.success!==true){  
+throw new Error(  
+typeof data?.error==="string"  
+?data.error  
+:"HTTP "+r.status  
+);  
+}  
+const answer=[  
+data.answer,  
+data.reply,  
+data.response,  
+data.content,  
+data.text  
+].find(  
+v=>typeof v==="string"&&v.trim()  
+);  
+if(!answer){  
+throw new Error(  
+"API a pa retounen repons."  
+);  
+}  
+return answer;  
+}finally{  
+clearTimeout(timer);  
+}  
+}  
+};  
+/* ORIGINAL PROF AVATAR PRESENTATION */  
+function playProfAvatar(){  
+const v=document.getElementById("aiProfAvatar");  
+if(v){  
+v.muted=false;  
+const p=v.play();  
+if(p&&typeof p.catch==="function"){  
+p.catch(()=>{});  
+}  
+}  
+}  
+/* PROJECT SELECTION */  
+document.querySelectorAll(".ai-proj").forEach(b=>{  
+b.addEventListener("click",()=>{  
+if(BSS_AI.busy)return;  
+const proj=b.dataset.proj;  
+if(  
+!Object.prototype.hasOwnProperty.call(  
+AI_PROJECTS,  
+proj  
+)  
+)return;  
+BSS_AI.current=proj;  
+if(proj==="academie-parent"){  
+const box=document.getElementById("ecolesAcademie");  
+box.style.display=  
+box.style.display==="flex"  
+?"none"  
+:"flex";  
+document.getElementById("aiChat").textContent=  
+"PRO-MAX ACADÉMIE — PARAN. Chwazi youn nan 3 lekòl anba l oswa poze kesyon ou.";  
+return;  
+}  
+document.getElementById("aiChat").textContent=  
+"Ou kounye a nan "+b.textContent.trim()+". Poze kesyon ou.";  
+});  
+});  
+/* LIVE AI CHAT */  
+async function sendBSSAI(){  
+const inp=document.getElementById("aiInput");  
+const q=inp.value.trim();  
+const send=document.getElementById("aiSend");  
+if(!q||BSS_AI.busy)return;  
+const chat=document.getElementById("aiChat");  
+const msg=document.createElement("p");  
+const response=document.createElement("p");  
+BSS_AI.busy=true;  
+send.disabled=true;  
+inp.value="";  
+msg.textContent="OU: "+q;  
+response.style.whiteSpace="pre-wrap";  
+response.textContent="AI AP TRETE KESYON AN...";  
+chat.append(msg,response);  
+chat.scrollTop=chat.scrollHeight;  
+try{  
+response.textContent=await BSS_AI.ask(q);  
+}catch(error){  
+response.textContent=  
+"KONEKSYON AI ECHWE — "+  
+(  
+error.name==="AbortError"  
+?"Tan koneksyon an ekspire."  
+:error.message  
+);  
+if(!inp.value)inp.value=q;  
+}finally{  
+BSS_AI.busy=false;  
+send.disabled=false;  
+chat.scrollTop=chat.scrollHeight;  
+}  
+}  
+/* CHAT EVENT CONNECTIONS */  
+document.getElementById("aiSend")  
+.addEventListener("click",sendBSSAI);  
+document.getElementById("aiInput")  
+.addEventListener("keydown",e=>{  
+if(e.key==="Enter"&&!e.isComposing){  
+e.preventDefault();  
+sendBSSAI();  
+}  
+});  
+document.getElementById("aiAvatarPlay")  
+.addEventListener("click",playProfAvatar);  
+/* =====================================================  
+   END — BSS1815 PRO-MAX DMP  
+   DEVAN DEVAN NÈT  
+   ===================================================== */  
+</script>  
+</body>  
+</html>  
+SA ENSTRIKSYON M YO SIYIFI POU WOU SE SA W VLE W FÈ OU PA JANM VLE RESPEKTE PWOJÈ MOUN
