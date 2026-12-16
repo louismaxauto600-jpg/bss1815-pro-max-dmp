@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ht" translate="no">
 <head>
@@ -179,10 +178,6 @@ textarea{
 
 <main>
 
-<!-- =====================================================
-     PROF AVATAR
-     ===================================================== -->
-
 <section class="panel center">
 
   <h2>PROF AVATAR</h2>
@@ -210,10 +205,6 @@ textarea{
   </p>
 
 </section>
-
-<!-- =====================================================
-     CENTRAL AI ECOSYSTEM
-     ===================================================== -->
 
 <section class="panel">
 
@@ -262,10 +253,6 @@ textarea{
 
 </section>
 
-<!-- =====================================================
-     CENTRAL AI TOOLS
-     ===================================================== -->
-
 <section class="panel">
 
   <h2 class="center" data-text="tools">
@@ -276,10 +263,6 @@ textarea{
 
 </section>
 
-<!-- =====================================================
-     AI WORKSPACE
-     ===================================================== -->
-
 <section class="panel">
 
   <h2 class="center">AI WORKSPACE</h2>
@@ -289,8 +272,8 @@ textarea{
   </label>
 
   <select id="provider">
+    <option value="gemini" selected>GOOGLE GEMINI</option>
     <option value="openai">OPENAI</option>
-    <option value="gemini">GOOGLE GEMINI</option>
     <option value="professor">AI PROFESSOR</option>
   </select>
 
@@ -349,10 +332,6 @@ textarea{
 
 </section>
 
-<!-- =====================================================
-     SESSION HISTORY
-     ===================================================== -->
-
 <section class="panel">
 
   <h2 data-text="history">ISTWA SESYON</h2>
@@ -395,23 +374,15 @@ textarea{
 
 const $ = id => document.getElementById(id);
 
-/* =========================================================
-   CENTRAL AI BACKEND
-   ========================================================= */
-
 const ENDPOINTS = Object.freeze({
 
-  openai:"/.netlify/functions/central-ai",
+  openai:"https://bss1815promaxdmp.com/.netlify/functions/central-ai",
 
-  gemini:"/.netlify/functions/central-ai",
+  gemini:"https://bss1815promaxdmp.com/.netlify/functions/central-ai",
 
-  professor:"/.netlify/functions/central-ai"
+  professor:"https://bss1815promaxdmp.com/.netlify/functions/central-ai"
 
 });
-
-/* =========================================================
-   CENTRAL ECOSYSTEM
-   ========================================================= */
 
 const PROJECTS = Object.freeze({
 
@@ -451,10 +422,6 @@ const PROJECTS = Object.freeze({
   }
 
 });
-
-/* =========================================================
-   CENTRAL AI TOOLS
-   ========================================================= */
 
 const TOOLS = Object.freeze({
 
@@ -508,10 +475,6 @@ const TOOLS = Object.freeze({
   }
 
 });
-
-/* =========================================================
-   LANGUAGE SYSTEM — KRE / FRA / ENG
-   ========================================================= */
 
 const TEXT = {
 
@@ -622,10 +585,6 @@ const TEXT = {
 
 };
 
-/* =========================================================
-   CENTRAL AI STATE
-   ========================================================= */
-
 const state = {
 
   language:"ht",
@@ -651,10 +610,6 @@ const has = (object,key) =>
 
 const t = key => TEXT[state.language][key] || key;
 
-/* =========================================================
-   STATUS SYSTEM
-   ========================================================= */
-
 function status(key,detail=""){
 
   state.status=key;
@@ -674,10 +629,6 @@ function status(key,detail=""){
   );
 
 }
-
-/* =========================================================
-   PROJECT SELECTOR
-   ========================================================= */
 
 function renderProjects(){
 
@@ -731,10 +682,6 @@ function renderProjects(){
 
 }
 
-/* =========================================================
-   AI TOOL SELECTOR
-   ========================================================= */
-
 function renderTools(){
 
   const grid=$("toolGrid");
@@ -785,10 +732,6 @@ function renderTools(){
 
 }
 
-/* =========================================================
-   LANGUAGE CONTROL
-   ========================================================= */
-
 function setLanguage(language){
 
   if(!has(TEXT,language)) return;
@@ -831,10 +774,6 @@ function setLanguage(language){
 
 }
 
-/* =========================================================
-   CREATE AI REQUEST
-   ========================================================= */
-
 function createRequest(){
 
   return {
@@ -859,10 +798,6 @@ function createRequest(){
 
 }
 
-/* =========================================================
-   REQUEST VALIDATION
-   ========================================================= */
-
 function validateRequest(request){
 
   if(typeof request.prompt!=="string" ||
@@ -883,10 +818,6 @@ function validateRequest(request){
   }
 
 }
-
-/* =========================================================
-   PROJECT CONTEXT
-   ========================================================= */
 
 function buildMessage(request){
 
@@ -915,10 +846,6 @@ function buildMessage(request){
   ].join("\n");
 
 }
-
-/* =========================================================
-   CENTRAL AI CONNECTION
-   ========================================================= */
 
 async function askAI(request){
 
@@ -1080,10 +1007,6 @@ async function askAI(request){
 
 }
 
-/* =========================================================
-   WORKSPACE CONTROL
-   ========================================================= */
-
 function setBusy(busy){
 
   state.busy=busy;
@@ -1109,10 +1032,6 @@ function setBusy(busy){
   });
 
 }
-
-/* =========================================================
-   EXECUTE CENTRAL AI REQUEST
-   ========================================================= */
 
 async function execute(request){
 
@@ -1173,10 +1092,6 @@ async function execute(request){
   }
 
 }
-
-/* =========================================================
-   SESSION HISTORY
-   ========================================================= */
 
 function renderHistory(){
 
@@ -1264,10 +1179,6 @@ function renderHistory(){
 
 }
 
-/* =========================================================
-   EXISTING PROF AVATAR VIDEO
-   ========================================================= */
-
 const avatar=$("aiProfAvatar");
 
 $("aiAvatarPlay").addEventListener("click",async()=>{
@@ -1301,10 +1212,6 @@ avatar.addEventListener("error",()=>{
   status("avatarError");
 
 });
-
-/* =========================================================
-   BUTTON CONNECTIONS
-   ========================================================= */
 
 document.querySelectorAll("[data-lang]")
   .forEach(button=>{
@@ -1397,10 +1304,6 @@ $("clearHistory").addEventListener("click",()=>{
 
 });
 
-/* =========================================================
-   CENTRAL AI INTERFACE
-   ========================================================= */
-
 window.BSS1815_CENTRAL_AI=Object.freeze({
 
   ask(options={}){
@@ -1415,7 +1318,7 @@ window.BSS1815_CENTRAL_AI=Object.freeze({
 
       language:options.language || state.language,
 
-      provider:options.provider || "openai",
+      provider:options.provider || "gemini",
 
       school:String(options.school || "")
 
@@ -1436,10 +1339,6 @@ window.BSS1815_CENTRAL_AI=Object.freeze({
   }
 
 });
-
-/* =========================================================
-   INITIALIZATION
-   ========================================================= */
 
 $("year").textContent=new Date().getFullYear();
 
@@ -1475,10 +1374,6 @@ status("ready");
 
 </script>
 
-<!-- =====================================================
-     BSS1815 PROF AVATAR LIVE CONNECTION
-     ===================================================== -->
-
 <script
   src="./prof-avatar-controller.js"
   defer>
@@ -1503,8 +1398,6 @@ status("ready");
   src="./prof-avatar-transport.js"
   defer>
 </script>
-
-<!-- END BSS1815 PROF AVATAR LIVE CONNECTION -->
 
 </body>
 </html>
