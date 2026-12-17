@@ -1,3983 +1,1311 @@
-<!DOCTYPE html>
-<html lang="ht" translate="no">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
-<meta name="google" content="notranslate">
-<meta name="description" content="BSS1815 PRO-MAX DMP — Yon sèl platfòm, yon sèl vizyon.">
+BSS_FILE="$(osascript -e 'POSIX path of (choose file with prompt "Chwazi index.html BSS1815 PRO-MAX DMP")')"
 
-<title>BSS1815 PRO-MAX DMP</title>
+if [ -n "$BSS_FILE" ]; then
+
+/usr/bin/perl - "$BSS_FILE" <<'BSS1815_UPDATE'
+
+use strict;
+use warnings;
+use File::Copy qw(copy);
+
+my $file = shift;
+
+die "Chwazi index.html sèlman.\n"
+unless defined $file
+&& $file =~ m{/index\.html$}i
+&& -f $file
+&& !-l $file;
+
+local $/;
+
+open my $input, '<', $file or die $!;
+
+my $html = <$input>;
+
+close $input;
+
+die "OFFICIAL LETTER CENTER pa jwenn.\n"
+unless $html =~ /id="officialLetterPaper"/
+&& $html =~ /id="letterEditor"/
+&& $html =~ /id="letterEditTitle"/;
+
+die "Sistèm dokiman an deja enstale.\n"
+if $html =~ /BSS1815_DOCUMENT_SYSTEM_V2/;
+
+my $module = <DATA>;
+
+$html =~ s{</body>\s*</html>\s*\z}
+{$module\n</body>\n</html>}i
+or die "Estrikti HTML la pa konplè.\n";
+
+my $backup = $file . "." . time . ".bak";
+
+copy($file,$backup) or die $!;
+
+my $temp = $file . "." . $$ . ".tmp";
+
+open my $output, '>', $temp or die $!;
+
+print $output $html or die $!;
+
+close $output or die $!;
+
+rename $temp,$file or die $!;
+
+print "\n====================================\n";
+print "BSS1815 PRO-MAX DMP\n";
+print "MIZAJOU FINI AVEK SIKSE\n";
+print "Fichye: $file\n";
+print "Kopi sekou: $backup\n";
+print "====================================\n";
+
+__DATA__
+
+<!-- BSS1815_DOCUMENT_SYSTEM_V2 -->
 
 <style>
-:root{
- --orange:#ff7900;
- --apricot:#ffac57;
- --panel:#130900;
- --border:rgba(255,121,0,.45);
- --black:#000;
-}
 
-*{box-sizing:border-box}
-
-html{scroll-behavior:smooth}
-
-body{
- margin:0;
- background:linear-gradient(140deg,#000,#1b0b00,#000);
- color:var(--orange);
+#bssFiles{
+ margin:30px auto;
+ padding:25px;
+ border:2px solid #ff7900;
+ border-radius:22px;
+ background:linear-gradient(145deg,#251000,#000);
+ box-shadow:0 0 25px #ff790033;
+ color:#ffac57;
  font-family:Arial,Helvetica,sans-serif;
 }
 
-a{color:inherit;text-decoration:none}
-
-button{
- font:inherit;
- cursor:pointer;
-}
-
-header{
- padding:22px;
- border-bottom:2px solid var(--orange);
+#bssFiles h2{
+ color:#ff7900;
+ font-size:clamp(23px,4vw,35px);
  text-align:center;
- background:linear-gradient(180deg,#000,#190900,#000);
+ margin:10px 0;
 }
 
-header h1{
- margin:8px 0;
- font-size:clamp(32px,6vw,60px);
-}
-
-header p{
- font-weight:bold;
- letter-spacing:2px;
-}
-
-.main-logo{
- width:min(100%,800px);
- min-height:220px;
- margin:12px auto 24px;
- border:2px solid var(--orange);
- border-radius:20px;
- overflow:hidden;
- background:#000;
- box-shadow:0 0 28px #ff790059;
-}
-
-.main-logo img{
- display:block;
- width:100%;
- height:auto;
- min-height:220px;
- object-fit:cover;
-}
-
-.logo-box{
- width:min(100%,520px);
- min-height:200px;
- margin:18px auto;
- border:2px solid var(--orange);
- border-radius:18px;
- overflow:hidden;
- background:#000;
- box-shadow:0 0 22px #ff79004d;
- display:flex;
- align-items:center;
- justify-content:center;
-}
-
-.logo-box img{
- display:block;
- width:100%;
- height:auto;
- min-height:200px;
- object-fit:contain;
-}
-
-.logo-box-circle{
- width:min(100%,520px);
- min-height:200px;
- margin:18px auto;
- border:2px solid var(--orange);
- border-radius:50%;
- overflow:hidden;
- background:#000;
- box-shadow:0 0 28px #ff790073;
-}
-
-.logo-box-circle img{
- display:block;
- width:100%;
- height:auto;
- min-height:200px;
- object-fit:cover;
-}
-
-.card-logo,.card-logo-beatlab{
- width:100%;
- height:220px;
- border:2px solid var(--orange);
- border-radius:12px;
- margin-bottom:12px;
- display:block;
- background:#000;
- object-fit:cover;
-}
-
-.card-logo-beatlab{height:260px}
-
-.logo-link{
- display:block;
- width:min(100%,520px);
- margin:18px auto;
-}
-
-.logo-link .logo-box{margin:0}
-
-nav{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:9px;
- padding:16px;
-}
-
-nav a,.btn,button{
- display:inline-block;
- padding:12px 18px;
- border:1px solid var(--orange);
- border-radius:10px;
- background:#100700;
- color:var(--orange);
- font-weight:bold;
- transition:.2s;
-}
-
-nav a:hover,.btn:hover,button:hover,
-button.active{
- background:var(--orange);
- color:#000;
-}
-
-button:disabled{
- cursor:wait;
- opacity:.6;
-}
-
-main{
- max-width:1250px;
- margin:auto;
- padding:20px;
-}
-
-section{
- padding:45px 16px;
- border-bottom:1px solid var(--border);
-}
-
-h2{
+#bssFiles h3{
+ color:#ffac57;
  text-align:center;
- font-size:clamp(25px,4vw,40px);
-}
-
-.intro{
- max-width:800px;
- margin:12px auto 26px;
- text-align:center;
- line-height:1.7;
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));
- gap:18px;
-}
-
-.card{
- background:linear-gradient(140deg,#241000,#050505);
- padding:24px;
- border:1px solid var(--border);
- border-radius:17px;
- min-width:0;
- overflow-wrap:anywhere;
-}
-
-.card h3{margin-top:0}
-
-.card p{
- line-height:1.7;
- color:var(--apricot);
-}
-
-.card .btn{margin-top:15px}
-
-a.card{display:block}
-
-a.card:hover{
- border-color:var(--apricot);
- box-shadow:0 0 20px #ff790059;
- transform:translateY(-3px);
-}
-
-.hero{
- text-align:center;
- padding:55px 18px;
-}
-
-.hero video{
- display:block;
- width:min(100%,680px);
- margin:20px auto;
- border:2px solid var(--orange);
- border-radius:22px;
-}
-
-.hero h2{font-size:clamp(24px,5vw,44px)}
-
-.center{text-align:center}
-
-.actions{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:12px;
- margin-top:22px;
-}
-
-.eco-wrap{
- max-width:700px;
- margin:0 auto;
- text-align:center;
-}
-
-.eco-title{
- font-size:clamp(20px,4vw,30px);
- letter-spacing:1px;
- color:var(--apricot);
-}
-
-.eco-buttons{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
- margin-top:22px;
-}
-
-.eco-btn{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:8px;
- min-height:64px;
- padding:14px 10px;
- border:2px solid var(--orange);
- border-radius:12px;
- background:linear-gradient(145deg,#1d0c00,#000);
- color:var(--apricot);
- font-weight:bold;
- font-size:clamp(13px,3vw,17px);
- text-align:center;
-}
-
-.eco-btn:hover{
- background:var(--orange);
- color:#000;
-}
-
-.eco-new-img{
- width:min(100%,560px);
- height:auto;
- display:block;
- margin:18px auto;
- border:2px solid var(--orange);
- border-radius:50%;
- background:#000;
- box-shadow:0 0 30px #ff790059;
-}
-
-.radio-panel{
- border:2px solid var(--orange);
- border-radius:20px;
- overflow:hidden;
- background:#000;
-}
-
-.radio-panel-header{
- padding:25px;
- text-align:center;
- background:linear-gradient(130deg,#281000,#000);
-}
-
-.radio-panel-header h3{font-size:30px}
-
-.radio-frame{
- width:100%;
- min-height:600px;
- height:850px;
- border:0;
- display:block;
- background:#000;
-}
-
-.avatar-video{
- width:min(100%,700px);
- display:block;
- margin:15px auto;
- border:2px solid var(--orange);
- border-radius:18px;
- background:#000;
-}
-
-.slideshow{
- max-width:1000px;
- margin:auto;
- text-align:center;
-}
-
-#slideStage{
- min-height:220px;
- display:grid;
- place-items:center;
- background:#000;
- border:2px solid var(--orange);
- border-radius:15px;
- overflow:hidden;
-}
-
-#slideStage img,#slideStage video{
- display:block;
- width:100%;
- max-height:600px;
- object-fit:contain;
- margin:auto;
- background:#000;
-}
-
-.lang-switch{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:10px;
- margin:15px;
-}
-
-.contact-grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:18px;
- margin:28px auto 40px;
-}
-
-.contact-card{
- min-width:0;
- padding:25px 18px;
- background:linear-gradient(145deg,#190900,#000);
- border:2px solid var(--orange);
- border-radius:18px;
- text-align:center;
- box-shadow:0 0 18px #ff79002e;
-}
-
-.contact-card h3{
- margin:0 0 20px;
- font-size:24px;
- color:var(--apricot);
-}
-
-.contact-card p{
- margin:13px 0;
- line-height:1.5;
-}
-
-.contact-card a{
- color:var(--apricot);
- font-weight:bold;
- overflow-wrap:anywhere;
-}
-
-.socials{
- display:grid;
- grid-template-columns:repeat(5,minmax(0,1fr));
- gap:14px;
- margin-top:25px;
-}
-
-.socials a{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:10px;
- min-height:68px;
- min-width:0;
- padding:12px 10px;
- border:2px solid var(--social-color,var(--orange));
- border-radius:14px;
- background:linear-gradient(145deg,#190900,#000);
- color:var(--social-color,var(--orange));
- font-size:15px;
- font-weight:bold;
- text-align:center;
- transition:.2s;
-}
-
-.socials a:hover{
- transform:translateY(-3px);
- box-shadow:0 0 22px var(--social-color);
-}
-
-.socials img{
- width:29px;
- height:29px;
- object-fit:contain;
- flex-shrink:0;
-}
-
-.socials span{overflow-wrap:anywhere}
-
-.facebook{--social-color:#1877f2}
-.whatsapp{--social-color:#25d366}
-.tiktok{--social-color:#fe2c55}
-.instagram{--social-color:#e4405f}
-.telegram{--social-color:#26a5e4}
-.youtube{--social-color:#ff0033}
-.spotify{--social-color:#1ed760}
-.twitter{--social-color:#aaa}
-.truth{--social-color:#7866ff}
-.linkedin{--social-color:#0a66c2}
-
-footer{
- padding:35px 18px;
- background:#000;
- border-top:2px solid var(--orange);
- text-align:center;
- line-height:1.8;
-}
-
-.maximax-module-block{
- margin-top:40px;
- padding:24px 14px;
- border:2px solid var(--orange);
- border-radius:20px;
- background:linear-gradient(140deg,#190900,#000);
- box-shadow:0 0 22px #ff79002e;
-}
-
-.maximax-module-block h2{
- margin:8px 0 16px;
- color:var(--apricot);
-}
-
-#maximax .maximax-card{
- display:flex;
- flex-direction:column;
- min-width:0;
- min-height:240px;
- border:1px solid var(--orange);
- background:linear-gradient(145deg,#241000,#000);
- transition:.2s;
-}
-
-.maximax-number{
- font-size:13px;
- font-weight:bold;
- color:var(--apricot);
- letter-spacing:2px;
-}
-
-.maximax-icon{
- font-size:36px;
+ font-size:20px;
  margin:12px 0;
 }
 
-.maximax-card h3{
- margin:0 0 8px;
- font-size:20px;
-}
-
-.maximax-card p{
- flex:1;
- margin:5px 0 20px;
-}
-
-.maximax-open{
- display:block;
- padding:12px;
- border:1px solid var(--orange);
- border-radius:10px;
- background:#100700;
- color:var(--apricot);
- font-weight:bold;
+#bssFiles .bss-description{
  text-align:center;
-}
-
-.maximax-card:hover .maximax-open{
- background:var(--orange);
- color:#000;
-}
-
-.five-media-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));
- gap:18px;
- margin-top:22px;
-}
-
-.five-media-card{
- background:linear-gradient(140deg,#241000,#050505);
- border:1px solid var(--border);
- border-radius:17px;
- padding:16px;
- text-align:center;
-}
-
-.five-media-card img,.five-media-card video{
- display:block;
- width:100%;
- height:auto;
- max-height:380px;
- object-fit:contain;
- border:2px solid var(--orange);
- border-radius:12px;
- background:#000;
-}
-
-.five-media-card h3{
- margin:14px 0 4px;
- font-size:17px;
-}
-
-.five-media-card p{
- margin:0;
- color:var(--apricot);
- font-size:13px;
- line-height:1.5;
- overflow-wrap:anywhere;
-}
-
-.download-btn{
- display:block;
- margin-top:12px;
- padding:12px;
- border:1px solid var(--orange);
- border-radius:10px;
- background:#100700;
- color:var(--apricot);
- font-weight:bold;
-}
-
-.download-btn:hover{
- background:var(--orange);
- color:#000;
-}
-
-.memo-photo{
- width:100%;
- height:320px;
- object-fit:cover;
- display:block;
- border:2px solid var(--orange);
- border-radius:12px;
- margin-bottom:14px;
- background:#000;
-}
-
-#beat-lab .logo-box{
- width:min(100%,760px);
- min-height:0;
-}
-
-#beat-lab .logo-box img{
- width:100%;
- height:340px;
- min-height:340px;
- object-fit:cover;
-}
-
-.ai-panel{
- max-width:900px;
- margin:auto;
- background:linear-gradient(140deg,#241000,#050505);
- border:2px solid var(--orange);
- border-radius:20px;
- padding:24px;
- text-align:center;
-}
-
-#aiChat{
- background:#000;
- border:2px solid var(--orange);
- border-radius:12px;
- padding:16px;
- min-height:180px;
- max-height:480px;
- text-align:left;
- color:var(--apricot);
- font-size:15px;
  line-height:1.7;
- overflow-y:auto;
- overflow-wrap:anywhere;
+ color:#ffac57;
 }
 
-.ai-input-row{
- display:flex;
- gap:9px;
- margin-top:14px;
-}
-
-#aiInput{
- flex:1;
- min-width:0;
- padding:12px;
- border-radius:10px;
- border:1px solid var(--orange);
- background:#000;
- color:var(--apricot);
- font-size:16px;
-}
-
-/* =========================================
-   OFFICIAL LETTER CENTER
-========================================= */
-
-#bss-letters{
- padding:35px 20px;
- background:linear-gradient(145deg,#000,#210e00,#000);
- border:2px solid var(--orange);
- border-radius:22px;
- margin:35px auto;
- color:var(--orange);
-}
-
-.letter-heading{
- text-align:center;
- padding:20px 10px;
-}
-
-.letter-heading img{
- width:150px;
- height:150px;
- object-fit:contain;
- border-radius:50%;
- border:2px solid var(--orange);
- background:#000;
- box-shadow:0 0 25px #ff790055;
-}
-
-.letter-heading p{
- color:var(--apricot);
- line-height:1.7;
- font-weight:bold;
-}
-
-.letter-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));
- gap:15px;
- margin:25px auto;
-}
-
-.letter-type{
- min-height:154px;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- gap:13px;
- text-align:center;
- background:linear-gradient(145deg,#291100,#000);
- border:1px solid var(--orange);
- border-radius:17px;
- padding:20px;
- color:var(--apricot);
-}
-
-.letter-type:hover{
- transform:translateY(-4px);
-}
-
-.letter-icon{font-size:36px}
-
-.letter-number{
- font-size:12px;
- letter-spacing:3px;
-}
-
-.letter-name{
- font-size:15px;
- line-height:1.5;
-}
-
-.letter-panel{
- background:linear-gradient(145deg,#190a00,#000);
- border:1px solid var(--orange);
- border-radius:18px;
- padding:24px;
- margin:25px auto;
-}
-
-.letter-panel h3{
- text-align:center;
- color:var(--apricot);
- font-size:23px;
- margin:0 0 24px;
-}
-
-.letter-form{
+#bssFiles .document-grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
- gap:18px;
+ gap:20px;
+ margin-top:25px;
 }
 
-#bss-letters label{
+#bssFiles .document-card{
+ padding:22px;
+ border:1px solid #ff7900;
+ border-radius:18px;
+ background:linear-gradient(140deg,#170900,#000);
+ text-align:center;
+ min-width:0;
+}
+
+#bssFiles .logo-preview{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ min-height:190px;
+ padding:10px;
+ margin:14px auto;
+}
+
+#bssFiles .logo-preview img{
+ width:175px;
+ height:175px;
+ object-fit:contain;
+ border:2px solid #ff7900;
+ border-radius:18px;
+ background:#000;
+ box-shadow:0 0 20px #ff790044;
+}
+
+#bssFiles .upload-zone{
  display:flex;
  flex-direction:column;
- gap:9px;
- color:var(--apricot);
- font-size:15px;
- font-weight:bold;
-}
-
-#bss-letters input,
-#bss-letters textarea{
- background:#000;
- color:var(--apricot);
- border:1px solid #ff790099;
- border-radius:10px;
- padding:14px;
- width:100%;
- min-width:0;
- font-size:16px;
- font-family:Arial,Helvetica,sans-serif;
- outline:none;
- color-scheme:dark;
-}
-
-#bss-letters input:focus,
-#bss-letters textarea:focus{
- border-color:var(--orange);
- box-shadow:0 0 12px #ff790044;
-}
-
-#bss-letters textarea{
- resize:vertical;
- line-height:1.8;
-}
-
-.letter-full{grid-column:1/-1}
-
-.letter-primary{
- background:var(--orange);
- color:#000;
- font-size:17px;
- padding:16px 25px;
-}
-
-.letter-primary:hover{
- background:var(--apricot);
-}
-
-.letter-paper{
- max-width:850px;
- margin:25px auto;
- padding:40px;
- background:linear-gradient(155deg,#100700,#000);
- border:2px solid var(--orange);
+ align-items:center;
+ justify-content:center;
+ min-height:190px;
+ border:2px dashed #ff7900;
  border-radius:15px;
- color:var(--apricot);
+ background:#080300;
+ padding:18px;
+ margin:15px auto;
+ cursor:pointer;
+ transition:.25s;
 }
 
-.paper-header{
- text-align:center;
- border-bottom:2px solid var(--orange);
- padding-bottom:20px;
- margin-bottom:30px;
+#bssFiles .upload-zone:hover,
+#bssFiles .upload-zone.dragging{
+ background:#321500;
+ box-shadow:0 0 20px #ff790044;
 }
 
-.paper-header img{
- width:115px;
- height:115px;
- object-fit:contain;
- border-radius:50%;
+#bssFiles .upload-icon{
+ font-size:48px;
+ margin-bottom:15px;
 }
 
-.paper-header h2{
- font-size:25px;
- margin:10px 0;
- color:var(--orange);
-}
-
-.paper-header p{
- margin:6px 0;
- font-size:14px;
- overflow-wrap:anywhere;
-}
-
-#bssLetterPreview,.print-content{
- white-space:pre-wrap;
- overflow-wrap:anywhere;
- line-height:1.85;
- font-size:17px;
- min-height:250px;
-}
-
-.paper-footer{
- margin-top:35px;
- border-top:2px solid var(--orange);
- padding-top:18px;
- text-align:center;
- font-size:13px;
- font-weight:bold;
- line-height:1.7;
- color:var(--orange);
-}
-
-.letter-status,.letter-note{
- text-align:center;
- color:var(--apricot);
+#bssFiles .upload-zone strong{
+ color:#ff7900;
  line-height:1.6;
 }
 
-.letter-status{
- font-weight:bold;
- min-height:25px;
+#bssFiles .upload-zone small{
+ display:block;
+ color:#ffac57;
+ margin-top:12px;
+ line-height:1.5;
 }
 
-.history-row{
+#bssFiles .document-actions{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:18px auto;
+}
+
+#bssFiles .document-button{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ min-height:48px;
+ padding:13px 17px;
+ background:linear-gradient(145deg,#241000,#000);
+ color:#ffac57;
+ border:1px solid #ff7900;
+ border-radius:11px;
+ font-weight:bold;
+ font-size:14px;
+ font-family:Arial,Helvetica,sans-serif;
+ cursor:pointer;
+ text-decoration:none;
+ transition:.25s;
+ text-align:center;
+}
+
+#bssFiles .document-button:hover{
+ background:#ff7900;
+ color:#000;
+ transform:translateY(-2px);
+}
+
+#bssFiles .document-primary{
+ background:#ff7900;
+ color:#000;
+ font-weight:bold;
+}
+
+#bssFiles .document-primary:hover{
+ background:#ffac57;
+}
+
+#bssFiles .document-list{
+ margin-top:22px;
+ display:grid;
+ gap:12px;
+}
+
+#bssFiles .document-row{
  display:flex;
  justify-content:space-between;
  align-items:center;
  flex-wrap:wrap;
- gap:12px;
- border:1px solid #ff790066;
- border-radius:12px;
- padding:15px;
+ gap:15px;
+ padding:16px;
+ border:1px solid #ff790077;
+ border-radius:13px;
  background:#080300;
- margin-bottom:12px;
+}
+
+#bssFiles .file-information{
+ flex:1;
+ min-width:160px;
  overflow-wrap:anywhere;
+ text-align:left;
 }
 
-#bssLetterModuleCard{
- border:2px solid var(--orange);
- background:linear-gradient(145deg,#321500,#000);
- box-shadow:0 0 18px #ff790033;
+#bssFiles .file-information strong{
+ display:block;
+ color:#ffac57;
+ font-size:15px;
 }
 
-#bssLetterNav{
- border:2px solid var(--orange);
+#bssFiles .file-information small{
+ display:block;
+ color:#ff7900;
+ margin-top:6px;
 }
 
-#bssPrintDocument{display:none}
+#bssFiles .file-preview{
+ width:65px;
+ height:65px;
+ object-fit:contain;
+ background:#000;
+ border:1px solid #ff7900;
+ border-radius:10px;
+}
 
-@media(max-width:900px){
- .socials{
-  grid-template-columns:repeat(3,minmax(0,1fr));
- }
- .contact-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
- }
+#bssFiles .document-status{
+ min-height:28px;
+ margin:15px auto;
+ color:#ffac57;
+ font-weight:bold;
+ text-align:center;
+ line-height:1.7;
+}
+
+#bssFiles .document-note{
+ font-size:13px;
+ line-height:1.7;
+ color:#ffac57;
+ text-align:center;
+ padding:12px;
+ border-top:1px solid #ff790055;
+}
+
+#bssFiles .document-counter{
+ text-align:center;
+ font-size:15px;
+ color:#ffac57;
+ font-weight:bold;
+ padding:12px;
+}
+
+#bssFiles input[type=file]{
+ display:none!important;
+}
+
+#officialLetterPaper .paper-header img{
+ object-fit:contain;
+ border-radius:0;
 }
 
 @media(max-width:700px){
- .letter-form{grid-template-columns:1fr}
- #bss-letters{padding:20px 10px}
- .letter-panel{padding:17px 12px}
- .letter-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
- }
- .letter-type{
-  min-height:145px;
-  padding:12px 6px;
- }
- .letter-name{font-size:13px}
- .letter-paper{padding:20px 14px}
- .paper-header h2{font-size:20px}
-}
 
-@media(max-width:650px){
- main{padding:8px}
- section{padding:30px 10px}
- .radio-frame{height:650px}
- .contact-grid{grid-template-columns:1fr}
- .socials{
-  grid-template-columns:repeat(2,minmax(0,1fr));
+ #bssFiles{
+  padding:15px 10px;
  }
- .socials a{
-  font-size:13px;
-  min-height:60px;
-  gap:7px;
- }
- .socials img{width:25px;height:25px}
- .maximax-module-block{padding:18px 10px}
- .maximax-module-block .grid{grid-template-columns:1fr}
- .ai-panel{padding:14px}
-}
 
-@media(max-width:560px){
- .eco-buttons{grid-template-columns:1fr}
- header{padding:12px}
- nav{padding:8px}
- nav a{font-size:13px;padding:12px}
+ #bssFiles .document-grid{
+  grid-template-columns:1fr;
+ }
+
+ #bssFiles .document-card{
+  padding:15px 10px;
+ }
+
+ #bssFiles .document-button{
+  width:100%;
+ }
+
+ #bssFiles .document-actions{
+  width:100%;
+ }
+
+ #bssFiles .document-row{
+  flex-direction:column;
+  align-items:stretch;
+ }
+
+ #bssFiles .file-information{
+  text-align:center;
+ }
+
 }
 
 @media print{
 
- body.print-letter{
-  margin:0;
-  padding:0;
-  background:#fff;
-  color:#000;
- }
-
- body.print-letter > :not(#bssPrintDocument){
+ #bssFiles{
   display:none!important;
  }
 
- body.print-letter #bssPrintDocument{
-  display:block!important;
-  color:#000;
-  background:#fff;
-  width:100%;
- }
-
- #bssPrintDocument .paper-header h2{
-  color:#b84c00;
-  font-size:21px;
- }
-
- #bssPrintDocument .paper-header img{
-  width:90px;
-  height:90px;
- }
-
- #bssPrintDocument .paper-header{
-  break-inside:avoid;
- }
-
- #bssPrintDocument .paper-header p{
-  font-size:11px;
- }
-
- #bssPrintDocument .print-content{
-  font-size:12pt;
-  line-height:1.65;
-  color:#000;
-  min-height:0;
-  orphans:3;
-  widows:3;
- }
-
- #bssPrintDocument .paper-footer{
-  color:#b84c00;
-  break-inside:avoid;
- }
-
- @page{
-  size:Letter;
-  margin:18mm;
- }
-
 }
+
 </style>
-</head>
-
-<body>
-
-<header id="home">
-
-<div class="main-logo">
- <img id="bssMainLogo"
- src="./bss1815-pro-max-dmp.jpg"
- alt="BSS1815 PRO-MAX DMP"
- width="800"
- loading="eager"
- decoding="async"
- fetchpriority="high">
-</div>
-
-<h1>BSS1815 PRO-MAX DMP</h1>
-
-<p>DEVAN DEVAN NÈT™</p>
-
-<p>BATI POU JODI A • PARE POU DEMEN</p>
-
-<div class="lang-switch">
- <button type="button" onclick="setLang('fr')">FRA</button>
- <button type="button" onclick="setLang('en')">ENG</button>
- <button type="button" onclick="setLang('ht')">KRE</button>
-</div>
-
-<nav>
-
-<a href="#home" data-ui="home">AKÈY</a>
-
-<a href="#customer-service">CUSTOMER SERVICE</a>
-
-<a href="./ai-center.html">AI CENTER</a>
-
-<a href="#ecosystem" data-ui="ecosystem">EKOSISTÈM</a>
-
-<a href="#modules" data-ui="modules">MODIL</a>
-
-<a href="#bss-letters" id="bssLetterNav">
- ✉ LÈT OFISYÈL
-</a>
-
-<a href="#community">COMMUNITY</a>
-
-<a href="#promaxfm">PRO-MAX FM</a>
-
-<a href="#maximax">MAXIMAX</a>
-
-<a href="#academy">ACADÉMIE</a>
-
-<a href="#beat-lab">BEAT LAB</a>
-
-<a href="#leogane-info">LÉOGÂNE INFO</a>
-
-<a href="#ddn">DDN</a>
-
-<a href="#contact" data-ui="contact">KONTAK</a>
-
-</nav>
-
-</header>
-
-<main>
-
-<section id="logo-5-ecosystem" class="center">
-
-<h2>5 ECOSYSTEM — YON SÈL VIZYON</h2>
-
-<div class="logo-box-circle">
- <img src="./ecosystem.jpg"
- alt="BSS1815 - 5 Ecosystem Logo">
-</div>
-
-<p class="intro">
-PRO-MAX FM 106.5 • BSS1815 DMP • LÉOGÂNE INFO •
-MAXIMAX MULTI SERVICES • PRO-MAX ACADÉMIE
-</p>
-
-</section>
-
-<section class="hero">
-
-<h2 data-ui="hero">
-YON SÈL PLATFÒM • YON SÈL VIZYON
-</h2>
-
-<video id="heroVideo"
- autoplay muted loop playsinline controls>
- <source src="./bati-pou-jodi-a.mp4" type="video/mp4">
-</video>
-
-<p class="intro" data-ui="intro">
-BSS1815 PRO-MAX DMP konekte kominote BSS1815,
-PRO-MAX FM 106.5 FM, Maximax Multi Services,
-PRO-MAX Académie, PRO-MAX Beat Lab ak LÉOGÂNE INFO
-nan yon sèl ekosistèm dijital.
-</p>
-
-<div class="actions">
-
-<a class="btn" href="#ecosystem" data-ui="discover">
-DEKOUVRI PLATFÒM NAN
-</a>
-
-<a class="btn" href="#promaxfm">
-📻 PRO-MAX FM 106.5 FM LIVE
-</a>
-
-</div>
-
-</section>
-
-<section id="customer-service">
-
-<h2>PROF AVATAR — CUSTOMER SERVICE</h2>
-
-<p class="intro">
-Asistans ak oryantasyon pou vizitè platfòm BSS1815 la.
-</p>
-
-<video id="profAvatarMain"
- class="avatar-video"
- controls playsinline preload="metadata">
-
-<source src="./customer-service-avatar.mp4"
- type="video/mp4">
-
-</video>
-
-<div class="center">
-
-<p>Pou asistans, kontakte ekip BSS1815 PRO-MAX DMP la.</p>
-
-<div class="actions">
-
-<a class="btn" href="#contact">
-CONTACT CUSTOMER SERVICE
-</a>
-
-<a class="btn" href="./ai-center.html">
-🤖 PALE AK AI CENTER — PROF AVATAR
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="ai-center">
-
-<h2>🤖 BSS1815 PRO-MAX DMP — AI CENTER</h2>
-
-<p class="intro">
-YON SÈL AI CENTER • API SANTRAL. Chwazi yon pwojè.
-</p>
-
-<div class="ai-panel">
-
-<h3>BSS1815 PRO-MAX DMP — AI CENTER</h3>
-
-<p>
-1 sèl AI • API santral • PRO-MAX ACADÉMIE
-</p>
-
-<video id="aiProfAvatar"
- class="avatar-video"
- controls playsinline preload="metadata"
- style="width:min(100%,560px)">
-
-<source src="./prof-avatar.mp4" type="video/mp4">
-
-</video>
-
-<p>👤 PROF AVATAR — VIDEYO PREZANTASYON</p>
-
-<div class="actions">
-
-<button type="button" id="aiAvatarPlay">
-▶ JWE PROF AVATAR
-</button>
-
-<a class="btn" href="./ai-center.html">
-ALE NAN PROF AVATAR LIVE
-</a>
-
-<a class="btn" href="./ai-center.html">
-OUVRI CENTRAL AI CENTER
-</a>
-
-</div>
-
-<div class="actions">
-
-<button class="ai-proj" data-proj="community">
-BSS1815 COMMUNITY
-</button>
-
-<button class="ai-proj" data-proj="fm">
-PRO-MAX FM 106.5 FM
-</button>
-
-<button class="ai-proj" data-proj="maximax">
-MAXIMAX MULTI SERVICES
-</button>
-
-<button class="ai-proj" data-proj="academie-parent">
-PRO-MAX ACADÉMIE ▼
-</button>
-
-<button class="ai-proj" data-proj="leogane">
-LÉOGÂNE INFO
-</button>
-
-</div>
-
-<div id="ecolesAcademie"
- class="actions"
- style="display:none">
-
-<button class="ai-proj" data-proj="academie">
-LEKÒL 1 — ACADÉMIE
-</button>
-
-<button class="ai-proj" data-proj="beatmaker">
-LEKÒL 2 — BEAT MAKER
-</button>
-
-<button class="ai-proj" data-proj="journalisme">
-LEKÒL 3 — JOURNALISME
-</button>
-
-</div>
-
-<br>
-
-<div id="aiChat" aria-live="polite">
-Bonjou! Mwen se AI BSS1815 PRO-MAX DMP.
-Chwazi yon pwojè epi poze kesyon ou.
-</div>
-
-<div class="ai-input-row">
-
-<input id="aiInput"
- maxlength="8000"
- placeholder="Poze kesyon ou la...">
-
-<button type="button" id="aiSend">VOYE ▶</button>
-
-</div>
-
-<p>DEVAN DEVAN NÈT™ — ONE MAN • ONE VISION</p>
-
-</div>
-
-</section>
-
-<section id="ecosystem">
-
-<div class="eco-wrap">
-
-<p class="eco-title">BSS1815 PRO-MAX ECOSYSTEM</p>
-
-<p style="font-weight:bold;letter-spacing:2px">
-ONE MAN • ONE VISION
-</p>
-
-<img class="eco-new-img"
- src="./ecosystem.jpg"
- alt="BSS1815 PRO-MAX ECOSYSTEM">
-
-<div class="eco-buttons">
-
-<a class="eco-btn" href="#community">
-🏛 BSS1815 COMMUNITY
-</a>
-
-<a class="eco-btn" href="#promaxfm">
-📻 PRO-MAX FM 106.5 FM
-</a>
-
-<a class="eco-btn" href="#maximax">
-💼 MAXIMAX MULTI SERVICES
-</a>
-
-<a class="eco-btn" href="#academy">
-🎓 PRO-MAX ACADÉMIE
-</a>
-
-<a class="eco-btn" href="#beat-lab">
-🎹 PRO-MAX BEAT LAB
-</a>
-
-<a class="eco-btn" href="#leogane-info">
-📰 LÉOGÂNE INFO
-</a>
-
-</div>
-
-</div>
-
-<div class="grid" style="margin-top:30px">
-
-<a class="card" href="#community">
-<img src="./bss1815-pro-max-dmp.jpg"
- alt="BSS1815 COMMUNITY" class="card-logo">
-<h3>🏛 BSS1815 COMMUNITY</h3>
-<p>Manm, dirijan, mizisyen, fanatik, eritaj ak kominote.</p>
-</a>
-
-<a class="card" href="#promaxfm">
-<img src="./pro-max-fm1.jpg"
- alt="PRO-MAX FM 106.5 FM" class="card-logo">
-<h3>📻 PRO-MAX FM 106.5 FM</h3>
-<p>Radyo LIVE, nouvèl, mizik, podcast ak medya dijital.</p>
-</a>
-
-<a class="card" href="#maximax">
-<img src="./maximax-multi-services1.jpg"
- alt="MAXIMAX MULTI SERVICES" class="card-logo">
-<h3>💼 MAXIMAX MULTI SERVICES</h3>
-<p>Imigrasyon, sèvis administratif ak asistans pwofesyonèl.</p>
-</a>
-
-<a class="card" href="#academy">
-<img src="./pro-max-academie.png"
- alt="PRO-MAX ACADÉMIE" class="card-logo">
-<h3>🎓 PRO-MAX ACADÉMIE</h3>
-<p>Fòmasyon, teknoloji, AI ak sètifikasyon.</p>
-</a>
-
-<a class="card" href="#beat-lab">
-<img src="./pro-max-beatlab.jpg"
- alt="PRO-MAX BEAT LAB" class="card-logo-beatlab">
-<h3>🎹 PRO-MAX BEAT LAB</h3>
-<p>Beat Maker, piano, aranjman ak pwodiksyon mizik.</p>
-</a>
-
-<a class="card" href="#leogane-info">
-<img src="./leogane-info.jpg"
- alt="LÉOGÂNE INFO" class="card-logo">
-<h3>📰 LÉOGÂNE INFO</h3>
-<p>PON ANT FLORID AK LAKAY. Nouvèl, kominote ak jounalis.</p>
-</a>
-
-</div>
-
-</section>
-
-<!-- MODIL PRENSIPAL YO -->
-
-<section id="modules">
-
-<h2 data-ui="mainModules">MODIL PRENSIPAL YO</h2>
-
-<p class="intro" data-ui="moduleIntro">
-Klike sou nenpòt modil pou ouvri li.
-</p>
-
-<div class="grid">
-
-<a class="card" href="./ai-center.html">
-<h3>🤖 AI CENTER</h3>
-<p>OPEN MODULE →</p>
-</a>
-
-<a class="card" href="./modules/crm/index.html">
-<h3>👥 CRM SYSTEM</h3>
-<p>OPEN MODULE →</p>
-</a>
-
-<a class="card" href="./modules/communication/index.html">
-<h3>📢 COMMUNICATION CENTER</h3>
-<p>OPEN MODULE →</p>
-</a>
-
-<a class="card" href="./modules/flyer-studio/index.html">
-<h3>🎨 FLYER STUDIO</h3>
-<p>OPEN MODULE →</p>
-</a>
-
-<a class="card" href="./modules/registry/index.html">
-<h3>📋 DIGITAL REGISTRY</h3>
-<p>OPEN MODULE →</p>
-</a>
-
-<a class="card" href="./modules/events/index.html">
-<h3>📅 EVENT MANAGEMENT</h3>
-<p>OPEN MODULE →</p>
-</a>
-
-<a class="card" href="./modules/documents/index.html">
-<h3>📄 DOCUMENT CENTER</h3>
-<p>OPEN MODULE →</p>
-</a>
-
-<a class="card"
- id="bssLetterModuleCard"
- href="#bss-letters">
-
-<h3>✉ OFFICIAL LETTER CENTER</h3>
-
-<p id="letterCardText">
-Lèt sponsor, kondoleyans, avi lanmò,
-envitasyon ak lòt lèt ofisyèl.
-</p>
-
-<p id="letterCardOpen">OUVRI MODIL LA →</p>
-
-</a>
-
-<a class="card" href="./modules/announcements/index.html">
-<h3>📣 ANNOUNCEMENT CENTER</h3>
-<p>OPEN MODULE →</p>
-</a>
-
-<a class="card" href="./modules/finance/index.html">
-<h3>💰 FINANCE</h3>
-<p>OPEN MODULE →</p>
-</a>
-
-<a class="card" href="./modules/media/index.html">
-<h3>🎥 MEDIA GALLERY</h3>
-<p>OPEN MODULE →</p>
-</a>
-
-<a class="card" href="./modules/reports/index.html">
-<h3>📊 REPORTS &amp; ANALYTICS</h3>
-<p>OPEN MODULE →</p>
-</a>
-
-<a class="card" href="./modules/help-desk/index.html">
-<h3>🎫 HELP DESK</h3>
-<p>OPEN MODULE →</p>
-</a>
-
-<a class="card"
- href="https://pro-maxfm.com/"
- target="_blank"
- rel="noopener noreferrer">
-<h3>📻 PRO-MAX FM 106.5 FM</h3>
-<p>OPEN MODULE →</p>
-</a>
-
-<a class="card" href="./admin-login.html">
-<h3>🔐 ADMIN DASHBOARD</h3>
-<p>OPEN MODULE →</p>
-</a>
-
-<a class="card" href="#leogane-info">
-<h3>📰 LÉOGÂNE INFO</h3>
-<p>OPEN MODULE →</p>
-</a>
-
-</div>
-
-</section>
-
-<!-- ======================================
-     OFFICIAL LETTER CENTER
-======================================= -->
-
-<section id="bss-letters">
-
-<div class="letter-heading">
-
-<img src="./briyant-soley-signo-1815.png"
- alt="BRIYANT SOLÈY SIGNO 1815">
-
-<h2>OFFICIAL LETTER CENTER</h2>
-
-<p id="letterSubtitle">SANT LÈT OFISYÈL BSS1815</p>
-
-<p>
-BRIYANT SOLÈY SIGNO 1815
-<br>
-DEVAN DEVAN NÈT™
-</p>
-
-<p id="letterDescription">
-Chwazi yon modèl epi ranpli enfòmasyon yo.
-</p>
-
-</div>
-
-<div class="lang-switch">
-
-<button type="button" data-letter-lang="ht">
-KRE
-</button>
-
-<button type="button" data-letter-lang="fr">
-FRA
-</button>
-
-<button type="button" data-letter-lang="en">
-ENG
-</button>
-
-</div>
-
-<h2 id="letterChoose">CHWAZI KALITE LÈT LA</h2>
-
-<div class="letter-grid" id="letterTypes"></div>
-
-<div class="letter-panel">
-
-<h3 id="letterInformation">ENFÒMASYON LÈT LA</h3>
-
-<div class="letter-form" id="letterForm"></div>
-
-<div class="actions">
-
-<button type="button"
- class="letter-primary"
- id="letterGenerate">
-✍ PREPARE LÈT LA
-</button>
-
-<button type="button" id="letterReset">
-↻ NOUVO LÈT
-</button>
-
-</div>
-
-</div>
-
-<div class="letter-panel">
-
-<h3 id="letterEditTitle">MODIFYE TÈKS LÈT LA</h3>
-
-<textarea id="letterEditor"
- rows="22"
- aria-label="Tèks lèt ofisyèl la"></textarea>
-
-<div class="actions">
-
-<button type="button" id="letterCopy">
-📋 KOPYE
-</button>
-
-<button type="button" id="letterSave">
-💾 ANREJISTRE
-</button>
-
-<button type="button" id="letterPrint">
-🖨 ENPRIME
-</button>
-
-<button type="button" id="letterPDF">
-📄 PDF
-</button>
-
-<button type="button" id="letterMail">
-✉ EMAIL
-</button>
-
-<button type="button" id="letterWhatsApp">
-WHATSAPP
-</button>
-
-</div>
-
-<p class="letter-status"
- id="letterStatus"
- role="status"
- aria-live="polite"></p>
-
-</div>
-
-<div class="letter-panel">
-
-<h3 id="letterPreviewTitle">
-APÈSI LÈT OFISYÈL LA
-</h3>
-
-<article class="letter-paper" id="officialLetterPaper">
-
-<div class="paper-header">
-
-<img src="./briyant-soley-signo-1815.png"
- alt="BSS1815">
-
-<h2>BRIYANT SOLÈY SIGNO 1815</h2>
-
-<p><strong>BSS1815 PRO-MAX DMP</strong></p>
-
-<p>Signo • Léogâne • Haïti</p>
-
-<p>USA +1 (407) 640-5166</p>
-
-<p>HAÏTI +509 4254 4447</p>
-
-<p>bss1815promaxdmp@gmail.com</p>
-
-<p>bss1815promaxdmp.com</p>
-
-</div>
-
-<div id="bssLetterPreview"></div>
-
-<div class="paper-footer">
-
-DEVAN DEVAN NÈT™
-<br>
-BATI POU JODI A • PARE POU DEMEN
-<br>
-BRIYANT SOLÈY SIGNO 1815
-
-</div>
-
-</article>
-
-</div>
-
-<div class="letter-panel">
-
-<h3 id="letterHistoryTitle">ACHIV LÈT YO</h3>
-
-<p class="letter-note" id="letterHistoryNote">
-Lèt anrejistre yo rete nan navigatè aparèy sa a.
-</p>
-
-<div id="letterHistory"></div>
-
-</div>
-
-<div class="actions">
-
-<a class="btn" href="#modules">
-← MODIL PRENSIPAL YO
-</a>
-
-<a class="btn" href="#home">
-↑ AKÈY
-</a>
-
-</div>
-
-</section>
-
-<!-- BSS1815 COMMUNITY -->
-
-<section id="community">
-
-<h2>BRIYANT SOLÈY SIGNO 1815</h2>
-
-<div class="logo-box">
-
-<img src="./briyant-soley-signo-1815.png"
- alt="BRIYANT SOLÈY SIGNO 1815">
-
-</div>
-
-<p class="intro">
-Istwa, eritaj ak kominote BSS1815.
-</p>
-
-<div class="slideshow">
-
-<div id="slideStage">
-
-<img src="./bss1815.jpg"
- id="slideImage"
- alt="BSS1815 Community">
-
-</div>
-
-<p id="slideCaption" style="overflow-wrap:anywhere"></p>
-
-<p id="slideStatus"
- role="status"
- aria-live="polite"></p>
-
-<div class="actions">
-
-<button type="button" id="slidePrev">
-◀ PREVIOUS
-</button>
-
-<button type="button" id="slidePause">
-⏸ PAUSE
-</button>
-
-<button type="button" id="slideNext">
-NEXT ▶
-</button>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="five-first-media">
-
-<h2>5 PREMYE MEDIA YO</h2>
-
-<p class="intro">
-Klike sou yon foto oswa bouton videyo pou telechaje li.
-</p>
-
-<div class="five-media-grid" id="fiveMediaGrid"></div>
-
-</section>
-
-<section id="memorandum">
-
-<h2>MEMORANDUM — 4 EWO NOU PAP JANM BLIYE</h2>
-
-<p class="intro">
-Nou pap janm bliye nou. Eritaj la rete vivan.
-</p>
-
-<div class="grid">
-
-<article class="card center">
-
-<img class="memo-photo"
- src="./leclerc-felix.jpg"
- alt="LECLERC FÉLIX">
-
-<h3>LECLERC FÉLIX</h3>
-
-<p>
-Yon ewo nou pap janm bliye.
-Non l rete nan istwa BSS1815 la.
-</p>
-
-<p>NOU PAP JANM BLIYE NOU</p>
-
-</article>
-
-<article class="card center">
-
-<img class="memo-photo"
- src="./konkont.jpg"
- alt="KONKONT">
-
-<h3>KONKONT</h3>
-
-<p>
-Transmisyon BSS la.
-San li, band lan te ap bloke.
-</p>
-
-<p>NOU PAP JANM BLIYE NOU</p>
-
-</article>
-
-<article class="card center">
-
-<img class="memo-photo"
- src="./tipapouche-stratege.jpg"
- alt="PAPOUCHE STRATEGE">
-
-<h3>PAPOUCHE STRATEJ</h3>
-
-<p>
-Toujou jwenn yon plan pou debloke BSS
-pa nenpòt mwayen.
-</p>
-
-<p>NOU PAP JANM BLIYE NOU</p>
-
-</article>
-
-<article class="card center">
-
-<img class="memo-photo"
- src="./ti-rat.jpg"
- alt="MARTHONE PIERRE ALIAS TI RAT">
-
-<h3>MARTHONE PIERRE ALIAS TI RAT</h3>
-
-<p>
-Fondasyon istwa BSS la.
-San Ti Rat, BSS jodi a pa ta egziste.
-</p>
-
-<p>NOU PAP JANM BLIYE NOU</p>
-
-</article>
-
-</div>
-
-</section>
-
-<!-- PRO-MAX FM -->
-
-<section id="promaxfm">
-
-<h2>📻 PRO-MAX FM 106.5 FM — LA FORCE DU SON</h2>
-
-<p class="intro">
-Radyo LIVE PRO-MAX FM 106.5 FM konekte ak platfòm
-BSS1815 PRO-MAX DMP.
-</p>
-
-<div class="radio-panel">
-
-<div class="radio-panel-header">
-
-<h3>● ON AIR — PRO-MAX FM 106.5 FM</h3>
-
-<p>LA RADIO DE TOUS, PARTOUT ET TOUJOURS.</p>
-
-<div class="actions">
-
-<a class="btn"
- href="https://pro-maxfm.com/"
- target="_blank"
- rel="noopener noreferrer">
-
-📻 ENTER PRO-MAX FM
-
-</a>
-
-<a class="btn"
- href="https://pro-maxfm.com/#live"
- target="_blank"
- rel="noopener noreferrer">
-
-▶ ÉCOUTER EN DIRECT
-
-</a>
-
-</div>
-
-</div>
-
-<iframe class="radio-frame"
- title="PRO-MAX FM 106.5 FM — LIVE RADIO"
- src="https://pro-maxfm.com/"
- loading="lazy"
- allow="autoplay; fullscreen"
- referrerpolicy="strict-origin-when-cross-origin">
-</iframe>
-
-</div>
-
-</section>
-
-<!-- MAXIMAX MULTI SERVICES -->
-
-<section id="maximax">
-
-<h2>💼 MAXIMAX MULTI SERVICES</h2>
-
-<div class="logo-box">
-
-<img src="./maximax-multi-services1.jpg"
- alt="MAXIMAX MULTI SERVICES"
- width="520"
- height="200"
- style="object-fit:cover">
-
-</div>
-
-<p class="intro">
-Immigration, Notary, Taxes, Insurance, Real Estate,
-Business, Translation, Travel ak lòt sèvis pwofesyonèl.
-</p>
-
-<div class="center">
-
-<a href="./maximax/index.html" class="btn">
-ENTER MAXIMAX MULTI SERVICES
-</a>
-
-</div>
-
-<div id="maximax-services" class="maximax-module-block">
-
-<h2>16 CORE SERVICES</h2>
-
-<p class="intro">
-Every service opens its dedicated page.
-</p>
-
-<div class="grid" id="maximaxServiceGrid"></div>
-
-</div>
-
-<div id="maximax-centers" class="maximax-module-block">
-
-<h2>11 DIGITAL &amp; SPECIALIZED CENTERS</h2>
-
-<p class="intro">
-Professional digital resources, administrative services
-and client management centers.
-</p>
-
-<div class="grid" id="maximaxCenterGrid"></div>
-
-</div>
-
-</section>
-
-<!-- PRO-MAX ACADÉMIE -->
-
-<section id="academy">
-
-<h2>🎓 PRO-MAX ACADÉMIE</h2>
-
-<a class="logo-link"
- href="./academy/index.html"
- title="Klike pou antre nan PRO-MAX ACADÉMIE">
-
-<div class="logo-box">
-
-<img src="./pro-max-academie.png"
- alt="PRO-MAX ACADÉMIE"
- width="520"
- height="200">
-
-</div>
-
-</a>
-
-<p class="intro">
-Sant fòmasyon, Real Estate School, Insurance School,
-Journalism School ak teknoloji AI.
-Klike sou logo a pou antre.
-</p>
-
-<div class="actions">
-
-<a class="btn" href="./academy/index.html">
-LEKÒL 1 — ACADÉMIE • Fòmasyon Jeneral
-</a>
-
-<a class="btn" href="./academy/index.html">
-LEKÒL 2 — BEAT MAKER • Mizik &amp; Beat
-</a>
-
-<a class="btn" href="./academy/index.html">
-LEKÒL 3 — JOURNALISME • Jounalis &amp; Radyo
-</a>
-
-</div>
-
-<a class="logo-link"
- href="./academy/index.html"
- title="LEKÒL JOUNALIS">
-
-<div class="logo-box">
-
-<img src="./lekol-jounalis.png"
- alt="LEKÒL JOUNALIS — PRO-MAX ACADÉMIE"
- width="520"
- height="200">
-
-</div>
-
-</a>
-
-<h2>📰 LEKÒL JOUNALIS</h2>
-
-<p class="intro">
-Anba PRO-MAX ACADÉMIE — Fòmasyon Jounalis,
-Radyo, Repòtaj ak Kominikasyon.
-</p>
-
-<div class="center">
-
-<a href="./academy/index.html" class="btn">
-ENTER PRO-MAX ACADÉMIE
-</a>
-
-</div>
-
-</section>
-
-<!-- PRO-MAX BEAT LAB -->
-
-<section id="beat-lab">
-
-<h2>🎹 PRO-MAX BEAT LAB</h2>
-
-<div class="logo-box">
-
-<img src="./pro-max-beatlab.jpg"
- alt="PRO-MAX BEAT LAB"
- width="760"
- height="340">
-
-</div>
-
-<p class="intro">
-Espas pou Beat Maker, melodi, piano,
-mixaj ak pwodiksyon mizik.
-</p>
-
-<div class="center">
-
-<a href="./pro-max-beat-lab.html" class="btn">
-ENTER BEAT LAB
-</a>
-
-</div>
-
-</section>
-
-<!-- LÉOGÂNE INFO -->
-
-<section id="leogane-info">
-
-<h2>📰 LÉOGÂNE INFO</h2>
-
-<div class="logo-box">
-
-<img src="./leogane-info.jpg"
- alt="LÉOGÂNE INFO"
- width="520"
- height="200">
-
-</div>
-
-<p class="intro">
-PON ANT FLORID AK LAKAY.
-YON VWA KI RASANBLE NOU.
-</p>
-
-<div class="grid">
-
-<article class="card">
-<h3>SE PA ONFOS, SE INFO</h3>
-<p>Enfòmasyon, nouvèl, repòtaj ak lavi kominotè.</p>
-</article>
-
-<article class="card">
-<h3>SE PA VEVWA, SE VWA</h3>
-<p>Yon medya ki pote vwa kominote a pi lwen.</p>
-</article>
-
-<article class="card">
-<h3>PON ANT FLORID AK LAKAY</h3>
-<p>Léogâne, Florid, Ayiti ak dyaspora a ansanm.</p>
-</article>
-
-</div>
-
-<div class="actions">
-
-<a href="https://www.facebook.com/share/1CydsMYFqV/?mibextid=wwXIfr"
- class="btn"
- target="_blank"
- rel="noopener noreferrer">
-
-ENTER LÉOGÂNE INFO
-
-</a>
-
-</div>
-
-</section>
-
-<!-- DEVAN DEVAN NÈT -->
-
-<section id="ddn">
-
-<h2>🌎 DEVAN DEVAN NÈT™</h2>
-
-<div class="logo-box">
-
-<img src="./devan-devan-net.png"
- alt="DEVAN DEVAN NÈT"
- width="520"
- height="200">
-
-</div>
-
-<p class="intro">
-BATI POU JODI A • PARE POU DEMEN.
-</p>
-
-<div class="center">
-
-<a href="./devan-devan-net.html" class="btn">
-ENTER DEVAN DEVAN NÈT
-</a>
-
-</div>
-
-</section>
-
-<!-- KONTAK -->
-
-<section id="contact">
-
-<h2 data-ui="contactTitle">KONTAK &amp; REZO SOSYAL</h2>
-
-<div class="contact-grid">
-
-<div class="contact-card">
-
-<h3>🇺🇸 USA</h3>
-
-<p>📞 <a href="tel:+14076405166">
-(407) 640-5166
-</a></p>
-
-<p>📞 <a href="tel:+13175381150">
-(317) 538-1150
-</a></p>
-
-</div>
-
-<div class="contact-card">
-
-<h3>🇭🇹 HAÏTI</h3>
-
-<p>📞 <a href="tel:+50942544447">
-+509 4254 4447
-</a></p>
-
-<p>📞 <a href="tel:+50943437488">
-+509 4343 7488
-</a></p>
-
-</div>
-
-<div class="contact-card">
-
-<h3>✉ EMAIL</h3>
-
-<p>
-<a href="mailto:bss1815promaxdmp@gmail.com">
-bss1815promaxdmp@gmail.com
-</a>
-</p>
-
-</div>
-
-</div>
-
-<h2 data-ui="socialTitle">10 REZO SOSYAL</h2>
-
-<div class="socials" id="socialGrid"></div>
-
-</section>
-
-</main>
-
-<footer>
-
-<strong>BSS1815 PRO-MAX DMP</strong>
-
-<p>DEVAN DEVAN NÈT™</p>
-
-<p>BATI POU JODI A • PARE POU DEMEN</p>
-
-<p>© <span id="year"></span> BSS1815 PRO-MAX DMP</p>
-
-</footer>
-
-<article id="bssPrintDocument"></article>
 
 <script>
+
+(function(){
+
 "use strict";
 
-const $ = id => document.getElementById(id);
+const get=id=>document.getElementById(id);
 
-$("year").textContent = new Date().getFullYear();
+const root=get("bss-letters");
 
-/* =========================================
-   LANG PRENSIPAL
-========================================= */
+const editor=get("letterEditor");
 
-const mainLanguage = {
+const paper=get("officialLetterPaper");
+
+if(!root||!editor||!paper||get("bssFiles"))return;
+
+const logo=paper.querySelector(".paper-header img");
+
+if(!logo)return;
+
+const defaultLogo=logo.getAttribute("src");
+
+const panel=document.createElement("div");
+
+panel.id="bssFiles";
+
+panel.innerHTML=`
+
+<h2 id="docMainTitle">
+DOKIMAN AK LOGO OFISYÈL
+</h2>
+
+<p class="bss-description" id="docDescription">
+BSS1815 PRO-MAX DMP
+</p>
+
+<div class="document-grid">
+
+<div class="document-card">
+
+<h3 id="docLogoTitle">
+LOGO OFISYÈL
+</h3>
+
+<div class="logo-preview">
+
+<img id="docLogoPreview"
+ alt="BSS1815 OFFICIAL LOGO">
+
+</div>
+
+<input
+ type="file"
+ id="docLogoInput"
+ accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+
+<div class="document-actions">
+
+<button
+ type="button"
+ class="document-button document-primary"
+ id="docUploadLogo">
+
+📤 UPLOAD LOGO
+
+</button>
+
+<a
+ class="document-button"
+ id="docDownloadLogo"
+ download>
+
+📥 DOWNLOAD LOGO
+
+</a>
+
+<button
+ type="button"
+ class="document-button"
+ id="docRestoreLogo">
+
+↻ RESTORE LOGO
+
+</button>
+
+<button
+ type="button"
+ class="document-button"
+ id="docRemoveLogo">
+
+🗑 REMOVE LOGO
+
+</button>
+
+</div>
+
+<p>PNG • JPG • JPEG • WEBP</p>
+
+<p>MAX 5 MB</p>
+
+</div>
+
+<div class="document-card">
+
+<h3 id="docAttachTitle">
+PYÈS JWENT
+</h3>
+
+<input
+ type="file"
+ id="docFileInput"
+ multiple
+ accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp">
+
+<div
+ class="upload-zone"
+ id="docDropZone"
+ role="button"
+ tabindex="0">
+
+<div class="upload-icon">📂</div>
+
+<strong id="docDropText">
+KLIKE OSWA GLISE DOKIMAN YO ISIT LA
+</strong>
+
+<small>
+PDF • DOC • DOCX • PNG • JPG • WEBP
+</small>
+
+<small>MAX 25 MB / FILE</small>
+
+</div>
+
+<div class="document-actions">
+
+<button
+ type="button"
+ class="document-button document-primary"
+ id="docUploadFiles">
+
+📎 ATTACH DOCUMENT
+
+</button>
+
+<button
+ type="button"
+ class="document-button"
+ id="docClearFiles">
+
+🗑 REMOVE ALL
+
+</button>
+
+</div>
+
+<div class="document-counter" id="docCounter"></div>
+
+</div>
+
+</div>
+
+<div class="document-list" id="docList"></div>
+
+<div class="document-card" style="margin-top:22px">
+
+<h3 id="docDownloadTitle">
+TELECHAJE LÈT OFISYÈL LA
+</h3>
+
+<div class="document-actions">
+
+<button
+ type="button"
+ class="document-button document-primary"
+ id="docDownloadHTML">
+
+📥 DOWNLOAD LETTER
+
+</button>
+
+<button
+ type="button"
+ class="document-button"
+ id="docDownloadTXT">
+
+📄 DOWNLOAD TXT
+
+</button>
+
+<button
+ type="button"
+ class="document-button"
+ id="docDownloadPDF">
+
+📄 SAVE AS PDF
+
+</button>
+
+<button
+ type="button"
+ class="document-button"
+ id="docPrintLetter">
+
+🖨 PRINT LETTER
+
+</button>
+
+</div>
+
+</div>
+
+<p
+ class="document-status"
+ id="docStatus"
+ role="status"
+ aria-live="polite">
+</p>
+
+<p class="document-note" id="docNote"></p>
+
+`;
+
+get("letterEditTitle").parentElement.before(panel);
+
+const pic=get("docLogoInput");
+
+const docs=get("docFileInput");
+
+const preview=get("docLogoPreview");
+
+const downloadLogo=get("docDownloadLogo");
+
+const list=get("docList");
+
+const zone=get("docDropZone");
+
+let files=[];
+
+let activeLogo=defaultLogo;
+
+let logoVersion=0;
+
+const texts={
 
 ht:{
- home:"AKÈY",
- ecosystem:"EKOSISTÈM",
- modules:"MODIL",
- contact:"KONTAK",
- hero:"YON SÈL PLATFÒM • YON SÈL VIZYON",
- intro:"BSS1815 PRO-MAX DMP konekte kominote BSS1815, PRO-MAX FM 106.5 FM, Maximax Multi Services, PRO-MAX Académie, PRO-MAX Beat Lab ak LÉOGÂNE INFO nan yon sèl ekosistèm dijital.",
- discover:"DEKOUVRI PLATFÒM NAN",
- mainModules:"MODIL PRENSIPAL YO",
- moduleIntro:"Klike sou nenpòt modil pou ouvri li.",
- contactTitle:"KONTAK & REZO SOSYAL",
- socialTitle:"10 REZO SOSYAL"
+
+ title:"DOKIMAN AK LOGO OFISYÈL",
+
+ description:"Chwazi logo pou lèt la epi ajoute dokiman ou bezwen yo.",
+
+ logo:"LOGO OFISYÈL",
+
+ attach:"PYÈS JWENT",
+
+ drop:"KLIKE OSWA GLISE DOKIMAN YO ISIT LA",
+
+ downloadTitle:"TELECHAJE LÈT OFISYÈL LA",
+
+ uploadLogo:"📤 AJOUTE LOGO",
+
+ downloadLogo:"📥 TELECHAJE LOGO",
+
+ restoreLogo:"↻ REMETE LOGO BSS1815",
+
+ removeLogo:"🗑 RETIRE LOGO",
+
+ addFiles:"📎 AJOUTE DOKIMAN",
+
+ clear:"🗑 RETIRE TOUT",
+
+ download:"📥 TELECHAJE",
+
+ remove:"🗑 RETIRE",
+
+ letter:"📥 TELECHAJE LÈT LA",
+
+ txt:"📄 TELECHAJE TXT",
+
+ pdf:"📄 SOVE AN PDF",
+
+ print:"🖨 ENPRIME LÈT LA",
+
+ count:"DOKIMAN",
+
+ logoReady:"Logo a ajoute sou lèt la.",
+
+ restored:"Logo BSS1815 la retounen.",
+
+ removed:"Logo a retire.",
+
+ badLogo:"Chwazi yon imaj PNG, JPG oswa WEBP ki pa depase 5 MB.",
+
+ badFile:"Fòma dokiman an pa aksepte oswa li depase 25 MB.",
+
+ added:"Dokiman ajoute avèk siksè.",
+
+ empty:"Prepare yon lèt anvan ou telechaje li.",
+
+ done:"Telechajman an kòmanse.",
+
+ error:"Pa kapab prepare fichye a. Verifye logo a.",
+
+ confirm:"Èske ou vle retire tout pyès jwent yo?",
+
+ note:"Dokiman yo rete sou aparèy sa a pandan sesyon an. Ajoute pyès jwent yo apa lè w ap voye imèl oswa WhatsApp. Achiv lokal la konsève tèks ak enfòmasyon lèt la. Li pa konsève logo pèsonalize ak pyès jwent yo."
+
 },
 
 fr:{
- home:"ACCUEIL",
- ecosystem:"ÉCOSYSTÈME",
- modules:"MODULES",
- contact:"CONTACT",
- hero:"UNE SEULE PLATEFORME • UNE SEULE VISION",
- intro:"BSS1815 PRO-MAX DMP réunit la communauté BSS1815, PRO-MAX FM 106.5 FM, Maximax Multi Services, PRO-MAX Académie, PRO-MAX Beat Lab et LÉOGÂNE INFO dans un seul écosystème numérique.",
- discover:"DÉCOUVRIR LA PLATEFORME",
- mainModules:"MODULES PRINCIPAUX",
- moduleIntro:"Sélectionnez un module pour l’ouvrir.",
- contactTitle:"CONTACT ET RÉSEAUX SOCIAUX",
- socialTitle:"10 RÉSEAUX SOCIAUX"
+
+ title:"DOCUMENTS ET LOGO OFFICIEL",
+
+ description:"Choisissez le logo de la lettre et ajoutez vos documents.",
+
+ logo:"LOGO OFFICIEL",
+
+ attach:"PIÈCES JOINTES",
+
+ drop:"CLIQUEZ OU DÉPOSEZ VOS DOCUMENTS ICI",
+
+ downloadTitle:"TÉLÉCHARGER LA LETTRE OFFICIELLE",
+
+ uploadLogo:"📤 AJOUTER UN LOGO",
+
+ downloadLogo:"📥 TÉLÉCHARGER LE LOGO",
+
+ restoreLogo:"↻ RÉTABLIR LE LOGO BSS1815",
+
+ removeLogo:"🗑 RETIRER LE LOGO",
+
+ addFiles:"📎 AJOUTER UN DOCUMENT",
+
+ clear:"🗑 TOUT RETIRER",
+
+ download:"📥 TÉLÉCHARGER",
+
+ remove:"🗑 RETIRER",
+
+ letter:"📥 TÉLÉCHARGER LA LETTRE",
+
+ txt:"📄 TÉLÉCHARGER TXT",
+
+ pdf:"📄 ENREGISTRER EN PDF",
+
+ print:"🖨 IMPRIMER LA LETTRE",
+
+ count:"DOCUMENTS",
+
+ logoReady:"Logo ajouté à la lettre.",
+
+ restored:"Logo BSS1815 rétabli.",
+
+ removed:"Logo retiré.",
+
+ badLogo:"Choisissez une image PNG, JPG ou WEBP de 5 Mo maximum.",
+
+ badFile:"Format non accepté ou fichier supérieur à 25 Mo.",
+
+ added:"Documents ajoutés avec succès.",
+
+ empty:"Préparez une lettre avant de la télécharger.",
+
+ done:"Téléchargement lancé.",
+
+ error:"Impossible de préparer le fichier. Vérifiez le logo.",
+
+ confirm:"Retirer toutes les pièces jointes ?",
+
+ note:"Les documents restent sur cet appareil pendant la session. Joignez-les séparément au courriel ou à WhatsApp. Les archives locales conservent les informations et le texte de la lettre uniquement."
+
 },
 
 en:{
- home:"HOME",
- ecosystem:"ECOSYSTEM",
- modules:"MODULES",
- contact:"CONTACT",
- hero:"ONE PLATFORM • ONE VISION",
- intro:"BSS1815 PRO-MAX DMP connects the BSS1815 community, PRO-MAX FM 106.5 FM, Maximax Multi Services, PRO-MAX Académie, PRO-MAX Beat Lab and LÉOGÂNE INFO in one digital ecosystem.",
- discover:"EXPLORE THE PLATFORM",
- mainModules:"MAIN MODULES",
- moduleIntro:"Choose a module to open it.",
- contactTitle:"CONTACT & SOCIAL MEDIA",
- socialTitle:"10 SOCIAL NETWORKS"
+
+ title:"OFFICIAL DOCUMENTS AND LOGO",
+
+ description:"Choose your letter logo and add supporting documents.",
+
+ logo:"OFFICIAL LOGO",
+
+ attach:"ATTACHMENTS",
+
+ drop:"CLICK OR DROP YOUR DOCUMENTS HERE",
+
+ downloadTitle:"DOWNLOAD OFFICIAL LETTER",
+
+ uploadLogo:"📤 UPLOAD LOGO",
+
+ downloadLogo:"📥 DOWNLOAD LOGO",
+
+ restoreLogo:"↻ RESTORE BSS1815 LOGO",
+
+ removeLogo:"🗑 REMOVE LOGO",
+
+ addFiles:"📎 ATTACH DOCUMENT",
+
+ clear:"🗑 REMOVE ALL",
+
+ download:"📥 DOWNLOAD",
+
+ remove:"🗑 REMOVE",
+
+ letter:"📥 DOWNLOAD LETTER",
+
+ txt:"📄 DOWNLOAD TXT",
+
+ pdf:"📄 SAVE AS PDF",
+
+ print:"🖨 PRINT LETTER",
+
+ count:"DOCUMENTS",
+
+ logoReady:"Logo added to the letter.",
+
+ restored:"BSS1815 logo restored.",
+
+ removed:"Logo removed.",
+
+ badLogo:"Choose a PNG, JPG or WEBP image up to 5 MB.",
+
+ badFile:"Unsupported document or file larger than 25 MB.",
+
+ added:"Documents added successfully.",
+
+ empty:"Prepare a letter before downloading.",
+
+ done:"Download started.",
+
+ error:"Unable to prepare the file. Check your logo.",
+
+ confirm:"Remove all attachments?",
+
+ note:"Files remain on this device during the session. Attach documents separately in email or WhatsApp. Local archives retain letter information and text only."
+
 }
 
 };
 
-function setLang(lang){
+function language(){
 
- if(!mainLanguage[lang])return;
+ return texts[root.lang]
+ ||texts[document.documentElement.lang]
+ ||texts.ht;
 
- document.documentElement.lang=lang;
-
- document.querySelectorAll("[data-ui]").forEach(el=>{
-
-  const text=mainLanguage[lang][el.dataset.ui];
-
-  if(text)el.textContent=text;
-
- });
-
- document.querySelectorAll("header .lang-switch button")
- .forEach(button=>{
-
-  const map={KRE:"ht",FRA:"fr",ENG:"en"};
-
-  button.classList.toggle(
-   "active",
-   map[button.textContent.trim()]===lang
-  );
-
- });
-
- $("aiInput").placeholder={
-  ht:"Poze kesyon ou la...",
-  fr:"Posez votre question...",
-  en:"Ask your question..."
- }[lang];
-
- $("aiSend").textContent={
-  ht:"VOYE ▶",
-  fr:"ENVOYER ▶",
-  en:"SEND ▶"
- }[lang];
-
- if(typeof window.setLetterLanguage==="function"){
-  window.setLetterLanguage(lang);
- }
-
-}
-
-/* =========================================
-   MAXIMAX — 16 SERVICES
-========================================= */
-
-const maximaxServices=[
-
-["✍🏽","Notary Services","Professional notary assistance and document services.","notary.html"],
-
-["🧾","Tax Services","Tax preparation and professional tax support.","taxes.html"],
-
-["🗽","Immigration Services","USCIS immigration forms and administrative assistance.","immigration-services.html#immigrationForms"],
-
-["⚖️","EOIR + BIA","Immigration court information, forms and administrative resources.","immigration-services.html#eoirForms"],
-
-["🛡️","Insurance Services","Life, health, auto and property insurance resources.","insurance.html"],
-
-["🏠","Real Estate Services","Real estate information and professional service resources.","real-estate.html"],
-
-["💼","Business Services","Business registration and administrative assistance.","business.html"],
-
-["📜","Apostille Services","Document authentication and apostille assistance.","apostille.html"],
-
-["✈️","Travel + DMV","Travel documentation and motor vehicle service resources.","travel-dmv.html"],
-
-["🤖","AI Center","Intelligent assistance and digital service support.","ai-center.html"],
-
-["📋","Form Helper","Administrative form completion assistance.","form-helper.html"],
-
-["📈","Career Tracker","Career development and employment tracking resources.","career-tracker.html"],
-
-["🌐","Translation AI","Multilingual translation and communication assistance.","translation-ai.html"],
-
-["💬","Chat 24/7","Digital communication and customer assistance.","chat.html"],
-
-["⚡","Try AI","Explore intelligent tools and AI-powered assistance.","try-ai.html"],
-
-["💳","Credit Repair","Credit education and credit improvement resources.","credit-repair.html"]
-
-];
-
-const maximaxCenters=[
-
-["🏛️","Government Forms","Government forms and official administrative resources.","government-forms.html"],
-
-["📑","Non-Contested Divorce","Uncontested divorce document preparation resources.","non-contested-divorce.html"],
-
-["📋","Document Checklist","Document requirements and preparation checklists.","document-checklist.html"],
-
-["📂","Document Center","Document organization and digital document services.","document-center.html"],
-
-["📅","Appointment Center","Appointment requests and service scheduling.","appointment-center.html"],
-
-["👤","Client Portal","Client access and professional service management.","client-portal.html"],
-
-["☎️","Contact Center","Contact Maximax Multi Services for assistance.","contact-center.html"],
-
-["💳","Payment Center","Service payment information and payment access.","payment-center.html"],
-
-["🧾","Receipt Center","Payment receipts and transaction documentation.","receipt-center.html"],
-
-["📄","Invoice Center","Professional service invoices and billing information.","invoice-center.html"],
-
-["📨","Service Request Center","Submit professional service requests to Maximax Multi Services.","service-request-center.html"]
-
-];
-
-function renderMaximax(id,list){
-
- const grid=$(id);
-
- list.forEach((item,index)=>{
-
-  const card=document.createElement("a");
-
-  card.className="card maximax-card";
-
-  card.href=
-   "https://maximax-multi-services.netlify.app/pages/"+item[3];
-
-  card.innerHTML=`
-   <span class="maximax-number">
-   ${String(index+1).padStart(2,"0")}
-   </span>
-   <div class="maximax-icon">${item[0]}</div>
-   <h3>${item[1]}</h3>
-   <p>${item[2]}</p>
-   <span class="maximax-open">OPEN CENTER →</span>
-  `;
-
-  grid.appendChild(card);
-
- });
-
-}
-
-renderMaximax("maximaxServiceGrid",maximaxServices);
-
-renderMaximax("maximaxCenterGrid",maximaxCenters);
-
-/* =========================================
-   5 PREMYE MEDIA
-========================================= */
-
-const firstMedia=[
-
-["SUPER FANCLUB 5","super-fanclub-5.jpg"],
-
-["TEAM BACKUP","team-backup.jpg"],
-
-["TEAM ANGRENAY 2","team-angrenay2.jpg"],
-
-["MIAMI AN AKSYON 1","miami-an-aksyon1.mp4"],
-
-["SUPER FANCLUB 5","super-fanclub5.jpg"]
-
-];
-
-firstMedia.forEach((item,index)=>{
-
- const video=/\.mp4$/i.test(item[1]);
-
- const card=document.createElement("article");
-
- card.className="five-media-card";
-
- card.innerHTML=`
-
- ${video
- ? `<video controls playsinline preload="metadata"
- src="./${item[1]}"></video>`
- : `<a href="./${item[1]}" download="${item[1]}">
- <img src="./${item[1]}" alt="${item[0]}">
- </a>`}
-
- <h3>${String(index+1).padStart(2,"0")} — ${item[0]}</h3>
-
- <p>${item[1]}</p>
-
- <a class="download-btn"
- href="./${item[1]}" download="${item[1]}">
- ⬇ DOWNLOAD ${video?"VIDEO":"FOTO"}
- </a>
-
- `;
-
- $("fiveMediaGrid").appendChild(card);
-
-});
-
-/* =========================================
-   10 REZO SOSYAL
-========================================= */
-
-const socials=[
-
-["facebook","Facebook","https://www.facebook.com/share/1By3KvYRrM/","facebook","1877F2"],
-
-["whatsapp","WhatsApp","https://wa.me/50943437488","whatsapp","25D366"],
-
-["tiktok","TikTok","https://www.tiktok.com/@maximax1960","tiktok","FE2C55"],
-
-["instagram","Instagram","https://www.instagram.com/lebaron072/","instagram","E4405F"],
-
-["telegram","Telegram","https://t.me/bss1815dmp","telegram","26A5E4"],
-
-["youtube","YouTube","https://www.youtube.com/@BSS1815PROMAXDMP","youtube","FF0033"],
-
-["spotify","Spotify","https://open.spotify.com/user/31tjmtdar45qgcpjpiwps5rqrici","spotify","1ED760"],
-
-["twitter","X / Twitter","https://x.com/w05g2m","x","AAAAAA"],
-
-["truth","Truth Social","https://truthsocial.com/@briyant_soley_1815","truthsocial","7866FF"],
-
-["linkedin","LinkedIn","https://www.linkedin.com/in/maximax-multi-services-075ba2314","linkedin","0A66C2"]
-
-];
-
-socials.forEach(item=>{
-
- const a=document.createElement("a");
-
- a.className=item[0];
-
- a.href=item[2];
-
- a.target="_blank";
-
- a.rel="noopener noreferrer";
-
- const img=document.createElement("img");
-
- img.src="https://cdn.simpleicons.org/"+item[3]+"/"+item[4];
-
- img.alt="";
-
- img.addEventListener("error",()=>img.remove());
-
- const span=document.createElement("span");
-
- span.textContent=item[1];
-
- a.append(img,span);
-
- $("socialGrid").appendChild(a);
-
-});
-
-/* =========================================
-   SLIDESHOW BSS1815
-========================================= */
-
-const slides=Object.freeze([
-
-"bss.jpg","maa.jpg","max.jpg","alèt.jpg",
-"andy.jpg","dèdè.jpg","maxl.jpg","ralph.jpg",
-"cols1.jpg","nadou.jpg","tifrè.jpg","jq-max.jpg",
-"brunel.jpg","kendy2.jpg","landry.jpg","madina.jpg",
-"michel.jpg","nadou2.jpg","roro8.jpg","rorony.jpg",
-"soson.jpg","tania.jpg","ti-frè.jpg","ti-rat.jpg",
-"valery.jpg","yguens.jpg","badin-s.jpg","bouboul.jpg",
-"bss1815.jpg","cange-d.jpg","lebaron.jpg","marassa.jpg",
-"montina.jpg","paulema.jpg","pro-max.jpg","pèrodin.jpg",
-"sindy-b.jpg","la-difference.mp4","ralph-florial.jpg",
-"leroy.mp4","bonjou.mp4","max-in-blue.jpg",
-"maximax_multi_serv.jpeg","why-max.mp4","promax.mp4",
-"maximax.mp4","montina.mp4","promax1.mp4","promax2.mp4",
-"promax3.mp4","the-done.mp4","l'orateur.mp4",
-"roro-laja.mp4","pro-max-fm.mp4","instructor.mp4",
-"l'orateur2.mp4","the-vision.mp4","yeah-he-is.mp4",
-"pro-max-dmp.mp4","montina-prof.mp4","ti-marasa-yo.mp4",
-"formé-jodi-a.mp4","la-confusion.mp4","max-is-the-man.mp4",
-"pro-max-dmp-II.mp4","montina-le-prof.mp4",
-"max-alias-baron.mp4","bati-pou-jodi-a.mp4",
-"devan-devan-net.mp4","ersulie-danthor.mp4",
-"laforce-du-son.mp4","la-presentation.mp4",
-"pro-max-academie.mp4","pro-max-beat-lab.mp4",
-"confusion-totale.mp4","insurance-school.mp4",
-"majistra-mauclaire.mp4","bss1815pro-maxdmp.mp4",
-"videoprof.mp4","why-me.mp4","ti-chery.jpg",
-"warrens.jpg","fanfan.decoline.jpg","asmide.jpg",
-"yole.jpg","tania2.jpg","papouche.jpg","heritage.jpg",
-"team-angrenay.jpg","sfc-5-stars.jpg","team-angrenaye.jpg",
-"team-san-presyon.jpg","max-on-the-air.jpg","perodin.jpg",
-"maxle.jpg","doodly.jpg","roro-8.jpg","warrens-v.jpg",
-"ones-g.jpg","dede.jpg","jij-mayan-1.jpg","mass-vokal.jpg",
-"maximax-m-s.jpg","max-the-man.jpg","ti-fre.jpg",
-"the-change.jpg","jij-mayan2.jpg","montinat.jpg",
-"ti-la-france.jpg","jij-mayan-3.jpg","ti-marassa.jpg",
-"the-change-1.jpg","the-plan.jpg","sonsonn.jpeg",
-"thin-khard.jpg","maximax-2.jpg","y-max.jpg","roro-ny.jpg",
-"le-baron.jpg","prez-tirat.jpg","the-one.jpg","andy.jpeg",
-"roro-1lajan.jpg","roro-p-p.jpg","prez-papit.jpg",
-"may-1.jpg","fanfan-d.jpg","ti-renold.jpg","asmide1.jpg",
-"jeff-c.jpg","tania-f.jpg","jude.jpg","andre-a.jpg",
-"nadege.jpg","macu-1.jpg","prez-aly.jpg","sonson-m.jpg",
-"brunel-t.jpg","roro-lj.jpg","ti-papouche.jpg",
-"michel-b.jpg","tatane.jpg","la-belle-yole.jpg",
-"tila-france.jpg","ralph-p.jpg","ti-marassa2.jpg",
-"vp-ernso.jpg","fanfan2.jpg","paulema2.jpg","tifre2.jpg",
-"tichery.jpg","jij-mayan.jpg","yguens2.jpg","heuch-love.jpg",
-"cange-0.jpg","prez-aly-2.jpg","anpere-doudou.jpg",
-"rivelino.jpg","tatane-vp.jpg","montinat2.jpg",
-"prezidan-aly.jpg","max-louis.jpg","paulema21.jpg",
-"le-baron1.jpg","devan-devan-net.jpg","system-akayik.jpg",
-"montina-prof.jpg","systeme-akayik.jpg","derosier.jpg",
-"odeline-ademe.jpg","nadia-lafortune.jpg","max-is-the-man.jpg",
-"maxi-max.mp4","bss1815-pro-max-dmp.jpg","sonson-felix.jpg",
-"maximax-multi-services.mp4","tania-felix.jpg",
-"ladifference1.jpg","la-difference1.jpg","ralph-florial.webp",
-"whyme.mp4","la-force-du-son.mp4","majistra-mauclair.mp4",
-"video-prof-avatar.mp4","warens-v.jpg","fanfan-decoline.jpg",
-"max-louis-game-changer.jpg","ti-lafrance.jpg","think-hard.jpg",
-"the-man.jpg","the-done.jpg","jeff-colin.jpg",
-"andre-asouman.jpg","nadiala-fortune2.jpg","sindy-andrevil.jpg",
-"max-louis-alias-le-baron-la-seule-difference.jpg",
-"michel-enfatigab.jpg","vice-president-tatane.jpg",
-"vice-president-ernso.jpg","anperè-doudou.jpg",
-"devan-devannèt.jpg","system-akayik2.jpg","private-zone.webp",
-"admin_super_admin.png","entegrasyon.mp4",
-"yon-baron-pa-yon-jwèt.mp4","one-platform.jpg",
-"one_man_one_vision.jpg","it-is-what-it-is.jpg",
-"ou-atake-move-lè.mp4","leader.mp4",
-"bss1815pro-max-ap-bati.mp4"
-
-]);
-
-(function(){
-
- const stage=$("slideStage");
- const caption=$("slideCaption");
- const status=$("slideStatus");
- const pause=$("slidePause");
-
- const paths=["./assets/slideshow/","./"];
-
- let index=0;
- let playing=true;
- let ready=false;
- let media=null;
- let advanceTimer=null;
- let loadTimer=null;
- let generation=0;
-
- function discard(){
-
-  clearTimeout(advanceTimer);
-  clearTimeout(loadTimer);
-
-  if(media&&media.tagName==="VIDEO"){
-   media.pause();
-   media.removeAttribute("src");
-   media.load();
-  }
-
-  media=null;
-  ready=false;
-
- }
-
- function schedule(){
-
-  clearTimeout(advanceTimer);
-
-  if(!playing||!ready||document.hidden||!media)return;
-
-  if(media.tagName==="VIDEO"){
-   media.play().catch(()=>{});
-  }
-
-  advanceTimer=setTimeout(
-   ()=>show(index+1),
-   media.tagName==="VIDEO"?8000:4000
-  );
-
- }
-
- function show(next,direction=1,attempts=0){
-
-  const ticket=++generation;
-
-  discard();
-
-  if(attempts>=slides.length){
-
-   playing=false;
-   pause.textContent="▶ PLAY";
-   caption.textContent="";
-   stage.textContent="Okenn medya pa chaje.";
-   status.textContent="Verifye fichye medya yo.";
-   return;
-
-  }
-
-  index=((next%slides.length)+slides.length)%slides.length;
-
-  const file=slides[index];
-
-  const video=/\.mp4$/i.test(file);
-
-  caption.textContent=file
-   .replace(/\.[^.]+$/,"")
-   .replace(/[-_]/g," ")
-   .toUpperCase();
-
-  status.textContent=
-   "MEDIA "+(index+1)+" / "+slides.length+" — Chajman...";
-
-  function attempt(pathIndex){
-
-   if(ticket!==generation)return;
-
-   if(pathIndex>=paths.length){
-    show(index+direction,direction,attempts+1);
-    return;
-   }
-
-   clearTimeout(loadTimer);
-
-   if(media&&media.tagName==="VIDEO"){
-    media.pause();
-    media.removeAttribute("src");
-    media.load();
-   }
-
-   const el=document.createElement(video?"video":"img");
-
-   media=el;
-   ready=false;
-
-   if(video){
-    el.muted=true;
-    el.playsInline=true;
-    el.controls=true;
-    el.preload="auto";
-   }else{
-    el.id="slideImage";
-    el.alt=caption.textContent;
-   }
-
-   let settled=false;
-
-   function failed(){
-
-    if(settled||ticket!==generation||media!==el)return;
-
-    settled=true;
-    clearTimeout(loadTimer);
-    attempt(pathIndex+1);
-
-   }
-
-   function loaded(){
-
-    if(settled||ticket!==generation||media!==el)return;
-
-    settled=true;
-    clearTimeout(loadTimer);
-    ready=true;
-
-    status.textContent=
-     "MEDIA "+(index+1)+" / "+slides.length;
-
-    schedule();
-
-   }
-
-   el.addEventListener(
-    video?"loadeddata":"load",
-    loaded,
-    {once:true}
-   );
-
-   el.addEventListener("error",failed,{once:true});
-
-   if(video){
-
-    el.addEventListener("ended",()=>{
-
-     if(ticket===generation&&media===el&&playing){
-      show(index+1);
-     }
-
-    });
-
-   }
-
-   stage.replaceChildren(el);
-
-   loadTimer=setTimeout(failed,10000);
-
-   el.src=paths[pathIndex]+encodeURIComponent(file);
-
-  }
-
-  attempt(0);
-
- }
-
- $("slidePrev").addEventListener("click",()=>{
-  show(index-1,-1);
- });
-
- $("slideNext").addEventListener("click",()=>{
-  show(index+1);
- });
-
- pause.addEventListener("click",()=>{
-
-  playing=!playing;
-
-  pause.textContent=playing?"⏸ PAUSE":"▶ PLAY";
-
-  if(playing){
-
-   if(!media)show(index);
-   else schedule();
-
-  }else{
-
-   clearTimeout(advanceTimer);
-
-   if(media?.tagName==="VIDEO")media.pause();
-
-  }
-
- });
-
- document.addEventListener("visibilitychange",()=>{
-
-  if(document.hidden){
-
-   clearTimeout(advanceTimer);
-
-   if(media?.tagName==="VIDEO")media.pause();
-
-  }else{
-
-   schedule();
-
-  }
-
- });
-
- show(0);
-
-})();
-
-/* =========================================
-   CENTRAL AI CENTER
-========================================= */
-
-const AI_PROJECTS=Object.freeze({
-
- community:{project:"bss1815"},
-
- fm:{project:"pro-max-fm"},
-
- maximax:{project:"maximax"},
-
- "academie-parent":{
-  project:"academy",
-  school:"General Academy"
- },
-
- academie:{
-  project:"academy",
-  school:"General Academy"
- },
-
- beatmaker:{
-  project:"academy",
-  school:"Beat Maker AI School"
- },
-
- journalisme:{
-  project:"academy",
-  school:"Journalism School"
- },
-
- leogane:{project:"leogane-info"}
-
-});
-
-const BSS_AI={
-
- current:"community",
-
- busy:false,
-
- async ask(q){
-
-  if(typeof q!=="string"||!q.trim()||q.trim().length>8000){
-   throw new Error("Kesyon an dwe genyen ant 1 ak 8000 karaktè.");
-  }
-
-  const target=AI_PROJECTS[this.current]||AI_PROJECTS.community;
-
-  const language=["ht","fr","en"].includes(
-   document.documentElement.lang
-  )?document.documentElement.lang:"ht";
-
-  const controller=new AbortController();
-
-  const timer=setTimeout(()=>controller.abort(),50000);
-
-  try{
-
-   const r=await fetch("/.netlify/functions/central-ai",{
-
-    method:"POST",
-
-    cache:"no-store",
-
-    headers:{
-     "Content-Type":"application/json",
-     "Accept":"application/json"
-    },
-
-    signal:controller.signal,
-
-    body:JSON.stringify({
-
-     message:q.trim(),
-
-     project:target.project,
-
-     school:target.school||"",
-
-     language,
-
-     provider:target.school?"professor":"openai",
-
-     mode:target.school?"tutor":"assistant"
-
-    })
-
-   });
-
-   let data;
-
-   try{
-
-    data=await r.json();
-
-   }catch(error){
-
-    if(error.name==="AbortError")throw error;
-
-    throw new Error("Repons API envalid — HTTP "+r.status);
-
-   }
-
-   if(!r.ok||!data||data.success!==true){
-
-    throw new Error(
-     typeof data?.error==="string"
-     ?data.error
-     :"HTTP "+r.status
-    );
-
-   }
-
-   const answer=[
-    data.answer,
-    data.reply,
-    data.response,
-    data.content,
-    data.text
-   ].find(v=>typeof v==="string"&&v.trim());
-
-   if(!answer){
-    throw new Error("API a pa retounen repons.");
-   }
-
-   return answer;
-
-  }finally{
-
-   clearTimeout(timer);
-
-  }
-
- }
-
-};
-
-$("aiAvatarPlay").addEventListener("click",()=>{
-
- const video=$("aiProfAvatar");
-
- video.muted=false;
-
- video.play().catch(()=>{
-
-  $("aiChat").textContent="Videyo a pa kapab jwe.";
-
- });
-
-});
-
-document.querySelectorAll(".ai-proj").forEach(button=>{
-
- button.addEventListener("click",()=>{
-
-  if(BSS_AI.busy)return;
-
-  const project=button.dataset.proj;
-
-  if(!Object.prototype.hasOwnProperty.call(
-   AI_PROJECTS,project
-  ))return;
-
-  BSS_AI.current=project;
-
-  if(project==="academie-parent"){
-
-   const box=$("ecolesAcademie");
-
-   box.style.display=
-    box.style.display==="flex"?"none":"flex";
-
-   $("aiChat").textContent=
-    "PRO-MAX ACADÉMIE — Chwazi youn nan 3 lekòl yo.";
-
-   return;
-
-  }
-
-  $("aiChat").textContent=
-   "Ou kounye a nan "+button.textContent.trim()+
-   ". Poze kesyon ou.";
-
- });
-
-});
-
-async function sendBSSAI(){
-
- const input=$("aiInput");
-
- const q=input.value.trim();
-
- const send=$("aiSend");
-
- if(!q||BSS_AI.busy)return;
-
- const chat=$("aiChat");
-
- const message=document.createElement("p");
-
- const response=document.createElement("p");
-
- BSS_AI.busy=true;
-
- send.disabled=true;
-
- input.value="";
-
- message.textContent="OU — "+q;
-
- response.style.whiteSpace="pre-wrap";
-
- response.textContent="AI AP TRETE KESYON AN...";
-
- chat.append(message,response);
-
- chat.scrollTop=chat.scrollHeight;
-
- try{
-
-  response.textContent=await BSS_AI.ask(q);
-
- }catch(error){
-
-  response.textContent="KONEKSYON AI ECHWE — "+
-   (error.name==="AbortError"
-    ?"Tan koneksyon an ekspire."
-    :error.message);
-
-  if(!input.value)input.value=q;
-
- }finally{
-
-  BSS_AI.busy=false;
-
-  send.disabled=false;
-
-  chat.scrollTop=chat.scrollHeight;
-
- }
-
-}
-
-$("aiSend").addEventListener("click",sendBSSAI);
-
-$("aiInput").addEventListener("keydown",event=>{
-
- if(event.key==="Enter"&&!event.isComposing){
-
-  event.preventDefault();
-
-  sendBSSAI();
-
- }
-
-});
-
-/* =========================================
-   OFFICIAL LETTER CENTER
-   10 MODÈL — KRE / FRA / ENG
-========================================= */
-
-(function(){
-
-const storageKey="BSS1815_OFFICIAL_LETTERS_V1";
-
-let lang="ht";
-
-let type=0;
-
-let lastGenerated="";
-
-const icons=[
- "🤝","💰","🕊","✝","✉",
- "★","📅","📋","🏛","✍"
-];
-
-const names={
-
-ht:[
- "DEMANN SPONSOR",
- "DEMANN KONTRIBISYON",
- "LÈT KOND OLEYANS".replace("D O","DO"),
- "AVI LANMÒ",
- "LÈT ENVITASYON",
- "LÈT REMÈSIMAN",
- "LÈT KONVOKASYON",
- "LÈT ADMINISTRATIF",
- "DEMANN PATENARYA",
- "LÈT PÈSONALIZE"
-],
-
-fr:[
- "DEMANDE DE SPONSORING",
- "DEMANDE DE CONTRIBUTION",
- "LETTRE DE CONDOLÉANCES",
- "AVIS DE DÉCÈS",
- "LETTRE D’INVITATION",
- "LETTRE DE REMERCIEMENT",
- "LETTRE DE CONVOCATION",
- "LETTRE ADMINISTRATIVE",
- "DEMANDE DE PARTENARIAT",
- "LETTRE PERSONNALISÉE"
-],
-
-en:[
- "SPONSORSHIP REQUEST",
- "CONTRIBUTION REQUEST",
- "CONDOLENCE LETTER",
- "DEATH ANNOUNCEMENT",
- "INVITATION LETTER",
- "THANK-YOU LETTER",
- "MEETING NOTICE",
- "ADMINISTRATIVE LETTER",
- "PARTNERSHIP REQUEST",
- "CUSTOM LETTER"
-]
-
-};
-
-const fields=[
-
-["ref","text","Nimewo referans","Numéro de référence","Reference number"],
-
-["date","date","Dat","Date","Date"],
-
-["city","text","Vil / Lokalizasyon","Ville / Localisation","City / Location"],
-
-["recipient","text","Non destinatè a","Nom du destinataire","Recipient name"],
-
-["company","text","Konpayi / Òganizasyon","Entreprise / Organisation","Company / Organization"],
-
-["address","text","Adrès destinatè a","Adresse du destinataire","Recipient address"],
-
-["email","email","Imèl destinatè a","Adresse électronique","Recipient email"],
-
-["phone","tel","Telefòn ak kòd peyi","Téléphone avec indicatif","Phone with country code"],
-
-["subject","text","Objektif lèt la","Objet de la lettre","Letter subject",true],
-
-["event","text","Pwojè / Aktivite / Evènman","Projet / Activité / Événement","Project / Activity / Event",true],
-
-["amount","text","Montan oswa kalite sipò","Montant ou nature du soutien","Amount or type of support"],
-
-["deceased","text","Non moun ki mouri a","Nom de la personne décédée","Name of the deceased"],
-
-["eventDate","date","Dat evènman oswa seremoni an","Date de la cérémonie","Event or ceremony date"],
-
-["eventTime","time","Lè evènman an","Heure de l’événement","Event time"],
-
-["location","text","Adrès evènman oswa seremoni an","Lieu de la cérémonie","Event location",true],
-
-["details","textarea","Enfòmasyon adisyonèl","Informations complémentaires","Additional information",true],
-
-["signer","text","Non moun k ap siyen an","Nom du signataire","Signatory name"],
-
-["position","text","Fonksyon","Fonction","Position"]
-
-];
-
-const ui={
-
-ht:{
- subtitle:"SANT LÈT OFISYÈL BSS1815",
- description:"Chwazi yon modèl, ranpli enfòmasyon yo epi prepare lèt la.",
- choose:"CHWAZI KALITE LÈT LA",
- information:"ENFÒMASYON LÈT LA",
- edit:"MODIFYE TÈKS LÈT LA",
- preview:"APÈSI LÈT OFISYÈL LA",
- history:"ACHIV LÈT YO",
- note:"Lèt ou anrejistre yo rete nan navigatè aparèy sa a. Evite anrejistre enfòmasyon prive sou yon aparèy piblik.",
- generate:"✍ PREPARE LÈT LA",
- reset:"↻ NOUVO LÈT",
- copy:"📋 KOPYE",
- save:"💾 ANREJISTRE",
- print:"🖨 ENPRIME",
- nav:"✉ LÈT OFISYÈL",
- open:"OUVRI MODIL LA →",
- card:"Lèt sponsor, kondoleyans, avi lanmò, envitasyon ak lòt lèt ofisyèl.",
- empty:"Pa gen lèt anrejistre pou kounye a.",
- saved:"Lèt la anrejistre sou aparèy sa a.",
- copied:"Lèt la kopye avèk siksè.",
- prepare:"Tanpri prepare yon lèt anvan.",
- ready:"Lèt la pare. Verifye enfòmasyon yo anvan ou voye li.",
- deleted:"Lèt la efase.",
- confirmDelete:"Èske ou vle efase lèt sa a?",
- confirmReset:"Èske ou vle kòmanse yon lòt lèt?",
- replace:"Èske ou vle ranplase tèks aktyèl la?",
- load:"OUVRI",
- remove:"EFASE",
- error:"Operasyon an pa reyisi.",
- pdf:"Chwazi Save as PDF nan fenèt enpresyon an.",
- death:"Antre non moun ki mouri a.",
- custom:"Ekri tèks pèsonalize a nan enfòmasyon adisyonèl yo.",
- emailError:"Verifye adrès imèl la.",
- placeholder:"Tèks lèt la ap parèt isit la...",
- ref:"Referans",
- subject:"Objè",
- eventDate:"Dat",
- eventTime:"Lè",
- location:"Kote"
-},
-
-fr:{
- subtitle:"CENTRE DES LETTRES OFFICIELLES BSS1815",
- description:"Choisissez un modèle, remplissez les informations et préparez votre lettre.",
- choose:"CHOISISSEZ LE TYPE DE LETTRE",
- information:"INFORMATIONS DE LA LETTRE",
- edit:"MODIFIER LE TEXTE DE LA LETTRE",
- preview:"APERÇU DE LA LETTRE OFFICIELLE",
- history:"ARCHIVES DES LETTRES",
- note:"Les lettres restent dans le navigateur de cet appareil. Évitez les appareils publics pour les informations privées.",
- generate:"✍ GÉNÉRER LA LETTRE",
- reset:"↻ NOUVELLE LETTRE",
- copy:"📋 COPIER",
- save:"💾 ENREGISTRER",
- print:"🖨 IMPRIMER",
- nav:"✉ LETTRES OFFICIELLES",
- open:"OUVRIR LE MODULE →",
- card:"Sponsoring, condoléances, avis de décès, invitations et correspondance officielle.",
- empty:"Aucune lettre enregistrée.",
- saved:"Lettre enregistrée sur cet appareil.",
- copied:"Lettre copiée avec succès.",
- prepare:"Veuillez préparer une lettre.",
- ready:"Lettre préparée. Vérifiez les informations avant l’envoi.",
- deleted:"Lettre supprimée.",
- confirmDelete:"Voulez-vous supprimer cette lettre ?",
- confirmReset:"Voulez-vous commencer une nouvelle lettre ?",
- replace:"Voulez-vous remplacer le texte actuel ?",
- load:"OUVRIR",
- remove:"SUPPRIMER",
- error:"L’opération a échoué.",
- pdf:"Choisissez Enregistrer au format PDF dans la fenêtre d’impression.",
- death:"Saisissez le nom de la personne décédée.",
- custom:"Saisissez votre texte dans les informations complémentaires.",
- emailError:"Vérifiez l’adresse électronique.",
- placeholder:"Le texte de la lettre apparaîtra ici...",
- ref:"Référence",
- subject:"Objet",
- eventDate:"Date",
- eventTime:"Heure",
- location:"Lieu"
-},
-
-en:{
- subtitle:"BSS1815 OFFICIAL LETTER CENTER",
- description:"Choose a template, complete the information and prepare your letter.",
- choose:"CHOOSE A LETTER TYPE",
- information:"LETTER INFORMATION",
- edit:"EDIT LETTER CONTENT",
- preview:"OFFICIAL LETTER PREVIEW",
- history:"SAVED LETTERS",
- note:"Letters are saved in this browser on this device. Avoid storing private information on public devices.",
- generate:"✍ GENERATE LETTER",
- reset:"↻ NEW LETTER",
- copy:"📋 COPY",
- save:"💾 SAVE",
- print:"🖨 PRINT",
- nav:"✉ OFFICIAL LETTERS",
- open:"OPEN MODULE →",
- card:"Sponsorship, condolences, death announcements, invitations and official correspondence.",
- empty:"No saved letters.",
- saved:"Letter saved on this device.",
- copied:"Letter copied successfully.",
- prepare:"Please prepare a letter first.",
- ready:"Your letter is ready. Review the information before sending.",
- deleted:"Letter deleted.",
- confirmDelete:"Delete this letter?",
- confirmReset:"Start a new letter?",
- replace:"Replace the current text?",
- load:"OPEN",
- remove:"DELETE",
- error:"The operation could not be completed.",
- pdf:"Choose Save as PDF in the print window.",
- death:"Enter the name of the deceased.",
- custom:"Enter your text in the additional information field.",
- emailError:"Check the email address.",
- placeholder:"Your letter will appear here...",
- ref:"Reference",
- subject:"Subject",
- eventDate:"Date",
- eventTime:"Time",
- location:"Location"
-}
-
-};
-
-function field(key){
- return $("letter_"+key);
-}
-
-function value(key){
- return field(key).value.trim();
 }
 
 function status(message){
- $("letterStatus").textContent=message;
-}
 
-function today(){
-
- const d=new Date();
-
- return [
-  d.getFullYear(),
-  String(d.getMonth()+1).padStart(2,"0"),
-  String(d.getDate()).padStart(2,"0")
- ].join("-");
+ get("docStatus").textContent=message;
 
 }
 
-function reference(){
+function updateLanguage(){
 
- return "BSS1815-"+
-  new Date().getFullYear()+"-"+
-  Date.now().toString().slice(-9);
-
-}
-
-function formatDate(date){
-
- if(!date)return "";
-
- const d=new Date(date+"T12:00:00");
-
- if(Number.isNaN(d.getTime()))return date;
-
- if(lang==="ht"){
-
-  const months=[
-   "janvye","fevriye","mas","avril",
-   "me","jen","jiyè","out",
-   "septanm","oktòb","novanm","desanm"
-  ];
-
-  return d.getDate()+" "+
-   months[d.getMonth()]+" "+
-   d.getFullYear();
-
- }
-
- return d.toLocaleDateString(
-  lang==="fr"?"fr-FR":"en-US",
-  {year:"numeric",month:"long",day:"numeric"}
- );
-
-}
-
-/* KREYE FÒM LÈT LA */
-
-fields.forEach(item=>{
-
- const label=document.createElement("label");
-
- if(item[5])label.className="letter-full";
-
- const span=document.createElement("span");
-
- span.id="label_"+item[0];
-
- span.textContent=item[2];
-
- const input=document.createElement(
-  item[1]==="textarea"?"textarea":"input"
- );
-
- input.id="letter_"+item[0];
-
- if(item[1]==="textarea"){
-  input.rows=5;
- }else{
-  input.type=item[1];
- }
-
- label.append(span,input);
-
- $("letterForm").appendChild(label);
-
-});
-
-function defaults(){
-
- field("ref").value=reference();
-
- field("date").value=today();
-
- field("city").value="Signo, Léogâne, Haïti";
-
- field("signer").value="Max Louis — Le Baron";
-
- field("position").value="Responsab Jeneral Lojistik BSS";
-
- field("subject").value=names[lang][type];
-
-}
-
-defaults();
-
-function renderTypes(){
-
- const grid=$("letterTypes");
-
- grid.replaceChildren();
-
- names[lang].forEach((name,index)=>{
-
-  const button=document.createElement("button");
-
-  button.type="button";
-
-  button.className="letter-type"+(
-   index===type?" active":""
-  );
-
-  button.setAttribute(
-   "aria-pressed",
-   String(index===type)
-  );
-
-  button.innerHTML=`
-   <span class="letter-number">
-   ${String(index+1).padStart(2,"0")}
-   </span>
-
-   <span class="letter-icon">
-   ${icons[index]}
-   </span>
-
-   <span class="letter-name">
-   ${name}
-   </span>
-  `;
-
-  button.addEventListener("click",()=>{
-
-   type=index;
-
-   field("subject").value=names[lang][type];
-
-   renderTypes();
-
-   $("letterInformation").scrollIntoView({
-    behavior:"smooth"
-   });
-
-  });
-
-  grid.appendChild(button);
-
- });
-
-}
-
-function setLetterLanguage(next){
-
- if(!ui[next])return;
-
- const old=names[lang][type];
-
- const autoSubject=
-  !value("subject")||value("subject")===old;
-
- lang=next;
-
- $("bss-letters").lang=lang;
-
- const t=ui[lang];
+ const t=language();
 
  const map={
 
-  letterSubtitle:"subtitle",
-  letterDescription:"description",
-  letterChoose:"choose",
-  letterInformation:"information",
-  letterEditTitle:"edit",
-  letterPreviewTitle:"preview",
-  letterHistoryTitle:"history",
-  letterHistoryNote:"note",
-  letterGenerate:"generate",
-  letterReset:"reset",
-  letterCopy:"copy",
-  letterSave:"save",
-  letterPrint:"print",
-  bssLetterNav:"nav",
-  letterCardOpen:"open",
-  letterCardText:"card"
+  docMainTitle:"title",
+
+  docDescription:"description",
+
+  docLogoTitle:"logo",
+
+  docAttachTitle:"attach",
+
+  docDropText:"drop",
+
+  docDownloadTitle:"downloadTitle",
+
+  docUploadLogo:"uploadLogo",
+
+  docDownloadLogo:"downloadLogo",
+
+  docRestoreLogo:"restoreLogo",
+
+  docRemoveLogo:"removeLogo",
+
+  docUploadFiles:"addFiles",
+
+  docClearFiles:"clear",
+
+  docDownloadHTML:"letter",
+
+  docDownloadTXT:"txt",
+
+  docDownloadPDF:"pdf",
+
+  docPrintLetter:"print",
+
+  docNote:"note"
 
  };
 
  Object.entries(map).forEach(([id,key])=>{
-  $(id).textContent=t[key];
- });
 
- const column={ht:2,fr:3,en:4}[lang];
-
- fields.forEach(item=>{
-
-  $("label_"+item[0]).textContent=item[column];
+  get(id).textContent=t[key];
 
  });
 
- $("letterEditor").placeholder=t.placeholder;
+ renderFiles();
 
- document.querySelectorAll("[data-letter-lang]")
- .forEach(button=>{
+}
 
-  const selected=button.dataset.letterLang===lang;
+function formatSize(bytes){
 
-  button.classList.toggle("active",selected);
+ if(bytes<1024)return bytes+" B";
 
-  button.setAttribute(
-   "aria-pressed",
-   String(selected)
-  );
+ if(bytes<1048576){
 
- });
+  return (bytes/1024).toFixed(1)+" KB";
 
- if(autoSubject){
-  field("subject").value=names[lang][type];
  }
 
- renderTypes();
+ return (bytes/1048576).toFixed(2)+" MB";
 
- renderHistory();
+}
+
+/* ====================================
+   LOGO OFISYÈL
+==================================== */
+
+function applyLogo(src,name){
+
+ activeLogo=src;
+
+ logo.src=src;
+
+ logo.style.display="inline-block";
+
+ preview.src=src;
+
+ preview.style.display="inline-block";
+
+ downloadLogo.href=src;
+
+ downloadLogo.download=name;
+
+ downloadLogo.style.display="inline-flex";
+
+}
+
+function restoreLogo(){
+
+ logoVersion++;
+
+ applyLogo(
+
+  defaultLogo,
+
+  defaultLogo.split("/").pop()||
+  "bss1815-logo.png"
+
+ );
+
+ pic.value="";
+
+ status(language().restored);
+
+}
+
+function removeLogo(){
+
+ logoVersion++;
+
+ activeLogo="";
+
+ logo.style.display="none";
+
+ preview.style.display="none";
+
+ downloadLogo.style.display="none";
+
+ pic.value="";
+
+ status(language().removed);
+
+}
+
+get("docUploadLogo").addEventListener("click",()=>{
+
+ pic.click();
+
+});
+
+get("docRestoreLogo").addEventListener(
+
+ "click",
+
+ restoreLogo
+
+);
+
+get("docRemoveLogo").addEventListener(
+
+ "click",
+
+ removeLogo
+
+);
+
+pic.addEventListener("change",async()=>{
+
+ const file=pic.files[0];
+
+ pic.value="";
+
+ if(!file)return;
+
+ const version=++logoVersion;
+
+ try{
+
+  if(
+
+   !/^image\/(png|jpeg|webp)$/i.test(file.type)
+
+   ||file.size>5*1024*1024
+
+  ){
+
+   throw new Error();
+
+  }
+
+  const src=await new Promise((resolve,reject)=>{
+
+   const reader=new FileReader();
+
+   reader.onload=()=>resolve(reader.result);
+
+   reader.onerror=reject;
+
+   reader.readAsDataURL(file);
+
+  });
+
+  const image=new Image();
+
+  image.src=src;
+
+  await image.decode();
+
+  if(version!==logoVersion)return;
+
+  if(!image.naturalWidth||!image.naturalHeight){
+
+   throw new Error();
+
+  }
+
+  const extension=
+
+   file.type==="image/jpeg"
+
+   ?"jpg"
+
+   :file.type.split("/")[1];
+
+  applyLogo(
+
+   src,
+
+   "BSS1815-OFFICIAL-LOGO."+extension
+
+  );
+
+  status(language().logoReady);
+
+ }catch(error){
+
+  if(version===logoVersion){
+
+   status(language().badLogo);
+
+  }
+
+ }
+
+});
+
+/* ====================================
+   AJOUTE DOKIMAN
+==================================== */
+
+function addFiles(selection){
+
+ let rejected=0;
+
+ let added=0;
+
+ Array.from(selection).forEach(file=>{
+
+  if(
+
+   !/\.(pdf|doc|docx|png|jpg|jpeg|webp)$/i
+   .test(file.name)
+
+   ||file.size>25*1024*1024
+
+   ||file.size===0
+
+  ){
+
+   rejected++;
+
+   return;
+
+  }
+
+  const duplicate=files.some(item=>
+
+   item.name===file.name
+
+   &&item.size===file.size
+
+   &&item.modified===file.lastModified
+
+  );
+
+  if(duplicate)return;
+
+  files.push({
+
+   name:file.name,
+
+   size:file.size,
+
+   modified:file.lastModified,
+
+   type:file.type,
+
+   file:file,
+
+   url:URL.createObjectURL(file)
+
+  });
+
+  added++;
+
+ });
+
+ renderFiles();
+
+ if(rejected){
+
+  status(language().badFile);
+
+ }else if(added){
+
+  status(language().added);
+
+ }else{
+
+  status("");
+
+ }
+
+}
+
+function removeFile(item){
+
+ URL.revokeObjectURL(item.url);
+
+ files=files.filter(file=>file!==item);
+
+ renderFiles();
 
  status("");
 
 }
 
-window.setLetterLanguage=setLetterLanguage;
+function clearFiles(){
 
-document.querySelectorAll("[data-letter-lang]")
-.forEach(button=>{
+ files.forEach(item=>{
 
- button.addEventListener("click",()=>{
+  URL.revokeObjectURL(item.url);
 
-  setLetterLanguage(button.dataset.letterLang);
+ });
+
+ files=[];
+
+ docs.value="";
+
+ renderFiles();
+
+}
+
+function renderFiles(){
+
+ const t=language();
+
+ list.replaceChildren();
+
+ let total=0;
+
+ files.forEach(item=>{
+
+  total+=item.size;
+
+  const row=document.createElement("div");
+
+  row.className="document-row";
+
+  if(/^image\/(png|jpeg|webp)$/i.test(item.type)){
+
+   const image=document.createElement("img");
+
+   image.src=item.url;
+
+   image.alt=item.name;
+
+   image.className="file-preview";
+
+   row.appendChild(image);
+
+  }
+
+  const info=document.createElement("div");
+
+  info.className="file-information";
+
+  const name=document.createElement("strong");
+
+  name.textContent=item.name;
+
+  const size=document.createElement("small");
+
+  size.textContent=formatSize(item.size);
+
+  info.append(name,size);
+
+  const actions=document.createElement("div");
+
+  actions.className="document-actions";
+
+  const download=document.createElement("a");
+
+  download.className="document-button";
+
+  download.href=item.url;
+
+  download.download=item.name;
+
+  download.textContent=t.download;
+
+  const remove=document.createElement("button");
+
+  remove.type="button";
+
+  remove.className="document-button";
+
+  remove.textContent=t.remove;
+
+  remove.addEventListener("click",()=>{
+
+   removeFile(item);
+
+  });
+
+  actions.append(download,remove);
+
+  row.append(info,actions);
+
+  list.appendChild(row);
+
+ });
+
+ get("docCounter").textContent=
+
+  String(files.length).padStart(2,"0")
+
+  +" "+t.count+" • "+formatSize(total);
+
+}
+
+get("docUploadFiles").addEventListener("click",()=>{
+
+ docs.click();
+
+});
+
+docs.addEventListener("change",()=>{
+
+ addFiles(docs.files);
+
+ docs.value="";
+
+});
+
+get("docClearFiles").addEventListener("click",()=>{
+
+ if(!files.length)return;
+
+ if(!confirm(language().confirm))return;
+
+ clearFiles();
+
+ status("");
+
+});
+
+/* ====================================
+   DRAG AND DROP
+==================================== */
+
+zone.addEventListener("click",()=>{
+
+ docs.click();
+
+});
+
+zone.addEventListener("keydown",event=>{
+
+ if(event.key==="Enter"||event.key===" "){
+
+  event.preventDefault();
+
+  docs.click();
+
+ }
+
+});
+
+["dragenter","dragover"].forEach(eventName=>{
+
+ zone.addEventListener(eventName,event=>{
+
+  event.preventDefault();
+
+  zone.classList.add("dragging");
 
  });
 
 });
 
-/* =========================================
-   MODÈL KREYÒL
-========================================= */
+["dragleave","drop"].forEach(eventName=>{
 
-function templatesHT(d,schedule){
+ zone.addEventListener(eventName,event=>{
 
- const project=d.event||"aktivite kominotè nou yo";
+  event.preventDefault();
 
- const support=d.amount
-  ?"\n\nSipò nou swete resevwa a se "+d.amount+"."
-  :"";
+  zone.classList.remove("dragging");
 
- return [
-
-`Nan non Briyant Solèy Signo 1815, nou gen lonè pou nou mande sipò ou kòm sponsor nan kad ${project}.
-
-Atravè inisyativ sa a, nou vle kontinye ankouraje devlopman kominote Signo ak Léogâne, soutni jèn yo epi valorize eritaj kiltirèl nou.
-
-Patisipasyon ou ta ede nou jwenn resous ki nesesè pou nou reyalize objektif sa yo.${support}
-
-Nou disponib pou nou prezante pwojè a an detay epi diskite sou kondisyon kolaborasyon ak vizibilite patnè yo.
-
-Nou remèsye ou davans pou atansyon ou ak enterè ou nan devlopman kominote nou an.`,
-
-`Briyant Solèy Signo 1815 ap mande kontribisyon ou pou soutni ${project}.
-
-Nou kwè nan fòs solidarite ak patisipasyon chak moun pou nou kapab konstwi yon pi bon avni pou kominote nou an.${support}
-
-Kontribisyon ou ap ede nou reponn ak bezwen pwojè sa a epi fè aktivite nou yo avanse.
-
-Nou remèsye ou pou jenerozite ou ak angajman ou bò kote kominote a.`,
-
-`Se avèk anpil tristès nou aprann nouvèl lanmò ${d.deceased}.
-
-Nan non tout manm, dirijan, mizisyen, sipòtè ak fanatik Briyant Solèy Signo 1815, nou prezante fanmi an, zanmi yo ak tout moun lanmò sa a touche kondoleyans nou ki pi sensè.
-
-Nan moman doulè sa a, nou vle fè nou konnen nou pataje lapenn nou epi nou kanpe ansanm avèk nou.
-
-Se pou bèl souvni moun nou pèdi a pote rekonfò ak kouraj pou nou atravèse moman difisil sa a.
-
-Nou voye tout senpati nou ak solidarite nou bay fanmi an.`,
-
-`Se avèk anpil lapenn Briyant Solèy Signo 1815 anonse lanmò ${d.deceased}.
-
-Nou prezante fanmi an, pwòch yo, zanmi yo ak tout moun ki afekte kondoleyans nou ki pi sensè.
-
-${schedule
-?"Enfòmasyon sou seremoni an\n\n"+schedule
-:"Nou envite kominote a respekte vi prive fanmi an pandan moman difisil sa a."}
-
-Nou mande tout manm ak sipòtè nou yo pou yo pote solidarite yo bay fanmi an.`,
-
-`Briyant Solèy Signo 1815 gen anpil plezi envite ou patisipe nan ${project}.
-
-Prezans ou ap reprezante yon gwo ankourajman pou òganizasyon nou an epi l ap ede ranfòse lyen ki ini kominote nou an.
-
-${schedule}
-
-Nou swete ou kapab konfime prezans ou pou pèmèt nou prepare aktivite a nan pi bon kondisyon.
-
-N ap kontan resevwa ou nan okazyon espesyal sa a.`,
-
-`Nan non Briyant Solèy Signo 1815, nou voye remèsiman nou ki pi sensè pou sipò ou nan kad ${project}.
-
-Jès ou a montre enpòtans solidarite ak angajman nan devlopman kominote nou an.
-
-Nou apresye tan, konfyans ak resous ou mete a dispozisyon nou.
-
-Nou swete relasyon kolaborasyon sa a kontinye devlope pou byen kominote a ak jenerasyon k ap vini yo.
-
-Mèsi anpil pou konfyans ou.`,
-
-`Direksyon Briyant Solèy Signo 1815 envite ou patisipe nan yon reyinyon konsènan ${project}.
-
-${schedule}
-
-Patisipasyon ou enpòtan pou diskisyon ak desizyon ki gen rapò ak bon fonksyònman òganizasyon an.
-
-Nou mande ou pou ou respekte lè reyinyon an epi prepare tout enfòmasyon ki kapab itil pou diskisyon yo.
-
-Si ou pa disponib, tanpri enfòme direksyon an davans.`,
-
-`Briyant Solèy Signo 1815 ap ekri ou konsènan ${project}.
-
-Nan kad bon fonksyònman administratif òganizasyon nou an, nou swete pote enfòmasyon sa yo devan ou pou konsiderasyon ou.
-
-Nou rete disponib pou nenpòt enfòmasyon oswa klarifikasyon ou ta bezwen sou dosye sa a.
-
-Nou remèsye ou pou atansyon ou ak kolaborasyon ou.`,
-
-`Briyant Solèy Signo 1815 gen lonè prezante ou yon pwopozisyon patenarya nan kad ${project}.
-
-Nou kwè yon kolaborasyon ant de estrikti nou yo kapab kreye nouvo opòtinite pou kominote a epi ankouraje devlopman sosyal, kiltirèl ak edikatif.
-
-Nou swete òganize yon rankont pou nou kapab diskite sou objektif komen yo, responsablite chak patnè ak kondisyon kolaborasyon an.
-
-Nou espere pwopozisyon sa a ap jwenn yon resepsyon favorab.`,
-
-d.details
-
- ];
-
-}
-
-/* =========================================
-   MODÈL FRANSE
-========================================= */
-
-function templatesFR(d,schedule){
-
- const project=d.event||"nos activités communautaires";
-
- const support=d.amount
-  ?"\n\nLe soutien sollicité est le suivant — "+d.amount+"."
-  :"";
-
- return [
-
-`Au nom de Briyant Solèy Signo 1815, nous avons l’honneur de solliciter votre soutien en qualité de sponsor dans le cadre de ${project}.
-
-Cette initiative vise à contribuer au développement de la communauté de Signo et de Léogâne, à accompagner la jeunesse et à promouvoir notre patrimoine culturel.
-
-Votre participation nous permettrait de mobiliser les ressources nécessaires à la réalisation de nos objectifs.${support}
-
-Nous sommes à votre disposition pour vous présenter les détails du projet et discuter des modalités de collaboration et de visibilité.
-
-Nous vous remercions par avance de l’attention que vous voudrez bien accorder à notre demande.`,
-
-`Briyant Solèy Signo 1815 sollicite votre contribution en faveur de ${project}.
-
-Convaincus de l’importance de la solidarité et de l’engagement collectif, nous souhaitons réunir les ressources nécessaires à la réalisation de cette initiative.${support}
-
-Votre contribution constituerait un soutien précieux pour notre organisation et pour les bénéficiaires du projet.
-
-Nous vous remercions sincèrement de votre générosité et de votre engagement.`,
-
-`C’est avec une profonde tristesse que nous avons appris le décès de ${d.deceased}.
-
-Au nom de l’ensemble des membres, dirigeants, musiciens, sympathisants et supporters de Briyant Solèy Signo 1815, nous présentons à la famille, aux proches et aux amis nos condoléances les plus sincères.
-
-En ces circonstances douloureuses, nous tenons à vous témoigner toute notre solidarité et notre profonde sympathie.
-
-Puisse le souvenir des moments partagés vous apporter réconfort, courage et sérénité.
-
-Nous partageons votre peine et vous accompagnons par la pensée dans cette épreuve.`,
-
-`C’est avec une profonde tristesse que Briyant Solèy Signo 1815 annonce le décès de ${d.deceased}.
-
-Nous adressons nos sincères condoléances à la famille, aux proches, aux amis et à toutes les personnes touchées par cette disparition.
-
-${schedule
-?"Informations relatives à la cérémonie\n\n"+schedule
-:"Nous invitons chacun à respecter l’intimité de la famille durant cette période de deuil."}
-
-Nous appelons nos membres et sympathisants à témoigner leur solidarité à la famille éprouvée.`,
-
-`Briyant Solèy Signo 1815 a le plaisir de vous inviter à participer à ${project}.
-
-Votre présence constituerait un honneur pour notre organisation et contribuerait au renforcement des liens qui unissent notre communauté.
-
-${schedule}
-
-Nous vous serions reconnaissants de bien vouloir confirmer votre participation afin de faciliter les préparatifs.
-
-Dans l’attente du plaisir de vous accueillir, nous vous remercions de votre attention.`,
-
-`Au nom de Briyant Solèy Signo 1815, nous tenons à vous exprimer notre profonde reconnaissance pour votre soutien dans le cadre de ${project}.
-
-Votre geste témoigne d’une solidarité et d’un engagement que nous apprécions à leur juste valeur.
-
-Nous vous remercions pour votre confiance, votre disponibilité et les ressources que vous avez mises à notre disposition.
-
-Nous souhaitons poursuivre cette collaboration au bénéfice de notre communauté et des générations futures.`,
-
-`La direction de Briyant Solèy Signo 1815 vous invite à participer à une réunion consacrée à ${project}.
-
-${schedule}
-
-Votre participation est importante pour les échanges et les décisions relatifs au bon fonctionnement de notre organisation.
-
-Nous vous prions de respecter l’horaire prévu et de préparer les informations nécessaires aux discussions.
-
-En cas d’empêchement, veuillez en informer la direction à l’avance.`,
-
-`Briyant Solèy Signo 1815 vous adresse la présente correspondance concernant ${project}.
-
-Dans le cadre du bon fonctionnement administratif de notre organisation, nous souhaitons porter cette question à votre attention.
-
-Nous restons à votre disposition pour toute information complémentaire ou clarification relative à ce dossier.
-
-Nous vous remercions de votre attention et de votre collaboration.`,
-
-`Briyant Solèy Signo 1815 a l’honneur de vous soumettre une proposition de partenariat dans le cadre de ${project}.
-
-Nous sommes convaincus qu’une collaboration entre nos structures pourrait favoriser le développement social, culturel et éducatif de notre communauté.
-
-Nous souhaiterions organiser une rencontre afin d’examiner les objectifs communs, les responsabilités de chaque partenaire et les modalités de mise en œuvre.
-
-Nous espérons que cette proposition retiendra favorablement votre attention.`,
-
-d.details
-
- ];
-
-}
-
-/* =========================================
-   MODÈL ANGLÈ
-========================================= */
-
-function templatesEN(d,schedule){
-
- const project=d.event||"our community initiatives";
-
- const support=d.amount
-  ?"\n\nWe are requesting the following support — "+d.amount+"."
-  :"";
-
- return [
-
-`On behalf of Briyant Solèy Signo 1815, we respectfully request your sponsorship in support of ${project}.
-
-This initiative aims to strengthen the communities of Signo and Léogâne, support young people and preserve our cultural heritage.
-
-Your sponsorship would help us obtain the resources necessary to achieve these objectives.${support}
-
-We would welcome the opportunity to present the project in detail and discuss sponsorship arrangements and recognition opportunities.
-
-Thank you for considering our request and supporting community development.`,
-
-`Briyant Solèy Signo 1815 respectfully requests your contribution toward ${project}.
-
-We believe that collective participation and solidarity are essential to building a better future for our community.${support}
-
-Your contribution would help address the needs of this initiative and support its successful implementation.
-
-Thank you for your generosity and commitment to our community.`,
-
-`We were deeply saddened to learn of the passing of ${d.deceased}.
-
-On behalf of the members, leadership, musicians, supporters and friends of Briyant Solèy Signo 1815, we extend our heartfelt condolences to the family and everyone affected by this loss.
-
-During this difficult time, please know that we share in your sorrow and stand with you in solidarity.
-
-May cherished memories bring you comfort, courage and peace in the days ahead.
-
-Please accept our deepest sympathy.`,
-
-`It is with profound sadness that Briyant Solèy Signo 1815 announces the passing of ${d.deceased}.
-
-We extend our sincere condolences to the family, friends and all those affected by this loss.
-
-${schedule
-?"Ceremony information\n\n"+schedule
-:"We ask everyone to respect the family’s privacy during this period of mourning."}
-
-We encourage our members and supporters to offer their compassion and solidarity to the family.`,
-
-`Briyant Solèy Signo 1815 is pleased to invite you to participate in ${project}.
-
-Your presence would be a great honor for our organization and would help strengthen the bonds within our community.
-
-${schedule}
-
-Please confirm your attendance at your earliest convenience so that we may complete the necessary arrangements.
-
-We look forward to welcoming you.`,
-
-`On behalf of Briyant Solèy Signo 1815, we would like to express our sincere appreciation for your support of ${project}.
-
-Your generosity demonstrates a meaningful commitment to the development of our community.
-
-We appreciate the time, trust and resources you have shared with our organization.
-
-We look forward to continuing this collaboration for the benefit of our community and future generations.`,
-
-`The leadership of Briyant Solèy Signo 1815 requests your attendance at a meeting concerning ${project}.
-
-${schedule}
-
-Your participation is important to the discussions and decisions affecting the operation of our organization.
-
-Please arrive on time and prepare any information relevant to the meeting.
-
-If you are unable to attend, kindly notify the leadership in advance.`,
-
-`Briyant Solèy Signo 1815 is writing regarding ${project}.
-
-As part of our administrative responsibilities, we would like to bring this matter to your attention for consideration.
-
-We remain available to provide any additional information or clarification you may require.
-
-Thank you for your attention and cooperation.`,
-
-`Briyant Solèy Signo 1815 is pleased to submit a partnership proposal concerning ${project}.
-
-We believe that collaboration between our organizations could create meaningful opportunities for social, cultural and educational development within our community.
-
-We would welcome a meeting to discuss shared objectives, the responsibilities of each partner and the proposed terms of collaboration.
-
-Thank you for considering this proposal.`,
-
-d.details
-
- ];
-
-}
-
-/* =========================================
-   PREPARE LÈT LA
-========================================= */
-
-function preview(){
-
- $("bssLetterPreview").textContent=
-  $("letterEditor").value;
-
-}
-
-function generate(){
-
- const t=ui[lang];
-
- const d={};
-
- fields.forEach(item=>{
-  d[item[0]]=value(item[0]);
  });
 
- if((type===2||type===3)&&!d.deceased){
+});
 
-  status(t.death);
+zone.addEventListener("drop",event=>{
 
-  field("deceased").focus();
+ if(event.dataTransfer){
 
-  return;
-
- }
-
- if(type===9&&!d.details){
-
-  status(t.custom);
-
-  field("details").focus();
-
-  return;
+  addFiles(event.dataTransfer.files);
 
  }
 
- const editor=$("letterEditor");
+});
 
- if(
-  editor.value.trim()&&
-  editor.value!==lastGenerated&&
-  !confirm(t.replace)
- ){
-  return;
- }
-
- const schedule=[
-
-  d.eventDate
-   ?t.eventDate+" — "+formatDate(d.eventDate)
-   :"",
-
-  d.eventTime
-   ?t.eventTime+" — "+d.eventTime
-   :"",
-
-  d.location
-   ?t.location+" — "+d.location
-   :""
-
- ].filter(Boolean).join("\n");
-
- const generator={
-  ht:templatesHT,
-  fr:templatesFR,
-  en:templatesEN
- }[lang];
-
- const content=generator(d,schedule)[type];
-
- const greetings={
-
-  ht:d.recipient
-   ?"Bonjou "+d.recipient+","
-   :"Madam, Mesye,",
-
-  fr:"Madame, Monsieur,",
-
-  en:d.recipient
-   ?"Dear "+d.recipient+","
-   :"Dear Sir or Madam,"
-
- };
-
- const closings={
-
-  ht:"Avèk respè ak konsiderasyon,",
-
-  fr:"Veuillez agréer, Madame, Monsieur, l’expression de nos salutations distinguées.",
-
-  en:"Sincerely,"
-
- };
-
- const parts=[];
-
- const dateLine=[
-  d.city,
-  formatDate(d.date)
- ].filter(Boolean).join(", ");
-
- if(dateLine)parts.push(dateLine);
-
- if(d.ref)parts.push(t.ref+" — "+d.ref);
-
- const recipientBlock=[
-  d.recipient,
-  d.company,
-  d.address
- ].filter(Boolean).join("\n");
-
- if(recipientBlock)parts.push(recipientBlock);
-
- if(d.subject)parts.push(t.subject+" — "+d.subject);
-
- if(type!==3)parts.push(greetings[lang]);
-
- parts.push(content);
-
- if(d.details&&type!==9)parts.push(d.details);
-
- if(type!==3)parts.push(closings[lang]);
-
- parts.push([
-
-  d.signer,
-  d.position,
-  "BRIYANT SOLÈY SIGNO 1815"
-
- ].filter(Boolean).join("\n"));
-
- editor.value=parts.join("\n\n")
-  .replace(/\n{3,}/g,"\n\n");
-
- lastGenerated=editor.value;
-
- preview();
-
- status(t.ready);
-
- $("letterEditTitle").scrollIntoView({
-  behavior:"smooth"
- });
-
-}
-
-function fullLetter(){
-
- return [
-
-  "BRIYANT SOLÈY SIGNO 1815",
-  "BSS1815 PRO-MAX DMP",
-  "Signo • Léogâne • Haïti",
-  "USA +1 (407) 640-5166",
-  "HAÏTI +509 4254 4447",
-  "bss1815promaxdmp@gmail.com",
-  "bss1815promaxdmp.com",
-  "",
-  $("letterEditor").value.trim(),
-  "",
-  "DEVAN DEVAN NÈT™",
-  "BATI POU JODI A • PARE POU DEMEN"
-
- ].join("\n");
-
-}
+/* ====================================
+   TELECHAJE LÈT LA
+==================================== */
 
 function hasLetter(){
 
- if(!$("letterEditor").value.trim()){
+ if(!editor.value.trim()){
 
-  status(ui[lang].prepare);
+  status(language().empty);
 
   return false;
 
@@ -3987,488 +1315,482 @@ function hasLetter(){
 
 }
 
-/* KOPYE */
+function fileName(extension){
 
-async function copyLetter(){
+ const reference=
 
- if(!hasLetter())return;
+  get("letter_ref")?.value
 
- try{
+  ||get("letterRef")?.value
 
-  await navigator.clipboard.writeText(fullLetter());
+  ||"BSS1815-"+Date.now();
 
-  status(ui[lang].copied);
+ const safe=reference.replace(
 
- }catch(error){
+  /[^a-zA-Z0-9_-]/g,
 
-  const temp=document.createElement("textarea");
+  "-"
 
-  temp.value=fullLetter();
-
-  temp.style.position="fixed";
-
-  temp.style.left="-9999px";
-
-  document.body.appendChild(temp);
-
-  temp.select();
-
-  let copied=false;
-
-  try{
-   copied=document.execCommand("copy");
-  }catch(e){}
-
-  temp.remove();
-
-  if(copied){
-
-   status(ui[lang].copied);
-
-  }else{
-
-   $("letterEditor").focus();
-
-   $("letterEditor").select();
-
-   status("Ctrl+C / Command+C");
-
-  }
-
- }
-
-}
-
-/* ACHIV LOKAL */
-
-function getHistory(){
-
- try{
-
-  const history=JSON.parse(
-   localStorage.getItem(storageKey)||"[]"
-  );
-
-  return Array.isArray(history)
-   ?history.filter(item=>
-     item&&
-     typeof item.text==="string"&&
-     item.fields&&
-     typeof item.fields==="object"
-    )
-   :[];
-
- }catch(error){
-
-  return [];
-
- }
-
-}
-
-function saveLetter(){
-
- if(!hasLetter())return;
-
- const data={};
-
- fields.forEach(item=>{
-
-  data[item[0]]=field(item[0]).value;
-
- });
-
- const item={
-
-  id:Date.now().toString()+"-"+
-   Math.random().toString(36).slice(2,10),
-
-  language:lang,
-
-  type,
-
-  fields:data,
-
-  text:$("letterEditor").value,
-
-  savedAt:new Date().toISOString()
-
- };
-
- try{
-
-  const list=getHistory();
-
-  list.unshift(item);
-
-  localStorage.setItem(
-   storageKey,
-   JSON.stringify(list)
-  );
-
-  renderHistory();
-
-  status(ui[lang].saved);
-
- }catch(error){
-
-  status(ui[lang].error);
-
- }
-
-}
-
-function loadLetter(item){
-
- if(
-  $("letterEditor").value.trim()&&
-  !confirm(ui[lang].replace)
- )return;
-
- type=Number.isInteger(item.type)&&
-  item.type>=0&&item.type<10
-  ?item.type:0;
-
- setLetterLanguage(
-  ["ht","fr","en"].includes(item.language)
-  ?item.language:"ht"
  );
 
- fields.forEach(info=>{
-
-  const key=info[0];
-
-  const oldKey="letter"+
-   key.charAt(0).toUpperCase()+key.slice(1);
-
-  field(key).value=
-   item.fields[key]??item.fields[oldKey]??"";
-
- });
-
- $("letterEditor").value=item.text;
-
- lastGenerated="";
-
- preview();
-
- status("");
-
- $("letterEditTitle").scrollIntoView({
-  behavior:"smooth"
- });
+ return safe+"."+extension;
 
 }
 
-function deleteLetter(id){
+function downloadBlob(blob,name){
 
- if(!confirm(ui[lang].confirmDelete))return;
+ const url=URL.createObjectURL(blob);
 
- try{
+ const a=document.createElement("a");
 
-  const list=getHistory().filter(
-   item=>item.id!==id
-  );
+ a.href=url;
 
-  localStorage.setItem(
-   storageKey,
-   JSON.stringify(list)
-  );
+ a.download=name;
 
-  renderHistory();
+ document.body.appendChild(a);
 
-  status(ui[lang].deleted);
+ a.click();
 
- }catch(error){
+ a.remove();
 
-  status(ui[lang].error);
+ setTimeout(()=>{
 
- }
+  URL.revokeObjectURL(url);
 
-}
+ },60000);
 
-function renderHistory(){
-
- const container=$("letterHistory");
-
- const history=getHistory();
-
- container.replaceChildren();
-
- if(!history.length){
-
-  const p=document.createElement("p");
-
-  p.className="letter-note";
-
-  p.textContent=ui[lang].empty;
-
-  container.appendChild(p);
-
-  return;
-
- }
-
- history.forEach(item=>{
-
-  const row=document.createElement("article");
-
-  row.className="history-row";
-
-  const title=document.createElement("strong");
-
-  const f=item.fields;
-
-  title.textContent=[
-
-   f.ref||f.letterRef,
-   f.subject||f.letterSubject,
-   f.recipient||f.letterRecipient,
-   f.date||f.letterDate
-
-  ].filter(Boolean).join(" — ");
-
-  const actions=document.createElement("div");
-
-  actions.className="actions";
-
-  const open=document.createElement("button");
-
-  open.type="button";
-
-  open.textContent=ui[lang].load;
-
-  open.addEventListener("click",()=>{
-   loadLetter(item);
-  });
-
-  const remove=document.createElement("button");
-
-  remove.type="button";
-
-  remove.textContent=ui[lang].remove;
-
-  remove.addEventListener("click",()=>{
-   deleteLetter(item.id);
-  });
-
-  actions.append(open,remove);
-
-  row.append(title,actions);
-
-  container.appendChild(row);
-
- });
+ status(language().done);
 
 }
 
-/* ENPRIME AK PDF */
+/* TELECHAJE AN TXT */
 
-function cleanupPrint(){
-
- document.body.classList.remove("print-letter");
-
- $("bssPrintDocument").replaceChildren();
-
-}
-
-async function printLetter(pdf=false){
+get("docDownloadTXT").addEventListener("click",()=>{
 
  if(!hasLetter())return;
 
- cleanupPrint();
+ const text=[
 
- preview();
+  "BRIYANT SOLÈY SIGNO 1815",
 
- if(pdf)status(ui[lang].pdf);
+  "BSS1815 PRO-MAX DMP",
 
- const paper=$("officialLetterPaper");
+  "Signo • Léogâne • Haïti",
 
- const printArea=$("bssPrintDocument");
+  "USA +1 (407) 640-5166",
 
- const header=paper.querySelector(
-  ".paper-header"
- ).cloneNode(true);
+  "HAÏTI +509 4254 4447",
 
- const footer=paper.querySelector(
-  ".paper-footer"
- ).cloneNode(true);
+  "bss1815promaxdmp@gmail.com",
 
- const content=document.createElement("div");
+  "bss1815promaxdmp.com",
 
- content.className="print-content";
+  "",
 
- content.textContent=$("letterEditor").value;
+  editor.value.trim(),
 
- printArea.append(header,content,footer);
+  "",
 
- const logo=header.querySelector("img");
+  "DEVAN DEVAN NÈT™",
 
- if(logo&&typeof logo.decode==="function"){
+  "BATI POU JODI A • PARE POU DEMEN"
+
+ ].join("\r\n");
+
+ downloadBlob(
+
+  new Blob(
+
+   ["\uFEFF",text],
+
+   {type:"text/plain;charset=utf-8"}
+
+  ),
+
+  fileName("txt")
+
+ );
+
+});
+
+/* TELECHAJE LÈT LA AK LOGO LADANN */
+
+async function getEmbeddedLogo(){
+
+ if(!activeLogo)return "";
+
+ if(activeLogo.startsWith("data:image/")){
+
+  return activeLogo;
+
+ }
+
+ await logo.decode();
+
+ if(!logo.naturalWidth){
+
+  throw new Error("Logo unavailable");
+
+ }
+
+ const canvas=document.createElement("canvas");
+
+ const ratio=Math.min(
+
+  1,
+
+  1000/Math.max(
+
+   logo.naturalWidth,
+
+   logo.naturalHeight
+
+  )
+
+ );
+
+ canvas.width=Math.max(
+
+  1,
+
+  Math.round(logo.naturalWidth*ratio)
+
+ );
+
+ canvas.height=Math.max(
+
+  1,
+
+  Math.round(logo.naturalHeight*ratio)
+
+ );
+
+ const context=canvas.getContext("2d");
+
+ context.drawImage(
+
+  logo,
+
+  0,
+
+  0,
+
+  canvas.width,
+
+  canvas.height
+
+ );
+
+ return canvas.toDataURL("image/png");
+
+}
+
+get("docDownloadHTML").addEventListener(
+
+ "click",
+
+ async()=>{
+
+  if(!hasLetter())return;
 
   try{
-   await logo.decode();
+
+   const clone=paper.cloneNode(true);
+
+   const image=clone.querySelector("img");
+
+   const embedded=await getEmbeddedLogo();
+
+   if(image){
+
+    if(embedded){
+
+     image.src=embedded;
+
+     image.style.display="inline-block";
+
+    }else{
+
+     image.remove();
+
+    }
+
+   }
+
+   clone.querySelector("#bssLetterPreview")
+   .textContent=editor.value;
+
+   const lang=["ht","fr","en"].includes(root.lang)
+
+    ?root.lang
+
+    :"ht";
+
+   const html=`<!DOCTYPE html>
+
+<html lang="${lang}">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+ content="width=device-width,initial-scale=1">
+
+<title>BSS1815 OFFICIAL LETTER</title>
+
+<style>
+
+*{
+ box-sizing:border-box;
+}
+
+body{
+ max-width:850px;
+ margin:auto;
+ padding:35px;
+ background:#080300;
+ color:#ffac57;
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.75;
+}
+
+.letter-paper{
+ padding:35px;
+ background:linear-gradient(145deg,#170900,#000);
+ border:2px solid #ff7900;
+ border-radius:18px;
+}
+
+.paper-header{
+ text-align:center;
+ border-bottom:2px solid #ff7900;
+ padding-bottom:18px;
+ margin-bottom:28px;
+}
+
+.paper-header img{
+ width:130px;
+ height:130px;
+ object-fit:contain;
+}
+
+.paper-header h2{
+ color:#ff7900;
+ margin:10px 0;
+ font-size:24px;
+}
+
+.paper-header p{
+ margin:5px 0;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
+
+#bssLetterPreview{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ font-size:17px;
+ line-height:1.85;
+}
+
+.paper-footer{
+ text-align:center;
+ margin-top:35px;
+ padding-top:18px;
+ border-top:2px solid #ff7900;
+ color:#ff7900;
+ font-weight:bold;
+ font-size:13px;
+}
+
+@media(max-width:600px){
+
+ body{
+  padding:10px;
+ }
+
+ .letter-paper{
+  padding:18px;
+ }
+
+}
+
+@media print{
+
+ body{
+  color:#000;
+  background:#fff;
+  padding:0;
+ }
+
+ .letter-paper{
+  background:#fff;
+  border:0;
+  padding:0;
+ }
+
+ .paper-header{
+  break-inside:avoid;
+ }
+
+ .paper-header h2{
+  color:#b84c00;
+ }
+
+ .paper-footer{
+  color:#b84c00;
+  break-inside:avoid;
+ }
+
+ #bssLetterPreview{
+  font-size:12pt;
+  line-height:1.65;
+ }
+
+ @page{
+  size:Letter;
+  margin:18mm;
+ }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+${clone.outerHTML}
+
+</body>
+
+</html>`;
+
+   downloadBlob(
+
+    new Blob(
+
+     [html],
+
+     {type:"text/html;charset=utf-8"}
+
+    ),
+
+    fileName("html")
+
+   );
+
   }catch(error){
-   logo.remove();
+
+   status(language().error);
+
   }
 
  }
 
- document.body.classList.add("print-letter");
+);
 
- window.addEventListener(
-  "afterprint",
-  cleanupPrint,
-  {once:true}
- );
+/* ====================================
+   PDF AK ENPRESYON
+==================================== */
 
- try{
-
-  window.print();
-
- }catch(error){
-
-  cleanupPrint();
-
-  status(ui[lang].error);
-
- }
-
-}
-
-/* EMAIL */
-
-function emailLetter(){
+get("docDownloadPDF").addEventListener("click",()=>{
 
  if(!hasLetter())return;
 
- if(!field("email").checkValidity()){
+ get("letterPDF").click();
 
-  status(ui[lang].emailError);
+});
 
-  field("email").focus();
-
-  return;
-
- }
-
- const email=value("email");
-
- const subject=value("subject");
-
- window.location.href=
-  "mailto:"+encodeURIComponent(email)+
-  "?subject="+encodeURIComponent(subject)+
-  "&body="+encodeURIComponent(fullLetter());
-
-}
-
-/* WHATSAPP */
-
-function whatsappLetter(){
+get("docPrintLetter").addEventListener("click",()=>{
 
  if(!hasLetter())return;
 
- const phone=value("phone").replace(/\D/g,"");
+ get("letterPrint").click();
 
- const url=
-  "https://wa.me/"+phone+
-  "?text="+encodeURIComponent(fullLetter());
+});
 
- window.open(
-  url,
-  "_blank",
-  "noopener,noreferrer"
+/* ====================================
+   REYAJISTE LÈ NOUVO LÈT OUVRI
+==================================== */
+
+root.addEventListener("click",event=>{
+
+ const target=event.target;
+
+ const newLetter=target.id==="letterReset";
+
+ const openArchive=target.matches(
+
+  "#letterHistory .actions button:first-child"
+
  );
 
-}
+ if(!newLetter&&!openArchive)return;
 
-/* NOUVO LÈT */
+ const previousText=editor.value;
 
-function resetLetter(){
+ const previousRef=get("letter_ref")?.value;
 
- if(!confirm(ui[lang].confirmReset))return;
+ queueMicrotask(()=>{
 
- fields.forEach(item=>{
+  const newRef=get("letter_ref")?.value;
 
-  field(item[0]).value="";
+  if(
+
+   previousText!==editor.value
+
+   ||previousRef!==newRef
+
+  ){
+
+   clearFiles();
+
+   restoreLogo();
+
+   status("");
+
+  }
 
  });
 
- defaults();
+},true);
 
- $("letterEditor").value="";
+/* ====================================
+   LANG AUTOMATIK
+==================================== */
 
- lastGenerated="";
+const observer=new MutationObserver(()=>{
 
- preview();
+ updateLanguage();
 
- status("");
+});
 
- $("letterInformation").scrollIntoView({
-  behavior:"smooth"
- });
+observer.observe(root,{
 
-}
+ attributes:true,
 
-/* AKTIVE BOUTON YO */
+ attributeFilter:["lang"]
 
-$("letterGenerate").addEventListener(
- "click",
- generate
-);
+});
 
-$("letterEditor").addEventListener(
- "input",
- preview
-);
+/* ====================================
+   DEMARAJ
+==================================== */
 
-$("letterCopy").addEventListener(
- "click",
- copyLetter
-);
+restoreLogo();
 
-$("letterSave").addEventListener(
- "click",
- saveLetter
-);
+updateLanguage();
 
-$("letterPrint").addEventListener(
- "click",
- ()=>printLetter(false)
-);
-
-$("letterPDF").addEventListener(
- "click",
- ()=>printLetter(true)
-);
-
-$("letterMail").addEventListener(
- "click",
- emailLetter
-);
-
-$("letterWhatsApp").addEventListener(
- "click",
- whatsappLetter
-);
-
-$("letterReset").addEventListener(
- "click",
- resetLetter
-);
-
-setLetterLanguage("ht");
-
-preview();
+status("");
 
 })();
 
-/* DEMARAJ PLATFÒM NAN */
-
-setLang("ht");
-
 </script>
 
-</body>
-</html>
+<!-- FIN BSS1815_DOCUMENT_SYSTEM_V2 -->
+
+BSS1815_UPDATE
+
+fi
