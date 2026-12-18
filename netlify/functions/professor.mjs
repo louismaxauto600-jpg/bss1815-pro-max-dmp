@@ -17,7 +17,7 @@
       ↓
    x-goog-api-key
       ↓
-   GEMINI 3.5 FLASH
+   GEMINI 3.5 FLASH-LITE
 ========================================================= */
 
 export default async (request) => {
@@ -26,9 +26,19 @@ export default async (request) => {
      CORS
   ===================================================== */
 
+  const origin = request.headers.get("Origin");
+  const allowed = new Set([
+    "https://bss1815pro-maxdmp.com",
+    "https://www.bss1815pro-maxdmp.com",
+    ...String(process.env.AI_ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(s => s.startsWith("https://"))
+  ]);
+  if (origin && !allowed.has(origin)) {
+    return new Response(null, { status: 403, headers: { Vary: "Origin" } });
+  }
   const headers = {
     "Content-Type": "application/json; charset=utf-8",
-    "Access-Control-Allow-Origin": "*",
+    Vary: "Origin",
+    ...(origin ? { "Access-Control-Allow-Origin": origin } : {}),
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Cache-Control": "no-store"
@@ -228,10 +238,10 @@ Keep answers clear, friendly, professional and useful.
        GEMINI MODEL
 
        Current BSS1815 target:
-       Gemini 3.5 Flash
+       Gemini 3.5 Flash-Lite
     ===================================================== */
 
-    const MODEL = "gemini-3.5-flash";
+    const MODEL = "gemini-3.5-flash-lite";
 
     const GEMINI_URL =
       `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
@@ -365,7 +375,7 @@ Keep answers clear, friendly, professional and useful.
             success: false,
             error:
               `HTTP ${geminiResponse.status} — GEMINI AUTHORIZATION REFIZE.`,
-            details: googleMessage,
+            details: /API.key.*(invalid|expired|not valid|leaked)/i.test(googleMessage) ? "API key not valid" : "",
             model: MODEL
           }),
           {
@@ -387,7 +397,7 @@ Keep answers clear, friendly, professional and useful.
             success: false,
             error:
               `Gemini model ${MODEL} pa disponib pou request sa a.`,
-            details: googleMessage,
+            details: /API.key.*(invalid|expired|not valid|leaked)/i.test(googleMessage) ? "API key not valid" : "",
             model: MODEL
           }),
           {
@@ -409,7 +419,7 @@ Keep answers clear, friendly, professional and useful.
             success: false,
             error:
               "Gemini rate limit oswa quota rive.",
-            details: googleMessage,
+            details: /API.key.*(invalid|expired|not valid|leaked)/i.test(googleMessage) ? "API key not valid" : "",
             model: MODEL
           }),
           {
@@ -429,7 +439,7 @@ Keep answers clear, friendly, professional and useful.
           success: false,
           error:
             `Gemini API HTTP ${geminiResponse.status}.`,
-          details: googleMessage,
+          details: /API.key.*(invalid|expired|not valid|leaked)/i.test(googleMessage) ? "API key not valid" : "",
           model: MODEL
         }),
         {
@@ -463,7 +473,7 @@ Keep answers clear, friendly, professional and useful.
 
       console.error(
         "BSS1815 PROFESSOR: Gemini returned no text.",
-        JSON.stringify(geminiData)
+        geminiData?.candidates?.[0]?.finishReason
       );
 
       return new Response(
@@ -535,12 +545,7 @@ Keep answers clear, friendly, professional and useful.
         success: false,
 
         error:
-          "Professor AI internal server error.",
-
-        details:
-          error instanceof Error
-            ? error.message
-            : String(error)
+          "Professor AI internal server error."
 
       }),
       {
