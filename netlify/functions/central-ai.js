@@ -19,11 +19,11 @@ const PLATFORM = "BSS1815 PRO-MAX DMP";
 
 const VERSION = "1.3.0";
 
-const DOMAIN = "https://bss1815promaxdmp.com";
+const DOMAIN = "https://bss1815pro-maxdmp.com";
 
 const PROVIDERS = Object.freeze({
-  openai: "openai-live",
-  gemini: "gemini-live",
+  openai: "ai",
+  gemini: "professor",
   professor: "professor"
 });
 
@@ -492,7 +492,7 @@ exports.handler = async function(event) {
 
     DOMAIN,
 
-    "https://www.bss1815promaxdmp.com",
+    "https://www.bss1815pro-maxdmp.com",
 
     ...String(process.env.AI_ALLOWED_ORIGINS || "")
       .split(",")
