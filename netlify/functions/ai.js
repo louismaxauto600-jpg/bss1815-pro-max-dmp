@@ -157,7 +157,7 @@ exports.handler = async function (event) {
 
     const model =
       process.env.OPENAI_MODEL?.trim() ||
-      "gpt-5-mini";
+      "gpt-6-luna";
 
     /* ==========================================
        CENTRAL AI SYSTEM INSTRUCTIONS
@@ -278,7 +278,8 @@ DEVAN DEVAN NÈT.
 
       console.error(
         "BSS1815 OPENAI ERROR:",
-        response.status
+        response.status,
+        ["insufficient_quota", "model_not_found", "invalid_api_key", "rate_limit_exceeded", "billing_hard_limit_reached"].includes(data?.error?.code) ? data.error.code : "other"
       );
 
       return json(response.status, {
