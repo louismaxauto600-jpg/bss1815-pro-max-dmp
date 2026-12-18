@@ -282,6 +282,17 @@ DEVAN DEVAN NÈT.
         ["insufficient_quota", "model_not_found", "invalid_api_key", "rate_limit_exceeded", "billing_hard_limit_reached"].includes(data?.error?.code) ? data.error.code : "other"
       );
 
+      // Separate exhausted credits from transient throttling for the central router.
+      if (response.status === 429 && [data?.error?.code, data?.error?.type].some(
+        value => ["insufficient_quota", "billing_hard_limit_reached", "billing_not_active"].includes(value)
+      )) {
+        return json(402, {
+          success: false,
+          error: "OpenAI billing limit reached",
+          details: "billing"
+        });
+      }
+
       return json(response.status, {
         success: false,
         error: "OpenAI API request failed"
