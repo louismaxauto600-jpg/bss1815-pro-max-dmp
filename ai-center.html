@@ -152,6 +152,14 @@ textarea{
   .panel{padding:15px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+html.compact header,html.compact footer,html.compact main>section:not(.workspace),
+html.compact .workspace>h2,html.compact .workspace>label,html.compact #provider{display:none}
+html.compact main,html.compact body{margin:0;padding:0;max-width:none}
+html.compact .workspace{margin:0;padding:14px;border:0}
+html.compact textarea{min-height:74px;height:84px}
+html.compact #aiResponse{min-height:40px;max-height:235px;overflow:auto;overflow-wrap:anywhere}
+#contextName{font-weight:bold;color:#ffac57;text-align:center;overflow-wrap:anywhere}
 </style>
 </head>
 
@@ -186,7 +194,7 @@ textarea{
     id="aiProfAvatar"
     controls
     playsinline
-    preload="metadata"
+    preload="none"
     src="./promax-dmp.mp4">
   </video>
 
@@ -242,6 +250,7 @@ textarea{
         BEAT MAKER AI SCHOOL
       </option>
 
+      <option value="School of Technology">PRO-MAX SCHOOL OF TECHNOLOGY</option>
     </select>
 
   </div>
@@ -263,7 +272,8 @@ textarea{
 
 </section>
 
-<section class="panel">
+<section class="panel workspace">
+  <div id="contextName" hidden></div>
 
   <h2 class="center">AI WORKSPACE</h2>
 
@@ -273,7 +283,7 @@ textarea{
 
   <select id="provider">
     <option value="gemini" selected>GOOGLE GEMINI</option>
-    <option value="openai">OPENAI</option>
+    <option value="openai" disabled>OPENAI — OFFLINE</option>
     <option value="professor">AI PROFESSOR</option>
   </select>
 
@@ -663,7 +673,14 @@ function renderProjects(){
     button.addEventListener("click",()=>{
 
       state.project=id;
-
+      if(id==="academy"){
+        state.tool="tutor";
+        $("provider").value="professor";
+      }else if(state.tool==="tutor"){
+        state.tool="assistant";
+        $("provider").value="gemini";
+      }
+      renderTools();
       renderProjects();
 
     });
@@ -1356,6 +1373,21 @@ if(project && has(PROJECTS,project)){
 
 }
 
+const school=params.get("school");
+if(state.project==="academy"){
+  if(Array.from($("school").options).some(option=>option.value===school)){
+    $("school").value=school;
+  }
+  state.tool="tutor";
+  $("provider").value="professor";
+}
+if(params.get("embed")==="1" && window.self!==window.top){
+  document.documentElement.classList.add("compact");
+  $("aiProfAvatar").preload="none";
+  $("contextName").textContent=PROJECTS[state.project].name+
+    (state.project==="academy"?" • "+$("school").value:"")+" • Gemini";
+  $("contextName").hidden=false;
+}
 renderProjects();
 
 setLanguage(
