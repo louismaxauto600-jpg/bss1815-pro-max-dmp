@@ -624,6 +624,24 @@ exports.handler = async function(event) {
 
   try {
 
+    // Availability for UI controls only. This does not authorize any action.
+    if(data.action==="capabilities"){
+      const env=process.env;
+      const configured=(...names)=>names.every(k=>Boolean(env[k]?.trim()));
+      const {project,school}=projectContext(data);
+      let ids={};
+      try{ids=JSON.parse(env.PROF_AVATAR_IDS||"{}")||{}}catch{ids={}}
+      const avatarId=ids[project+":"+school.toLowerCase()]||ids[project]||env.LIVEAVATAR_AVATAR_ID;
+      return json(200,{
+        success:true,
+        openai:configured("OPENAI_API_KEY"),
+        avatar:env.PROF_AVATAR_LIVE_ENABLED==="true" && configured("LIVEAVATAR_API_KEY") && typeof avatarId==="string" && !!avatarId.trim(),
+        voice:env.PROF_AVATAR_VOICE_ENABLED==="true" && configured("ELEVENLABS_API_KEY","ELEVENLABS_VOICE_ID","ELEVENLABS_MODEL_ID"),
+        pilot:env.PROF_AVATAR_PILOT_ENABLED==="true" && env.PROF_AVATAR_PAID_ENABLED!=="true" &&
+          Buffer.byteLength(env.PROF_AVATAR_ACCESS_SECRET||"","utf8")>=32
+      },h);
+    }
+
     /* SECURE LIVE AVATAR ACTIONS */
 
     if (
