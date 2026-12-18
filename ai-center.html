@@ -189,6 +189,7 @@ html.compact #aiResponse{min-height:40px;max-height:235px;overflow:auto;overflow
 <section class="panel center">
 
   <h2>PROF AVATAR</h2>
+<p id="availableAI" role="status"></p>
 
   <video
     id="aiProfAvatar"
@@ -318,6 +319,11 @@ html.compact #aiResponse{min-height:40px;max-height:235px;overflow:auto;overflow
   <h3 data-text="answer">REPONS AI</h3>
 
   <div id="aiResponse" aria-live="polite"></div>
+<div class="actions">
+<button type="button" id="readReply" disabled>KOUTE REPONS LAN</button>
+<button type="button" id="stopReply" disabled>KANPE VWA</button>
+</div>
+<p id="voiceNote" class="center" role="status"></p>
 
   <div class="actions">
 
@@ -1402,6 +1408,77 @@ setLanguage(
 
 status("ready");
 
+const labels={
+ ht:["KOUTE REPONS LAN","KANPE VWA","Vwa aparèy la","Pa gen vwa lokal disponib.","Vwa kreyòl pa disponib. Vwa fransè a ap li tèks la.","Lekti a echwe.","Konfigire","Pa disponib","Verifikasyon an echwe.","Aksè LIVE"],
+ fr:["ÉCOUTER","ARRÊTER","Voix de l’appareil","Aucune voix locale disponible.","Voix française","Lecture impossible.","Configuré","Indisponible","Vérification impossible.","Accès LIVE"],
+ en:["LISTEN","STOP VOICE","Device voice","No local voice available.","French voice","Playback failed.","Configured","Unavailable","Check failed.","LIVE access"]
+};
+const word=i=>labels[state.language][i];
+const synth=window.speechSynthesis;
+let generation=0;
+function stopReading(){
+  generation++;
+  if(!$("stopReply").disabled)synth?.cancel();
+  $("stopReply").disabled=true;
+  $("voiceNote").textContent=word(2);
+}
+function voiceLabels(){
+  stopReading();
+  $("readReply").textContent=word(0);
+  $("stopReply").textContent=word(1);
+  $("readReply").disabled=!$("aiResponse").textContent.trim();
+  if(!synth)$("voiceNote").textContent=word(3);
+}
+$("stopReply").onclick=stopReading;
+$("readReply").onclick=()=>{
+  stopReading();
+  const text=$("aiResponse").textContent.trim().replace(/[*#_`]+/g,"");
+  const voices=(synth?.getVoices()||[]).filter(v=>v.localService);
+  const find=lang=>voices.find(v=>v.lang.toLowerCase().split(/[-_]/)[0]===lang);
+  const native=find(state.language);
+  const voice=native||(state.language==="ht"&&find("fr"));
+  if(!voice||!window.SpeechSynthesisUtterance){$("voiceNote").textContent=word(3);return}
+  const parts=text.match(/[\s\S]{1,180}(?:\s|$)|[\s\S]{1,180}/g)||[];
+  const ticket=generation;
+  $("stopReply").disabled=false;
+  $("voiceNote").textContent=native?word(2)+" • "+voice.name:word(4);
+  function next(){
+    if(ticket!==generation)return;
+    if(!parts.length){stopReading();return}
+    const line=new SpeechSynthesisUtterance(parts.shift());
+    line.voice=voice;line.lang=voice.lang;
+    line.onend=next;
+    line.onerror=()=>{if(ticket===generation){stopReading();$("voiceNote").textContent=word(5)}};
+    synth.speak(line);
+  }
+  next();
+};
+new MutationObserver(voiceLabels).observe($("aiResponse"),{childList:true,characterData:true,subtree:true});
+window.addEventListener("pagehide",stopReading);
+synth?.getVoices();
+let serial=0;
+async function checkFeatures(){
+  voiceLabels();
+  if(document.documentElement.classList.contains("compact"))return;
+  const request=++serial;
+  try{
+    const r=await fetch(ENDPOINTS.gemini,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({action:"capabilities",project:state.project,school:state.project==="academy"?$("school").value:""})});
+    const c=await r.json();
+    if(request!==serial)return;
+    if(!r.ok||!c.success)throw Error();
+    const option=$("provider").querySelector('option[value="openai"]');
+    option.disabled=!c.openai;
+    option.textContent=c.openai?"OPENAI":"OPENAI • "+word(7);
+    const line=(title,ok)=>title+" — "+word(ok?6:7);
+    $("availableAI").textContent=[line("LiveAvatar",c.avatar),line("ElevenLabs",c.voice),line(word(9),c.pilot),line("OpenAI",c.openai)].join("  |  ");
+    const live=$("profAvatarLiveStart");
+    if(live)live.hidden=!(c.avatar&&c.voice&&c.pilot);
+  }catch{if(request===serial)$("availableAI").textContent=word(8)}
+}
+document.addEventListener("click",e=>{if(e.target.closest("[data-lang],#projectGrid button"))checkFeatures()});
+$("school").addEventListener("change",checkFeatures);
+document.addEventListener("DOMContentLoaded",checkFeatures,{once:true});
 })();
 
 </script>
