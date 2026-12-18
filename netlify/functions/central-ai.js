@@ -406,9 +406,27 @@ async function ask(data, h) {
 
       if (!r.ok || d?.success === false) {
 
+        // Only return fixed error codes. Never forward third-party error text.
+        const google = provider !== "openai";
+        const prefix = google ? "GEMINI_" : "OPENAI_";
+        const error = String(d?.error || "");
+        const details = String(d?.details || "");
+        let reason = "UNAVAILABLE";
+        if (/not configured|pa disponib nan Netlify Runtime/i.test(error)) reason = "NOT_CONFIGURED";
+        else if (r.status === 429 || /quota|rate limit/i.test(error)) reason = "RATE_LIMIT";
+        else if ([401,403].includes(r.status) || /authorization refize/i.test(error) ||
+                 /api key not valid|api_key_invalid|invalid api key|key was reported as leaked|API key expired/i.test(details)) reason = "AUTH_FAILED";
+        else if (/model .*pa disponib/i.test(error)) reason = "MODEL_UNAVAILABLE";
+        else if (/okenn tèks|empty response/i.test(error)) reason = "NO_TEXT";
+        else if (/internal server error/i.test(error)) reason = "INTERNAL_ERROR";
+        else if (/location is not supported/i.test(details)) reason = "REGION_UNSUPPORTED";
+        else if (/billing/i.test(details)) reason = "BILLING";
+        else if (/Gemini API HTTP 400/.test(error)) reason = "INVALID_REQUEST";
+        else if (/timed out/i.test(error)) reason = "TIMEOUT";
+
         return fail(
           r.status === 429 ? 429 : 502,
-          "AI_BACKEND_UNAVAILABLE",
+          prefix + reason,
           "AI backend unavailable.",
           h
         );
