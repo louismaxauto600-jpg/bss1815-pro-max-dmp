@@ -283,6 +283,25 @@ async function speak(data, h) {
 
 /* CENTRAL AI QUESTION */
 
+// Only sign short passages returned by the AI. No standing avatar grant.
+function proof(text,expires){
+  const {createHmac,hkdfSync}=require("node:crypto");
+  const key=hkdfSync("sha256",process.env.ELEVENLABS_API_KEY,"BSS1815","reply-voice-v1",32);
+  return createHmac("sha256",key).update(JSON.stringify([expires,text])).digest("base64url");
+}
+function voicePass(answer){
+  if(process.env.PROF_AVATAR_VOICE_ENABLED!=="true" || !process.env.ELEVENLABS_API_KEY) return null;
+  const expires=Date.now()+15*60*1000;
+  const parts=answer.replace(/[*#_`]+/g,"").match(/[\s\S]{1,340}(?:\s|$)|[\s\S]{1,340}/gu)||[];
+  return {expires, signatures:parts.map(p=>proof(p.trim(),expires))};
+}
+exports.validReply=({text,expires,signature})=>{
+  if(!Number.isSafeInteger(expires)||expires<Date.now()||typeof signature!=="string"||signature.length!==43)return false;
+  const given=Buffer.from(signature);
+  return given.length===43 && timingSafeEqual(given,Buffer.from(proof(text,expires)));
+};
+exports.renderReply=speak;
+
 async function ask(data, h) {
 
   const message =
@@ -473,6 +492,7 @@ async function ask(data, h) {
         mode,
 
         answer,
+        voicePass: data.requestVoice===true ? voicePass(answer) : undefined,
         reply: answer,
         response: answer,
         content: answer,

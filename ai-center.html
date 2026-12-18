@@ -383,6 +383,7 @@ html.compact #aiResponse{min-height:40px;max-height:235px;overflow:auto;overflow
 
 </footer>
 
+<script src="/bss-reply-voice.js"></script>
 <script>
 "use strict";
 
@@ -904,7 +905,7 @@ async function askAI(request){
 
         body:JSON.stringify({
 
-          message:buildMessage(request),
+          requestVoice:true, message:buildMessage(request),
 
           language:request.language,
 
@@ -990,7 +991,7 @@ async function askAI(request){
 
       answer,
 
-      provider:data.provider ||
+      voicePass:data.voicePass, provider:data.provider ||
 
         (
 
@@ -1082,6 +1083,7 @@ async function execute(request){
 
     const result=await askAI(request);
 
+    state.voicePass=result.voicePass;
     $("aiResponse").textContent=result.answer;
 
     $("activeProvider").textContent=
@@ -1182,6 +1184,7 @@ function renderHistory(){
 
       $("aiPrompt").value=item.request.prompt;
 
+      state.voicePass=item.result.voicePass;
       $("aiResponse").textContent=item.result.answer;
 
       $("activeProvider").textContent=
@@ -1414,48 +1417,11 @@ const labels={
  en:["LISTEN","STOP VOICE","Device voice","No local voice available.","French voice","Playback failed.","Configured","Unavailable","Check failed.","LIVE access"]
 };
 const word=i=>labels[state.language][i];
-const synth=window.speechSynthesis;
-let generation=0;
-function stopReading(){
-  generation++;
-  if(!$("stopReply").disabled)synth?.cancel();
-  $("stopReply").disabled=true;
-  $("voiceNote").textContent=word(2);
-}
-function voiceLabels(){
-  stopReading();
-  $("readReply").textContent=word(0);
-  $("stopReply").textContent=word(1);
-  $("readReply").disabled=!$("aiResponse").textContent.trim();
-  if(!synth)$("voiceNote").textContent=word(3);
-}
-$("stopReply").onclick=stopReading;
-$("readReply").onclick=()=>{
-  stopReading();
-  const text=$("aiResponse").textContent.trim().replace(/[*#_`]+/g,"");
-  const voices=(synth?.getVoices()||[]).filter(v=>v.localService);
-  const find=lang=>voices.find(v=>v.lang.toLowerCase().split(/[-_]/)[0]===lang);
-  const native=find(state.language);
-  const voice=native||(state.language==="ht"&&find("fr"));
-  if(!voice||!window.SpeechSynthesisUtterance){$("voiceNote").textContent=word(3);return}
-  const parts=text.match(/[\s\S]{1,180}(?:\s|$)|[\s\S]{1,180}/g)||[];
-  const ticket=generation;
-  $("stopReply").disabled=false;
-  $("voiceNote").textContent=native?word(2)+" • "+voice.name:word(4);
-  function next(){
-    if(ticket!==generation)return;
-    if(!parts.length){stopReading();return}
-    const line=new SpeechSynthesisUtterance(parts.shift());
-    line.voice=voice;line.lang=voice.lang;
-    line.onend=next;
-    line.onerror=()=>{if(ticket===generation){stopReading();$("voiceNote").textContent=word(5)}};
-    synth.speak(line);
-  }
-  next();
-};
+const voiceLabels=window.bindBssVoice({
+  language:()=>state.language,reply:()=>$("aiResponse").textContent,
+  pass:()=>state.voicePass,video:$("aiProfAvatar")
+});
 new MutationObserver(voiceLabels).observe($("aiResponse"),{childList:true,characterData:true,subtree:true});
-window.addEventListener("pagehide",stopReading);
-synth?.getVoices();
 let serial=0;
 async function checkFeatures(){
   voiceLabels();

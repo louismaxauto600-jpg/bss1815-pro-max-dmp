@@ -710,6 +710,7 @@
           </div>
         </div>
 
+        <div class="chips"><button class="chip" type="button" id="readReply" disabled></button> <button class="chip" type="button" id="stopReply" disabled></button></div><p id="voiceNote" role="status"></p>
         <p>AI • Google Gemini — <a href="/ai-center?project=bss1815" style="color:#ffac57">AI CENTER</a></p><div class="composer">
 
           <textarea
@@ -799,6 +800,7 @@
     </div>
   </footer>
 
+  <script src="/bss-reply-voice.js"></script>
   <script>
     const video = document.getElementById("avatarVideo");
     const playBtn = document.getElementById("playBtn");
@@ -994,6 +996,9 @@
       }
     };
 
+    let lastVoiceAnswer="",voicePass=null;
+    const resetVoice=window.bindBssVoice({language:()=>lang,reply:()=>lastVoiceAnswer,pass:()=>voicePass,video});
+
     function addMessage(text, type) {
       const message = document.createElement("div");
 
@@ -1006,6 +1011,7 @@
 
     function setLanguage(nextLanguage) {
       lang = nextLanguage;
+      lastVoiceAnswer="";voicePass=null;resetVoice();
 
       document.documentElement.lang = nextLanguage;
 
@@ -1056,7 +1062,7 @@
       });
 
     document
-      .querySelectorAll(".chip")
+      .querySelectorAll(".chip[data-topic]")
       .forEach((button) => {
         button.addEventListener("click", () => {
           addMessage(
@@ -1126,18 +1132,20 @@
 
       question.value = "";
 
+      lastVoiceAnswer="";voicePass=null;resetVoice();
       sendBtn.disabled=true;
       const controller=new AbortController();
       const timer=setTimeout(()=>controller.abort(),50000);
       try{
         const response=await fetch("/.netlify/functions/central-ai",{
           method:"POST", headers:{"Content-Type":"application/json"},
-          signal:controller.signal,body:JSON.stringify({project:"bss1815",provider:"gemini",
+          signal:controller.signal,body:JSON.stringify({requestVoice:true,project:"bss1815",provider:"gemini",
           language:lang,mode:"assistant",message:value})
         });
         const data=await response.json();
         if(!response.ok||!data.success||!data.answer)throw Error();
         addMessage(data.answer,"bot");
+        lastVoiceAnswer=data.answer;voicePass=data.voicePass;resetVoice();
       }catch{
         if(!question.value)question.value=value;
         addMessage(({fr:"Service indisponible. Réessayez.",en:"Service unavailable. Please retry."})[lang]||"Sèvis la pa disponib. Eseye ankò.","bot");
