@@ -118,7 +118,10 @@
       <button type="submit" class="btn-primary" id="loginBtn">Konekte</button>
     </form>
 
-    <div class="error-msg" id="errorMsg"></div>
+    <button type="button" class="home-link" style="background:none;border:0;cursor:pointer" id="recover">Mwen bliye modpas mwen</button>
+    <div class="error-msg" role="status" id="errorMsg"></div>
+    <button type="button" class="btn-primary" hidden id="verifyEmail">Voye lyen verifikasyon imel</button>
+    <button type="button" class="btn-primary" hidden id="continueVoice">Mwen verifye imel la. Kontinye</button>
 
     <a href="./index.html" class="home-link">← Retounen sou paj akèy la</a>
   </div>
@@ -160,12 +163,25 @@
   var loginBtn = document.getElementById("loginBtn");
   var errorMsg = document.getElementById("errorMsg");
 
+  var recover=document.getElementById("recover");
+  var verify=document.getElementById("verifyEmail");
+  var resume=document.getElementById("continueVoice");
+  var member=null;
+  var voice=/^\/(?:ai-center|customer-service)(?:\.html)?(?:[?#]|$)/.test(new URLSearchParams(location.search).get("next")||"");
+  if(voice){
+    document.title="BSS1815 — Koneksyon pou vwa";
+    document.querySelector("h1").textContent="Koneksyon BSS1815";
+    document.querySelector(".sub").textContent="Konekte pou tande repons AI yo.";
+  }
   /* Destinasyon an: sèlman yon paj sou menm sit la */
   function destination() {
     var params = new URLSearchParams(location.search);
     var next = params.get("next");
     if (next && next.charAt(0) === "/" && next.charAt(1) !== "/" && next.indexOf("login.html") === -1) {
-      return next;
+      try {
+        var target=new URL(next,location.origin);
+        if(target.origin===location.origin) return target.href;
+      }catch{}
     }
     return DEFAULT_AFTER_LOGIN;
   }
@@ -186,6 +202,9 @@
   function message(error) {
     var code = error && error.code;
     var map = {
+      "auth/invalid-login-credentials": "Tcheke imèl ak modpas kont BSS ou. Si w bliye modpas ou, sèvi ak bouton rekiperasyon an.",
+      "auth/operation-not-allowed": "Koneksyon ak imèl pa aktive pou pwojè Firebase sa a.",
+      "auth/invalid-api-key": "Konfigirasyon Firebase la pa valab.",
       "auth/invalid-credential": "Imèl oswa modpas la pa bon.",
       "auth/wrong-password": "Modpas la pa bon.",
       "auth/user-not-found": "Pa gen kont ak imèl sa a.",
@@ -197,14 +216,14 @@
     return map[code] || "Koneksyon an pa reyisi. Eseye ankò.";
   }
 
-  async function signIn(email, password) {
+  async function signIn(email, password, reset) {
     var lastError = null;
     for (var i = 0; i < API_KEYS.length; i++) {
       try {
         var auth = appFor(i).auth();
+        if(reset) return await auth.sendPasswordResetEmail(email);
         await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-        await auth.signInWithEmailAndPassword(email, password);
-        return;
+        return (await auth.signInWithEmailAndPassword(email, password)).user;
       } catch (error) {
         lastError = error;
         if (!isKeyProblem(error)) { throw error; }
@@ -213,8 +232,43 @@
     throw lastError;
   }
 
+  function status(text,ok){
+    errorMsg.classList.toggle("ok-msg",!!ok);
+    errorMsg.textContent=text;
+  }
+  recover.onclick=async function(){
+    if(!emailInput.reportValidity() || loginBtn.disabled) return;
+    recover.disabled=loginBtn.disabled=true;
+    try{
+      await signIn(emailInput.value.trim(),null,true);
+      status("Si kont lan egziste, tcheke imèl ou ak spam pou lyen an. Apre sa, konekte ak nouvo modpas la.",true);
+    }catch(e){
+      status(e.code==="auth/user-not-found"?"Si kont lan egziste, tcheke imèl ou ak spam pou lyen an. Apre sa, konekte ak nouvo modpas la.":message(e),e.code==="auth/user-not-found");
+    }finally{recover.disabled=loginBtn.disabled=false}
+  };
+  verify.onclick=async function(){
+    if(!member)return;
+    verify.disabled=true;
+    try{await member.sendEmailVerification();status("Tcheke imèl ou epi klike sou lyen verifikasyon an.",true)}
+    catch(e){status(message(e))}
+    finally{verify.disabled=false}
+  };
+  resume.onclick=async function(){
+    if(!member)return;
+    resume.disabled=true;
+    try{
+      await member.reload();
+      if(!member.emailVerified){status("Imèl la poko verifye.");return}
+      await member.getIdToken(true);
+      location.href=destination();
+    }catch(e){status(message(e))}
+    finally{resume.disabled=false}
+  };
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
+    if(loginBtn.disabled)return;
+    verify.hidden=resume.hidden=true;
+    member=null;
     errorMsg.textContent = "";
     errorMsg.classList.remove("ok-msg");
 
@@ -225,12 +279,20 @@
     loginBtn.textContent = "Ap konekte...";
 
     try {
-      await signIn(email, password);
+      member=await signIn(email, password);
+      passwordInput.value="";
+      if(voice && !member.emailVerified){
+        status("Ou konekte. Verifye imèl ou pou aktive lekti odyo a.");
+        verify.hidden=resume.hidden=false;
+        loginBtn.disabled=false;
+        loginBtn.textContent="Konekte";
+        return;
+      }
       errorMsg.classList.add("ok-msg");
       errorMsg.textContent = "Koneksyon reyisi. Ap louvri...";
       location.href = destination();
     } catch (error) {
-      console.error("Login error:", error);
+
       errorMsg.textContent = message(error);
       loginBtn.disabled = false;
       loginBtn.textContent = "Konekte";
