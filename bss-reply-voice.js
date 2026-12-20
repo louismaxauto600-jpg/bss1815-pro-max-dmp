@@ -1,6 +1,6 @@
 // One voice for the central AI and customer service. No API secrets in the browser.
-window.bindBssVoice = function({language, reply, video, pass}) {
-  const el = id => document.getElementById(id);
+window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
+  const el = id => document.getElementById(prefix+id);
   const play = el("readReply"), stop = el("stopReply"), note = el("voiceNote");
   const labels = {
     ht:["KOUTE REPONS LAN","KANPE VWA","Konekte ak kont BSS ou epi verifye imel ou pou tande vwa a.","Vwa a pa disponib kounye a.","Tanpri tann yon minit anvan w eseye ankò.","M ap prepare vwa a…"],

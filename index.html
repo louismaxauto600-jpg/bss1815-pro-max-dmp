@@ -90,14 +90,28 @@ footer{padding:35px 18px;background:#000;border-top:2px solid var(--orange);text
 @media(max-width:560px){.eco-buttons{grid-template-columns:1fr}}
 @media print{body.printing>*:not(main),body.printing main>*:not(#bss-letters),body.printing #bss-letters>*:not(.letter-paper){display:none!important}body.printing .letter-paper{background:#fff;color:#000;border:0}@page{size:Letter;margin:18mm}}
 </style>
-</head>
+<style>
+#ecolesAcademie[hidden]{display:none}
+#customer-service,#ai-center,#ecosystem{scroll-margin-top:90px}
+.askBox{max-width:820px;margin:18px auto;text-align:left}
+.askBox label{display:block;font-size:1.1rem;font-weight:bold;color:var(--apricot)}
+.askBox textarea{width:100%;font:inherit;font-size:16px;color:var(--apricot);background:#090501;border:1px solid var(--orange);border-radius:10px;padding:14px;resize:vertical}
+.askBox button:disabled{opacity:.55;cursor:default}
+.askBox .actions{margin:12px 0;justify-content:flex-start}
+.askBox .answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;color:var(--apricot);max-height:45vh;overflow:auto}
+.askBox .answer:not(:empty){padding:16px;border-left:3px solid var(--orange);background:#090501}
+.askBox small{display:block;color:var(--apricot)}
+#ecoCards .schoolLogo{object-fit:contain}
+@media(max-width:580px){.askBox .ai-input-row{flex-direction:column}.askBox button{width:100%}}
+</style>
+<script src="/bss-reply-voice.js?v=dual1"></script></head>
 <body>
 <header id="home">
 <div class="main-logo"><img src="./bss1815-pro-max-dmp.jpg" alt="BSS1815 PRO-MAX DMP"></div>
 <h1>BSS1815 PRO-MAX DMP</h1><p>DEVAN DEVAN NÈT™</p><p>BATI POU JODI A • PARE POU DEMEN</p>
 <div class="lang-switch"><button type="button" data-lang="fr">FRA</button><button type="button" data-lang="en">ENG</button><button type="button" data-lang="ht">KRE</button></div>
 <nav>
-<a href="#home">AKÈY</a><a href="#customer-service">CUSTOMER SERVICE</a><a href="./ai-center.html">AI CENTER</a>
+<a href="#home">AKÈY</a><a href="#customer-service">CUSTOMER SERVICE</a><a href="#ai-center">PROF AVATAR</a><a href="./ai-center.html">AI CENTER</a>
 <a href="#ecosystem">EKOSISTÈM</a><a href="#modules">MODIL</a><a href="#bss-letters" id="bssLetterNav">✉ LÈT OFISYÈL</a>
 <a href="#community">COMMUNITY</a><a href="#promaxfm">PRO-MAX FM</a><a href="#maximax">MAXIMAX</a>
 <a href="#academy">ACADÉMIE</a><a href="#beat-lab">BEAT LAB</a><a href="#leogane-info">LÉOGÂNE INFO</a>
@@ -116,10 +130,17 @@ footer{padding:35px 18px;background:#000;border-top:2px solid var(--orange);text
 <a class="btn" href="#promaxfm">📻 PRO-MAX FM 106.5 FM LIVE</a>
 <a class="btn" href="https://bss1815pro-maxdmp.com" target="_blank" rel="noopener noreferrer">🌐 WEBSITE BSS1815PRO-MAXDMP</a></div></section>
 
-<section id="customer-service"><h2>PROF AVATAR — CUSTOMER SERVICE</h2>
+<section id="customer-service"><h2>CUSTOMER SERVICE</h2>
 <p class="intro">Asistans ak oryantasyon pou vizitè platfòm BSS1815 la.</p>
 <video class="avatar-video" controls playsinline preload="metadata"><source src="./customer-service-avatar-bssvoice1.mp4" type="video/mp4"></video>
-<div class="actions"><a class="btn" href="./customer-service.html">POZE YON KESYON — CUSTOMER SERVICE</a>
+<div class="askBox" id="csBox">
+<label for="csInput" data-l="POZE CUSTOMER SERVICE YON KESYON|POSER UNE QUESTION AU SERVICE CLIENT|ASK CUSTOMER SERVICE">POZE CUSTOMER SERVICE YON KESYON</label>
+<form class="ai-input-row" id="csForm">
+<textarea id="csInput" rows="2" maxlength="7000" required></textarea>
+<button type="submit" id="csSend" data-l="VOYE ▶|ENVOYER ▶|SEND ▶">VOYE ▶</button></form>
+<div id="csChat" class="answer" role="status"></div>
+<div class="actions"><button id="csreadReply" disabled>KOUTE REPONS LAN</button><button id="csstopReply" disabled>KANPE VWA</button></div>
+<small id="csvoiceNote" role="status"></small></div><div class="actions"><a class="btn" href="./customer-service.html#question">OUVRI CUSTOMER SERVICE</a>
 <a class="btn" href="#contact">CONTACT CUSTOMER SERVICE</a>
 <a class="btn" href="./ai-center.html">🤖 PALE AK AI CENTER — PROF AVATAR</a></div></section>
 
@@ -127,25 +148,28 @@ footer{padding:35px 18px;background:#000;border-top:2px solid var(--orange);text
 <p class="intro">YON SÈL AI CENTER • API SANTRAL. Chwazi yon pwojè.</p>
 <div class="ai-panel"><h3>BSS1815 PRO-MAX DMP — AI CENTER</h3><p>1 sèl AI • API santral • PRO-MAX ACADÉMIE</p>
 <video id="aiProfAvatar" class="avatar-video" controls playsinline preload="metadata" style="width:min(100%,560px)"><source src="./prof-avatar-bssvoice1.mp4" type="video/mp4"></video>
-<p>👤 PROF AVATAR — VIDEYO PREZANTASYON</p>
+<p>👤 PROF AVATAR</p>
 <div class="actions"><button type="button" id="aiAvatarPlay">▶ JWE PROF AVATAR</button>
-<a class="btn" href="./ai-center.html#aiPrompt">POZE PROF AVATAR YON KESYON</a>
+<a class="btn" href="#aiInput">POZE PROF AVATAR YON KESYON</a>
 <a class="btn" href="./ai-center.html">OUVRI CENTRAL AI CENTER</a></div>
 <div class="actions">
 <button type="button" data-proj="bss1815">BSS1815 COMMUNITY</button>
 <button type="button" data-proj="pro-max-fm">PRO-MAX FM 106.5 FM</button>
 <button type="button" data-proj="maximax">MAXIMAX MULTI SERVICES</button>
-<button type="button" id="academyParent" data-proj="academy" data-school="General Academy">PRO-MAX ACADÉMIE ▼</button>
+<button type="button" id="academyParent" aria-controls="ecolesAcademie" aria-expanded="false" data-proj="academy" data-school="General Academy">PRO-MAX ACADÉMIE ▼</button>
 <button type="button" data-proj="leogane-info">LÉOGÂNE INFO</button></div>
 <div id="ecolesAcademie" class="actions" hidden>
 <button type="button" data-proj="academy" data-school="General Academy">LEKÒL 1 — ACADÉMIE</button>
 <button type="button" data-proj="academy" data-school="Beat Maker AI School">LEKÒL 2 — BEAT MAKER</button>
-<button type="button" data-proj="academy" data-school="Journalism School">LEKÒL 3 — JOURNALISME</button></div>
-<div id="aiChat">Bonjou! Mwen se AI BSS1815 PRO-MAX DMP. Chwazi yon pwojè epi poze kesyon ou.</div>
-<p>Motè AI — Google Gemini</p>
-<form class="ai-input-row" id="aiForm"><input id="aiInput" maxlength="8000" required placeholder="Poze kesyon ou la...">
-<button type="submit" id="aiSend">VOYE ▶</button></form>
-<p>DEVAN DEVAN NÈT™ — ONE MAN • ONE VISION</p></div></section>
+<button type="button" data-proj="academy" data-school="Journalism School">LEKÒL JOUNALIS</button><button type="button" data-proj="academy" data-school="School of Technology">LEKÒL ENFÒMATIK</button></div>
+<p id="subject">PRO-MAX ACADÉMIE</p><div class="askBox" id="aiBox">
+<label for="aiInput" data-l="POZE PROF AVATAR YON KESYON|POSER UNE QUESTION AU PROFESSEUR|ASK PROF AVATAR">POZE PROF AVATAR YON KESYON</label>
+<form class="ai-input-row" id="aiForm">
+<textarea id="aiInput" style="scroll-margin-top:100px" rows="2" maxlength="7000" required></textarea>
+<button type="submit" id="aiSend" data-l="VOYE ▶|ENVOYER ▶|SEND ▶">VOYE ▶</button></form>
+<div id="aiChat" class="answer" role="status"></div>
+<div class="actions"><button id="aireadReply" disabled>KOUTE REPONS LAN</button><button id="aistopReply" disabled>KANPE VWA</button></div>
+<small id="aivoiceNote" role="status"></small></div><p>DEVAN DEVAN NÈT™ — ONE MAN • ONE VISION</p></div></section>
 
 <section id="ecosystem"><div class="eco-wrap"><p class="eco-title">BSS1815 PRO-MAX ECOSYSTEM</p>
 <p style="font-weight:bold;letter-spacing:2px">ONE MAN • ONE VISION</p>
@@ -287,10 +311,10 @@ footer{padding:35px 18px;background:#000;border-top:2px solid var(--orange);text
 <p class="intro">Sant fòmasyon, Real Estate School, Insurance School, Journalism School ak teknoloji AI. Klike sou logo a pou antre.</p>
 <div class="actions"><a class="btn" href="./academy/index.html">LEKÒL 1 — ACADÉMIE • Fòmasyon Jeneral</a>
 <a class="btn" href="./academy/index.html">LEKÒL 2 — BEAT MAKER • Mizik &amp; Beat</a>
-<a class="btn" href="./academy/index.html">LEKÒL 3 — JOURNALISME • Jounalis &amp; Radyo</a></div>
-<a class="logo-link" href="./academy/index.html"><div class="logo-box"><img src="./lekol-jounalis.png" alt="LEKÒL JOUNALIS"></div></a>
+<a class="btn" href="https://comforting-pasca-004b4c.netlify.app/">LEKÒL ENFÒMATIK</a><a class="btn" href="https://ecoledejournalism.netlify.app/">LEKÒL 3 — JOURNALISME • Jounalis &amp; Radyo</a></div>
+<a class="logo-link" href="https://ecoledejournalism.netlify.app/"><div class="logo-box"><img src="./lekol-jounalis.png" alt="LEKÒL JOUNALIS"></div></a>
 <h2>📰 LEKÒL JOUNALIS</h2><p class="intro">Anba PRO-MAX ACADÉMIE — Fòmasyon Jounalis, Radyo, Repòtaj ak Kominikasyon.</p>
-<div class="center"><a href="./academy/index.html" class="btn">ENTER PRO-MAX ACADÉMIE</a></div></section>
+<div class="center"><a href="https://ecoledejournalism.netlify.app/" class="btn">ANTRE NAN LEKÒL JOUNALIS</a></div></section>
 
 <section id="beat-lab"><h2>🎹 PRO-MAX BEAT LAB</h2>
 <div class="logo-box"><img src="./pro-max-beatlab.jpg" alt="PRO-MAX BEAT LAB"></div>
@@ -336,12 +360,22 @@ const projects=[
 ["promaxfm","📻 PRO-MAX FM 106.5 FM","pro-max-fm1.jpg","Radyo LIVE, nouvèl, mizik, podcast ak medya dijital."],
 ["maximax","💼 MAXIMAX MULTI SERVICES","maximax-multi-services1.jpg","Imigrasyon, sèvis administratif ak asistans pwofesyonèl."],
 ["academy","🎓 PRO-MAX ACADÉMIE","pro-max-academie.png","Fòmasyon, teknoloji, AI ak sètifikasyon."],
+["journalism","LEKÒL JOUNALIS","lekol-jounalis.png","Jounalis, radyo, repòtaj ak kominikasyon.","https://ecoledejournalism.netlify.app/","Journalism School"],
+["technology","LEKÒL ENFÒMATIK","school-of-technology.jpg","Enfòmatik, inovasyon ak entèlijans atifisyèl.","https://comforting-pasca-004b4c.netlify.app/","School of Technology"],
 ["beat-lab","🎹 PRO-MAX BEAT LAB","pro-max-beatlab.jpg","Beat Maker, piano, aranjman ak pwodiksyon mizik."],
 ["leogane-info","📰 LÉOGÂNE INFO","leogane-info.jpg","PON ANT FLORID AK LAKAY. Nouvèl, kominote ak jounalis."]];
-projects.forEach(([id,name,image,desc])=>{
-const b=document.createElement("a");b.className="eco-btn";b.href="#"+id;b.textContent=name;$("ecoButtons").appendChild(b);
-const c=document.createElement("a");c.className="card";c.href="#"+id;
+projects.forEach(([id,name,image,desc,url,school])=>{
+const b=document.createElement("a");b.className="eco-btn";b.href=url||"#"+id;b.textContent=name;$("ecoButtons").appendChild(b);
+const c=document.createElement("a");c.className="card";c.href=url||"#"+id;
 c.innerHTML=`<img src="./${image}" alt="${name}" class="${id==="beat-lab"?"card-logo-beatlab":"card-logo"}"><h3>${name}</h3><p>${desc}</p>`;
+if(url){
+const box=document.createElement("article");box.className="card";
+c.className="";c.querySelector("img").classList.add("schoolLogo");
+const open=document.createElement("span");open.className="btn";open.dataset.l="ANTRE NAN LEKÒL LA|ACCÉDER À L’ÉCOLE|ENTER SCHOOL";c.append(open);
+const ask=document.createElement("button");ask.dataset.l="POZE PROF AVATAR KESYON|QUESTION AU PROFESSEUR|ASK PROF AVATAR";
+ask.style.marginTop="10px";ask.id="ask-"+id;
+ask.onclick=()=>{document.querySelector('#ecolesAcademie [data-school="'+school+'"]').click();$("aiInput").focus();$("aiBox").scrollIntoView({block:"center"})};
+box.append(c,ask);$("ecoCards").appendChild(box);return}
 $("ecoCards").appendChild(c)});
 
 const maximaxServices=[
@@ -448,29 +482,47 @@ show(0)})();
 
 <script>
 (function(){
-let project="bss1815",school="",busy=false;
-const chat=$("aiChat"),input=$("aiInput");
-$("aiAvatarPlay").onclick=()=>{const v=$("aiProfAvatar");v.muted=false;v.play().catch(()=>{})};
-all("[data-proj]").forEach(b=>{b.onclick=()=>{if(busy)return;
-project=b.dataset.proj;school=b.dataset.school||"";
-if(b.id==="academyParent"){$("ecolesAcademie").hidden=!$("ecolesAcademie").hidden;
-chat.textContent="PRO-MAX ACADÉMIE — Chwazi youn nan 3 lekòl yo.";return}
-chat.textContent="Ou kounye a nan "+b.textContent.trim()+". Poze kesyon ou."}});
-$("aiForm").addEventListener("submit",async e=>{e.preventDefault();
-const message=input.value.trim();if(!message||busy)return;
-busy=true;$("aiSend").disabled=true;input.value="";
-const q=document.createElement("p"),r=document.createElement("p");
-q.textContent="OU — "+message;r.textContent="AI AP TRETE KESYON AN...";
-chat.append(q,r);chat.scrollTop=chat.scrollHeight;
-try{const res=await fetch("/.netlify/functions/central-ai",{method:"POST",cache:"no-store",
-headers:{"Content-Type":"application/json","Accept":"application/json"},
-body:JSON.stringify({message,project,school,language:document.documentElement.lang,
-provider:school?"professor":"gemini",mode:school?"tutor":"assistant"})});
-const data=await res.json();
-const answer=[data.answer,data.reply,data.response,data.content,data.text].find(v=>typeof v==="string"&&v.trim());
-if(!res.ok||data.success!==true||!answer)throw new Error(data.error||"HTTP "+res.status);
-r.textContent=answer}catch(err){r.textContent="KONEKSYON AI ECHWE — "+err.message;input.value=message}
-finally{busy=false;$("aiSend").disabled=false;chat.scrollTop=chat.scrollHeight}})})();
+let project="academy",school="General Academy";
+const lang=()=>document.documentElement.lang;
+const tr=(ht,fr,en)=>({ht,fr,en})[lang()]||ht;
+const videos=[$("aiProfAvatar"),document.querySelector("#customer-service video")];
+$("aiAvatarPlay").onclick=()=>{videos[0].muted=false;videos[0].play().catch(()=>{})};
+const panels=["ai","cs"].map((p,i)=>{
+ const input=$(p+"Input"),chat=$(p+"Chat"),send=$(p+"Send");
+ let answer="",ticket=null,job=null;
+ const reset=window.bindBssVoice({prefix:p,language:lang,reply:()=>answer,pass:()=>ticket,video:videos[i]});
+ function clear(){job?.abort();job=null;send.disabled=false;answer="";ticket=null;chat.textContent="";reset()}
+ function translate(){input.placeholder=tr("Ekri kesyon ou la…","Écrivez votre question ici…","Type your question here…");reset()}
+ $(p+"readReply").addEventListener("click",()=>{panels[1-i].reset();videos[1-i].pause()},true);
+ videos[i].addEventListener("play",()=>{panels[1-i].reset();videos[1-i].pause()});
+ input.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$(p+"Form").requestSubmit()}};
+ $(p+"Form").onsubmit=async e=>{
+ e.preventDefault();const q=input.value.trim();if(!q||job)return;
+ clear();send.disabled=true;input.value="";
+ const task=job=new AbortController(),timer=setTimeout(()=>task.abort(),50000);
+ chat.textContent=tr("M ap prepare repons lan…","Réponse en cours…","Preparing your answer…");
+ const role=i?"Customer Service for BSS1815 PRO-MAX DMP. Help with platform services. On this homepage, EKOSISTÈM contains LEKÒL JOUNALIS and LEKÒL ENFÒMATIK. Their cards have ANTRE NAN LEKÒL LA to open the school and POZE PROF AVATAR KESYON to ask the professor. Use this information only when relevant.":"Prof Avatar. Teach the selected subject step by step.";
+ try{
+ const res=await fetch("/.netlify/functions/central-ai",{method:"POST",headers:{"Content-Type":"application/json"},signal:task.signal,body:JSON.stringify({
+ requestVoice:true,message:role+"\n"+q,language:lang(),project:i?"bss1815":project,school:i?"":school,provider:i?"gemini":"professor",mode:i?"assistant":"tutor"})});
+ const data=await res.json();if(job!==task)return;
+ if(!res.ok||!data.success||!data.answer?.trim())throw Error();
+ answer=data.answer;ticket=data.voicePass;chat.textContent=q+"\n\n"+(i?"CUSTOMER SERVICE":"PROF AVATAR")+"\n"+answer;chat.scrollTop=0;reset();
+ }catch{if(job===task){if(!input.value)input.value=q;chat.textContent=tr("Repons lan pa rive. Eseye ankò.","Réessayez, la réponse n’est pas arrivée.","No reply received. Try again.")}}
+ finally{clearTimeout(timer);if(job===task){job=null;send.disabled=false}}
+ };
+ translate();return {reset,clear,translate}
+});
+all("[data-proj]").forEach(b=>b.onclick=()=>{
+ if(b.id==="academyParent"&&!$("ecolesAcademie").hidden){$("ecolesAcademie").hidden=true;b.setAttribute("aria-expanded","false");return}
+ panels[0].clear();project=b.dataset.proj;school=b.dataset.school||"";
+ $("ecolesAcademie").hidden=project!=="academy";
+ $("academyParent").setAttribute("aria-expanded",String(project==="academy"));
+ all("[data-proj]").forEach(x=>x.classList.toggle("active",x===b));
+ $("subject").textContent=b.textContent.replace("▼","").trim();
+});
+new MutationObserver(()=>panels.forEach(p=>p.translate())).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+})();
 </script>
 
 <script>
