@@ -210,7 +210,7 @@ html.compact #aiResponse{min-height:40px;max-height:235px;overflow:auto;overflow
   </div>
 
   <p data-text="avatarNote">
-    Videyo ofisyèl avèk vwa entegre.
+    Jwe videyo prezantasyon an. Pou tande repons yon kesyon, peze KOUTE REPONS LAN.
   </p>
 
 </section>
@@ -501,7 +501,7 @@ const TEXT = {
     home:"AKÈY",
     play:"▶ JWE",
     stop:"■ KANPE",
-    avatarNote:"Videyo ofisyèl avèk vwa entegre.",
+    avatarNote:"Jwe videyo prezantasyon an. Pou tande repons yon kesyon, peze KOUTE REPONS LAN.",
     projects:"EKOSISTÈM AI",
     school:"CHWAZI LEKÒL",
     activeProject:"PWOJÈ AKTIF",
@@ -536,7 +536,7 @@ const TEXT = {
     home:"ACCUEIL",
     play:"▶ LIRE",
     stop:"■ ARRÊTER",
-    avatarNote:"Vidéo officielle avec voix intégrée.",
+    avatarNote:"Lancez la présentation enregistrée. Pour entendre une réponse, choisissez ÉCOUTER.",
     projects:"ÉCOSYSTÈME IA",
     school:"CHOISIR UNE ÉCOLE",
     activeProject:"PROJET ACTIF",
@@ -571,7 +571,7 @@ const TEXT = {
     home:"HOME",
     play:"▶ PLAY",
     stop:"■ STOP",
-    avatarNote:"Official video with prerecorded voice.",
+    avatarNote:"Play the recorded introduction. To hear an answer, select LISTEN.",
     projects:"AI ECOSYSTEM",
     school:"SELECT SCHOOL",
     activeProject:"ACTIVE PROJECT",
@@ -1437,9 +1437,7 @@ async function checkFeatures(){
     option.disabled=!c.openai;
     option.textContent=c.openai?"OPENAI":"OPENAI • "+word(7);
     const line=(title,ok)=>title+" — "+word(ok?6:7);
-    $("availableAI").textContent=[line("LiveAvatar",c.avatar),line("ElevenLabs",c.voice),line(word(9),c.pilot),line("OpenAI",c.openai)].join("  |  ");
-    const live=$("profAvatarLiveStart");
-    if(live)live.hidden=!(c.avatar&&c.voice&&c.pilot);
+    $("availableAI").textContent=line("ElevenLabs",c.voice)+"  |  "+line("OpenAI",c.openai);
   }catch{if(request===serial)$("availableAI").textContent=word(8)}
 }
 document.addEventListener("click",e=>{if(e.target.closest("[data-lang],#projectGrid button"))checkFeatures()});
@@ -1447,31 +1445,6 @@ $("school").addEventListener("change",checkFeatures);
 document.addEventListener("DOMContentLoaded",checkFeatures,{once:true});
 })();
 
-</script>
-
-<script
-  src="./prof-avatar-contoller.js"
-  defer>
-</script>
-
-<script
-  src="./prof-avatar-live-adapter.js"
-  defer>
-</script>
-
-<script
-  src="./prof-avatar-integration.js"
-  defer>
-</script>
-
-<script
-  src="./prof-avatar-ui.js"
-  defer>
-</script>
-
-<script
-  src="./prof-avatar-transport.js"
-  defer>
 </script>
 
 </body>
