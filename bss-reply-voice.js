@@ -1,4 +1,5 @@
 // One voice for the central AI and customer service. No API secrets in the browser.
+let currentSpeaker;
 window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
   const el = id => document.getElementById(prefix+id);
   const play = el("readReply"), stop = el("stopReply"), note = el("voiceNote");
@@ -21,10 +22,34 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
     stop.textContent = msg(1);
     note.textContent = name;
   }
-  stop.onclick = reset;
-  video?.addEventListener("play",reset);
-  window.addEventListener("pagehide",reset);
-  play.onclick = async () => {
+  let pending;
+  function cancel(){
+    if(pending?.ctx) pending.ctx.close().catch(()=>{});
+    pending=null;
+    reset();
+  }
+  reset.prepare=()=>{
+    currentSpeaker?.();
+    currentSpeaker=cancel;
+    video?.pause();
+    const turn=pending={};
+    try {
+      const ctx=turn.ctx=new (window.AudioContext||window.webkitAudioContext)();
+      ctx.resume().catch(()=>{});
+    } catch {}
+    stop.disabled=false;
+    return (success=true)=>{
+      if(turn!==pending)return;
+      if(!success||document.hidden||!reply().trim()){cancel();return}
+      pending=null;
+      speak(turn.ctx);
+    };
+  };
+  stop.onclick = cancel;
+  video?.addEventListener("play",cancel);
+  window.addEventListener("pagehide",cancel);
+  play.onclick=()=>{currentSpeaker?.();currentSpeaker=cancel;speak()};
+  async function speak(prepared) {
     reset();
     if(play.disabled) return;
     active = new AbortController();
@@ -35,9 +60,13 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
     video?.pause();
     let ctx;
     try {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      ctx = prepared || new (window.AudioContext || window.webkitAudioContext)();
       signal.addEventListener("abort",()=>ctx.close().catch(()=>{}),{once:true});
-      await ctx.resume();
+      let timeout;
+      try {
+        await Promise.race([ctx.resume(),new Promise((_,fail)=>{timeout=setTimeout(()=>fail(6),2500)})]);
+      }finally{clearTimeout(timeout)}
+      if(signal.aborted)return;
       const ticket=pass();
       if(!ticket) throw 3;
       await import("/firebase-auth-handler.js");
@@ -77,7 +106,8 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
           for(let i=0;i<samples.length;i++) samples[i]=view.getInt16(i*2,true)/32768;
           cache.set(id,buffer);
         }
-        note.textContent=name;
+        const who=prefix==="cs"||el("question")?"CUSTOMER SERVICE":"PROF AVATAR";
+        note.textContent=who+({ht:" AP PALE",fr:" PARLE",en:" IS SPEAKING"}[language()]||" AP PALE");
         const source=ctx.createBufferSource();
         source.buffer=cache.get(id);
         source.connect(ctx.destination);
@@ -91,7 +121,7 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
     } catch(e) {
       if(signal.aborted) return;
       reset();
-      note.textContent=msg(e===2||e===4?e:3);
+      note.textContent=e===6?msg(0)+" ▶":msg(e===2||e===4?e:3);
       if(e===2){
         const link=document.createElement("a");
         link.href="/login.html?next="+encodeURIComponent(location.pathname+location.search);

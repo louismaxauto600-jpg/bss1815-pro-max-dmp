@@ -210,7 +210,7 @@ html.compact #aiResponse{min-height:40px;max-height:235px;overflow:auto;overflow
   </div>
 
   <p data-text="avatarNote">
-    Jwe videyo prezantasyon an. Pou tande repons yon kesyon, peze KOUTE REPONS LAN.
+    Ekri kesyon ou epi peze VOYE. Prof Avatar ap li repons lan pou ou si kont ou konekte epi imel ou verifye.
   </p>
 
 </section>
@@ -316,7 +316,7 @@ html.compact #aiResponse{min-height:40px;max-height:235px;overflow:auto;overflow
 
   <p id="aiStatus" role="status" aria-live="polite"></p>
 
-  <h3 data-text="answer">REPONS AI</h3>
+  <h3 data-text="answer">REPONS PROF AVATAR</h3>
 
   <div id="aiResponse" aria-live="polite"></div>
 <div class="actions">
@@ -383,7 +383,7 @@ html.compact #aiResponse{min-height:40px;max-height:235px;overflow:auto;overflow
 
 </footer>
 
-<script src="/bss-reply-voice.js"></script>
+<script src="/bss-reply-voice.js?v=auto2"></script>
 <script>
 "use strict";
 
@@ -501,7 +501,7 @@ const TEXT = {
     home:"AKÈY",
     play:"▶ JWE",
     stop:"■ KANPE",
-    avatarNote:"Jwe videyo prezantasyon an. Pou tande repons yon kesyon, peze KOUTE REPONS LAN.",
+    avatarNote:"Ekri kesyon ou epi peze VOYE. Prof Avatar ap li repons lan pou ou si kont ou konekte epi imel ou verifye.",
     projects:"EKOSISTÈM AI",
     school:"CHWAZI LEKÒL",
     activeProject:"PWOJÈ AKTIF",
@@ -510,7 +510,7 @@ const TEXT = {
     question:"KESYON OU",
     send:"VOYE BAY AI",
     clear:"EFASE",
-    answer:"REPONS AI",
+    answer:"REPONS PROF AVATAR",
     copy:"KOPYE",
     retry:"ESEYE ANKÒ",
     privacy:"Pa antre modpas oswa enfòmasyon konfidansyèl.",
@@ -519,7 +519,7 @@ const TEXT = {
     placeholder:"Ekri kesyon ou...",
     ready:"PARE POU RESEVWA KESYON",
     processing:"AI AP TRETE KESYON AN...",
-    success:"REPONS AI RESEVWA",
+    success:"REPONS PROF AVATAR RESEVWA",
     error:"KONEKSYON AI ECHWE",
     empty:"Ekri yon kesyon.",
     noHistory:"Pa gen istwa.",
@@ -536,7 +536,7 @@ const TEXT = {
     home:"ACCUEIL",
     play:"▶ LIRE",
     stop:"■ ARRÊTER",
-    avatarNote:"Lancez la présentation enregistrée. Pour entendre une réponse, choisissez ÉCOUTER.",
+    avatarNote:"Envoyez votre question. Prof Avatar lit la réponse si vous êtes connecté avec un e-mail vérifié.",
     projects:"ÉCOSYSTÈME IA",
     school:"CHOISIR UNE ÉCOLE",
     activeProject:"PROJET ACTIF",
@@ -545,7 +545,7 @@ const TEXT = {
     question:"VOTRE QUESTION",
     send:"ENVOYER",
     clear:"EFFACER",
-    answer:"RÉPONSE IA",
+    answer:"RÉPONSE DE PROF AVATAR",
     copy:"COPIER",
     retry:"RÉESSAYER",
     privacy:"Ne saisissez aucune donnée confidentielle.",
@@ -554,7 +554,7 @@ const TEXT = {
     placeholder:"Écrivez votre question...",
     ready:"PRÊT À RECEVOIR UNE QUESTION",
     processing:"TRAITEMENT EN COURS...",
-    success:"RÉPONSE IA REÇUE",
+    success:"RÉPONSE DE PROF AVATAR REÇUE",
     error:"ÉCHEC DE CONNEXION IA",
     empty:"Écrivez une question.",
     noHistory:"Aucun historique.",
@@ -571,7 +571,7 @@ const TEXT = {
     home:"HOME",
     play:"▶ PLAY",
     stop:"■ STOP",
-    avatarNote:"Play the recorded introduction. To hear an answer, select LISTEN.",
+    avatarNote:"Send your question. Prof Avatar reads the answer aloud when you sign in with a verified email.",
     projects:"AI ECOSYSTEM",
     school:"SELECT SCHOOL",
     activeProject:"ACTIVE PROJECT",
@@ -580,7 +580,7 @@ const TEXT = {
     question:"YOUR QUESTION",
     send:"SEND TO AI",
     clear:"CLEAR",
-    answer:"AI RESPONSE",
+    answer:"PROF AVATAR RESPONSE",
     copy:"COPY",
     retry:"TRY AGAIN",
     privacy:"Do not enter confidential information.",
@@ -589,7 +589,7 @@ const TEXT = {
     placeholder:"Enter your question...",
     ready:"READY TO RECEIVE A QUESTION",
     processing:"AI IS PROCESSING...",
-    success:"AI RESPONSE RECEIVED",
+    success:"PROF AVATAR RESPONSE RECEIVED",
     error:"AI CONNECTION FAILED",
     empty:"Enter a question.",
     noHistory:"No session history.",
@@ -849,7 +849,7 @@ function buildMessage(request){
 
   return [
 
-    "Platform: BSS1815 PRO-MAX DMP",
+    "You are Prof Avatar at BSS1815 PRO-MAX DMP. Answer the student directly in the requested language.",
 
     "Project: "+project.name,
 
@@ -1076,6 +1076,7 @@ async function execute(request){
   status("processing");
 
   $("aiResponse").textContent="";
+  const speakReply=voiceLabels.prepare();
 
   $("activeProvider").textContent="—";
 
@@ -1105,9 +1106,10 @@ async function execute(request){
     renderHistory();
 
     status("success");
+    queueMicrotask(()=>speakReply());
 
   }catch(error){
-
+    speakReply(false);
     status("error",error.message);
 
   }finally{

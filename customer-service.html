@@ -800,7 +800,7 @@
     </div>
   </footer>
 
-  <script src="/bss-reply-voice.js"></script>
+  <script src="/bss-reply-voice.js?v=auto2"></script>
   <script>
     const video = document.getElementById("avatarVideo");
     const playBtn = document.getElementById("playBtn");
@@ -1133,23 +1133,23 @@
       question.value = "";
 
       lastVoiceAnswer="";voicePass=null;resetVoice();
-      sendBtn.disabled=true;
+      const speakReply=resetVoice.prepare();sendBtn.disabled=true;
       const controller=new AbortController();
       const timer=setTimeout(()=>controller.abort(),50000);
       try{
         const response=await fetch("/.netlify/functions/central-ai",{
           method:"POST", headers:{"Content-Type":"application/json"},
           signal:controller.signal,body:JSON.stringify({requestVoice:true,project:"bss1815",provider:"gemini",
-          language:lang,mode:"assistant",message:value})
+          language:lang,mode:"assistant",message:"You are Customer Service for BSS1815 PRO-MAX DMP. Answer concisely in the requested language.\n"+value})
         });
         const data=await response.json();
         if(!response.ok||!data.success||!data.answer)throw Error();
         addMessage(data.answer,"bot");
-        lastVoiceAnswer=data.answer;voicePass=data.voicePass;resetVoice();
+        lastVoiceAnswer=data.answer;voicePass=data.voicePass;resetVoice();speakReply();
       }catch{
         if(!question.value)question.value=value;
         addMessage(({fr:"Service indisponible. Réessayez.",en:"Service unavailable. Please retry."})[lang]||"Sèvis la pa disponib. Eseye ankò.","bot");
-      }finally{clearTimeout(timer);sendBtn.disabled=false;}
+      }finally{speakReply(false);clearTimeout(timer);sendBtn.disabled=false;}
     }
 
     sendBtn.addEventListener(

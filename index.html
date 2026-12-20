@@ -104,7 +104,7 @@ footer{padding:35px 18px;background:#000;border-top:2px solid var(--orange);text
 #ecoCards .schoolLogo{object-fit:contain}
 @media(max-width:580px){.askBox .ai-input-row{flex-direction:column}.askBox button{width:100%}}
 </style>
-<script src="/bss-reply-voice.js?v=dual1"></script></head>
+<script src="/bss-reply-voice.js?v=auto2"></script></head>
 <body>
 <header id="home">
 <div class="main-logo"><img src="./bss1815-pro-max-dmp.jpg" alt="BSS1815 PRO-MAX DMP"></div>
@@ -491,14 +491,14 @@ const panels=["ai","cs"].map((p,i)=>{
  const input=$(p+"Input"),chat=$(p+"Chat"),send=$(p+"Send");
  let answer="",ticket=null,job=null;
  const reset=window.bindBssVoice({prefix:p,language:lang,reply:()=>answer,pass:()=>ticket,video:videos[i]});
- function clear(){job?.abort();job=null;send.disabled=false;answer="";ticket=null;chat.textContent="";reset()}
+ function clear(){if(job)$(p+"stopReply").click();job?.abort();job=null;send.disabled=false;answer="";ticket=null;chat.textContent="";reset()}
  function translate(){input.placeholder=tr("Ekri kesyon ou la…","Écrivez votre question ici…","Type your question here…");reset()}
  $(p+"readReply").addEventListener("click",()=>{panels[1-i].reset();videos[1-i].pause()},true);
  videos[i].addEventListener("play",()=>{panels[1-i].reset();videos[1-i].pause()});
  input.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$(p+"Form").requestSubmit()}};
  $(p+"Form").onsubmit=async e=>{
  e.preventDefault();const q=input.value.trim();if(!q||job)return;
- clear();send.disabled=true;input.value="";
+ clear();videos[1-i].pause();const speakReply=reset.prepare();send.disabled=true;input.value="";
  const task=job=new AbortController(),timer=setTimeout(()=>task.abort(),50000);
  chat.textContent=tr("M ap prepare repons lan…","Réponse en cours…","Preparing your answer…");
  const role=i?"Customer Service for BSS1815 PRO-MAX DMP. Help with platform services. On this homepage, EKOSISTÈM contains LEKÒL JOUNALIS and LEKÒL ENFÒMATIK. Their cards have ANTRE NAN LEKÒL LA to open the school and POZE PROF AVATAR KESYON to ask the professor. Use this information only when relevant.":"Prof Avatar. Teach the selected subject step by step.";
@@ -507,9 +507,9 @@ const panels=["ai","cs"].map((p,i)=>{
  requestVoice:true,message:role+"\n"+q,language:lang(),project:i?"bss1815":project,school:i?"":school,provider:i?"gemini":"professor",mode:i?"assistant":"tutor"})});
  const data=await res.json();if(job!==task)return;
  if(!res.ok||!data.success||!data.answer?.trim())throw Error();
- answer=data.answer;ticket=data.voicePass;chat.textContent=q+"\n\n"+(i?"CUSTOMER SERVICE":"PROF AVATAR")+"\n"+answer;chat.scrollTop=0;reset();
+ answer=data.answer;ticket=data.voicePass;chat.textContent=q+"\n\n"+(i?"CUSTOMER SERVICE":"PROF AVATAR")+"\n"+answer;chat.scrollTop=0;reset();speakReply();
  }catch{if(job===task){if(!input.value)input.value=q;chat.textContent=tr("Repons lan pa rive. Eseye ankò.","Réessayez, la réponse n’est pas arrivée.","No reply received. Try again.")}}
- finally{clearTimeout(timer);if(job===task){job=null;send.disabled=false}}
+ finally{speakReply(false);clearTimeout(timer);if(job===task){job=null;send.disabled=false}}
  };
  translate();return {reset,clear,translate}
 });
