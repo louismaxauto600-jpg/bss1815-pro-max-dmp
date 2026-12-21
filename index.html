@@ -102,6 +102,14 @@ footer{padding:35px 18px;background:#000;border-top:2px solid var(--orange);text
 .askBox .answer:not(:empty){padding:16px;border-left:3px solid var(--orange);background:#090501}
 .askBox small{display:block;color:var(--apricot)}
 #ecoCards .schoolLogo{object-fit:contain}
+#ecosystem .eco-wrap{max-width:1020px}
+#ecoButtons{max-width:700px}
+.eco-hub{display:grid;grid-template-columns:1fr 2.8fr 1fr;gap:16px;align-items:center;margin:18px auto}
+.eco-hub .eco-new-img{grid-column:2;grid-row:1;margin:auto}
+.eco-school{display:grid;justify-items:center;gap:12px;color:#ffb347;font:bold clamp(14px,1.45vw,18px) Arial,sans-serif;text-decoration:none}
+.eco-school img{width:min(100%,175px);aspect-ratio:1;object-fit:contain;background:#000;border:2px solid var(--orange);border-radius:50%;box-shadow:0 0 18px #ff850044}
+.eco-school:hover img,.eco-school:focus-visible img{outline:3px solid #ffb347;outline-offset:3px}
+@media(max-width:760px){.eco-hub{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.eco-hub .eco-new-img{grid-column:1/-1;width:min(100%,370px)}.eco-school img{max-width:120px}}
 @media(max-width:580px){.askBox .ai-input-row{flex-direction:column}.askBox button{width:100%}}
 </style>
 <script src="/bss-reply-voice.js?v=auto2"></script></head>
@@ -173,7 +181,7 @@ footer{padding:35px 18px;background:#000;border-top:2px solid var(--orange);text
 
 <section id="ecosystem"><div class="eco-wrap"><p class="eco-title">BSS1815 PRO-MAX ECOSYSTEM</p>
 <p style="font-weight:bold;letter-spacing:2px">ONE MAN • ONE VISION</p>
-<img class="eco-new-img" src="./ecosystem.jpg" alt="BSS1815 PRO-MAX ECOSYSTEM">
+<div class="eco-hub" id="ecoHub"><img class="eco-new-img" src="./ecosystem.jpg" alt="BSS1815 PRO-MAX ECOSYSTEM"></div>
 <div class="eco-buttons" id="ecoButtons"></div></div>
 <div class="grid" id="ecoCards" style="margin-top:30px"></div></section>
 
@@ -369,13 +377,16 @@ const b=document.createElement("a");b.className="eco-btn";b.href=url||"#"+id;b.t
 const c=document.createElement("a");c.className="card";c.href=url||"#"+id;
 c.innerHTML=`<img src="./${image}" alt="${name}" class="${id==="beat-lab"?"card-logo-beatlab":"card-logo"}"><h3>${name}</h3><p>${desc}</p>`;
 if(url){
+const badge=document.createElement("a");badge.className="eco-school";badge.href=url;
+const logo=document.createElement("img");logo.src="./"+image;logo.alt="";
+badge.append(logo,document.createTextNode(name));$("ecoHub").appendChild(badge);
 const box=document.createElement("article");box.className="card";
 c.className="";c.querySelector("img").classList.add("schoolLogo");
 const open=document.createElement("span");open.className="btn";open.dataset.l="ANTRE NAN LEKÒL LA|ACCÉDER À L’ÉCOLE|ENTER SCHOOL";c.append(open);
 const ask=document.createElement("button");ask.dataset.l="POZE PROF AVATAR KESYON|QUESTION AU PROFESSEUR|ASK PROF AVATAR";
 ask.style.marginTop="10px";ask.id="ask-"+id;
 ask.onclick=()=>{document.querySelector('#ecolesAcademie [data-school="'+school+'"]').click();$("aiInput").focus();$("aiBox").scrollIntoView({block:"center"})};
-box.append(c,ask);$("ecoCards").appendChild(box);return}
+box.append(c,ask);$("ecoCards").insertBefore(box,$("ecoCards").querySelector("a.card"));return}
 $("ecoCards").appendChild(c)});
 
 const maximaxServices=[
