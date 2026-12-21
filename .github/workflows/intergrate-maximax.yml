@@ -1,1 +1,25 @@
-
+name: Verify Maximax integration
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'index.html'
+      - 'maximax/**'
+      - '.github/workflows/intergrate-maximax.yml'
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'maximax/**'
+      - '.github/workflows/intergrate-maximax.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Maximax entry and DMP link
+        run: |
+          test -s maximax/index.html
+          grep -F 'href="./maximax/index.html"' index.html
+          grep -Fi 'Maximax Multi Services' maximax/index.html
