@@ -430,7 +430,7 @@
     .services {
       margin-top: 28px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -442,6 +442,9 @@
       text-align: center;
     }
 
+    a.service { text-decoration:none; border-color:var(--orange); }
+    a.service:hover, a.service:focus-visible { background:#361b08; outline:2px solid var(--apricot); }
+    a.service strong { display:block; margin-top:12px; color:var(--orange); font-size:14px; }
     .service b {
       display: block;
       color: var(--apricot);
@@ -741,6 +744,18 @@
     </section>
 
     <section class="services" aria-label="Sèvis rapid">
+      <a class="service" href="https://ecoledejournalism.netlify.app/">
+        <span class="service-icon" aria-hidden="true">🎙️</span>
+        <b data-i18n="school0">Lekòl Jounalis</b>
+        <strong data-i18n="enterSchool">Antre nan lekòl la →</strong>
+      </a>
+
+      <a class="service" href="https://comforting-pasca-004b4c.netlify.app/">
+        <span class="service-icon" aria-hidden="true">💻</span>
+        <b data-i18n="school1">Lekòl Enfòmatik</b>
+        <strong data-i18n="enterSchool">Antre nan lekòl la →</strong>
+      </a>
+
 
       <div class="service">
         <span class="service-icon">🧭</span>
@@ -841,6 +856,7 @@
         send: "Voye",
         notice:
           "Pou asistans ki mande yon moun, chwazi “Pale ak yon ajan”.",
+        school0: "Lekòl Jounalis", school1: "Lekòl Enfòmatik", enterSchool: "Antre nan lekòl la →",
         s1t: "Oryantasyon",
         s1d: "Jwenn bon paj ak bon modil la.",
         s2t: "Sipò Kont",
@@ -902,6 +918,7 @@
         send: "Send",
         notice:
           "For assistance requiring a person, select “Speak with an agent”.",
+        school0: "School of Journalism", school1: "School of Technology", enterSchool: "Enter school →",
         s1t: "Guidance",
         s1d: "Find the right page and module.",
         s2t: "Account Support",
@@ -963,6 +980,7 @@
         send: "Envoyer",
         notice:
           "Pour une assistance humaine, choisissez « Parler à un agent ».",
+        school0: "École de journalisme", school1: "École d’informatique", enterSchool: "Accéder à l’école →",
         s1t: "Orientation",
         s1d: "Trouvez la bonne page et le bon module.",
         s2t: "Assistance compte",
