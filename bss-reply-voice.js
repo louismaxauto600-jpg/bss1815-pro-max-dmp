@@ -1,3 +1,69 @@
+// Audio-driven mouth shapes from the two approved introduction clips. No external processing.
+const loadedFaces=new Map();
+async function faceFor(role){
+ if(!loadedFaces.has(role)){
+  const load=async()=>{
+   const {default:{sheet,atlas,track}}=await import('/'+role+'.js');
+   const decode=async src=>{const i=new Image();i.src=src;await i.decode();return i};
+   return {base:await decode(sheet),lips:await decode(atlas),track};
+  };
+  loadedFaces.set(role,load().catch(err=>{console.warn(err.message);loadedFaces.delete(role);return null}));
+ }
+ return loadedFaces.get(role);
+}
+function shapeTrack(buffer){
+ const x=buffer.getChannelData(0),step=buffer.sampleRate/40;
+ const rows=[];
+ for(let i=0;i<x.length;i+=step){
+  let energy=0,edges=0,low=0,mid=0,s=0,m=0;
+  for(let j=Math.max(1,i-240);j<Math.min(i+720,x.length);j++){
+   const v=x[j];s+=.11*(v-s);m+=.36*(v-m);
+   energy+=v*v;edges+=(v-x[j-1])**2;low+=s*s;mid+=(m-s)**2;
+  }
+  rows.push([Math.sqrt(energy/960),edges/(energy+1e-8),low/(mid+1e-8)]);
+ }
+ const ref=Math.max(.008,rows.map(r=>r[0]).sort((a,b)=>a-b)[Math.floor(rows.length*.92)]);
+ let last=0;
+ return rows.map(([v,e,l],i)=>{
+  const a=Math.min(1,(v*.7+.3*(rows[i+1]?.[0]||0))/ref);
+  last=a<.045?0:.58*a+.42*last;
+  if(last<.04)return 0;
+  if(e>.22)return 2;
+  if(l>3.5&&last<.62)return last>.2?7:6;
+  return last<.19?1:last<.38?2:last<.57?3:last<.8?4:5;
+ });
+}
+function showSpeaker(face,video,buffer,ctx,signal,label){
+ if(!face||!video||signal.aborted)return ()=>{};
+ const {base,lips,track}=face, shapes=shapeTrack(buffer);
+ const cv=document.createElement('canvas');cv.width=704;cv.height=396;
+ cv.setAttribute('aria-label',label);cv.style.cssText='display:block;width:100%;max-width:640px;margin:auto;border-radius:14px;aspect-ratio:16/9';
+ const g=cv.getContext('2d');if(!g)return ()=>{};
+ const display=video.style.display;
+ video.pause();video.style.display='none';video.after(cv);
+ const start=ctx.currentTime;
+ let raf,previous=-1;
+ const stop=()=>{cancelAnimationFrame(raf);if(cv.isConnected){cv.remove();video.style.display=display}signal.removeEventListener('abort',stop)};
+ signal.addEventListener('abort',stop,{once:true});
+ function tick(){
+  if(signal.aborted)return stop();
+  const time=Math.max(0,ctx.currentTime-start),frame=Math.floor(time*24);
+  if(previous!==frame){
+   previous=frame;
+   const n=track.length-1,k=n-Math.abs(frame%(2*n)-n);
+   const [x,y,w,angle]=track[k];
+   const shape=shapes[Math.floor(time*40)]||0;
+   g.drawImage(base,k%5*704,Math.floor(k/5)*396,704,396,0,0,704,396);
+   g.save();g.scale(704/848,396/478);g.translate(x,y);g.rotate(angle);g.scale(w/96,w/96);
+   g.drawImage(lips,0,shape*80,128,80,-64,-40,128,80);g.restore();
+  }
+  raf=requestAnimationFrame(tick);
+ }
+ tick();
+ const rect=cv.getBoundingClientRect();
+ if(rect.top<90||rect.bottom>innerHeight)cv.scrollIntoView({block:'center',behavior:'instant'});
+ return stop;
+}
 // One voice for the central AI and customer service. No API secrets in the browser.
 let currentSpeaker;
 window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
@@ -29,6 +95,7 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
     reset();
   }
   reset.prepare=()=>{
+    faceFor(prefix==="cs"||el("question")?"Customer-Service":"Prof-Avatar");
     currentSpeaker?.();
     currentSpeaker=cancel;
     video?.pause();
@@ -80,6 +147,8 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
       if(!auth.currentUser || !auth.currentUser.emailVerified) throw 2;
       const chunks = lastText.replace(/[*#_`]+/g,"").match(/[\s\S]{1,340}(?:\s|$)|[\s\S]{1,340}/gu) || [];
       if(!chunks.length) throw 3;
+      const role=prefix==="cs"||el("question")?"Customer-Service":"Prof-Avatar";
+      const facePromise=faceFor(role);
       for (const [index,chunk] of chunks.entries()) {
         if(signal.aborted) return;
         const text=chunk.trim();
@@ -107,12 +176,16 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
           cache.set(id,buffer);
         }
         const who=prefix==="cs"||el("question")?"CUSTOMER SERVICE":"PROF AVATAR";
+        const face=await Promise.race([facePromise,new Promise(r=>setTimeout(()=>r(null),6000))]);
+        if(signal.aborted)return;
         note.textContent=who+({ht:" AP PALE",fr:" PARLE",en:" IS SPEAKING"}[language()]||" AP PALE");
         const source=ctx.createBufferSource();
         source.buffer=cache.get(id);
         source.connect(ctx.destination);
+        let finish=()=>{};
+        try{finish=showSpeaker(face,video,source.buffer,ctx,signal,who)}catch(e){console.warn(e.message)}
         await new Promise(resolve=>{
-          source.onended=resolve;
+          source.onended=()=>{finish();resolve()};
           signal.addEventListener("abort",resolve,{once:true});
           source.start();
         });
