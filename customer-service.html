@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="ht">
+<html lang="ht" translate="no">
 <head>
+  <meta name="google" content="notranslate">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -129,6 +130,7 @@
       letter-spacing: 2px;
     }
 
+    @media(max-width:840px){.nav{flex-wrap:wrap;justify-content:center;gap:8px}.langs{width:100%;justify-content:center}}
     .langs {
       display: flex;
       gap: 7px;
@@ -145,8 +147,8 @@
       cursor: pointer;
     }
 
-    .lang.active,
-    .lang:hover {
+    .lang:hover { outline: 1px solid var(--orange); }
+    .lang.active {
       background: linear-gradient(
         135deg,
         var(--apricot),
@@ -538,17 +540,17 @@
         </span>
       </a>
 
-      <div class="langs" aria-label="Chwazi lang">
-        <button class="lang active" data-lang="ht">
-          KRE
+      <div class="langs notranslate" translate="no" role="group" aria-label="Chwazi lang">
+        <button class="lang active" type="button" lang="ht" data-lang="ht">
+          Kreyòl
         </button>
 
-        <button class="lang" data-lang="en">
-          ENG
+        <button class="lang" type="button" lang="en" data-lang="en">
+          English
         </button>
 
-        <button class="lang" data-lang="fr">
-          FRA
+        <button class="lang" type="button" lang="fr" data-lang="fr">
+          Français
         </button>
       </div>
 
@@ -997,7 +999,7 @@
     };
 
     let lastVoiceAnswer="",voicePass=null;
-    const resetVoice=window.bindBssVoice({language:()=>lang,reply:()=>lastVoiceAnswer,pass:()=>voicePass,video});
+    const resetVoice=typeof window.bindBssVoice==="function" ? window.bindBssVoice({language:()=>lang,reply:()=>lastVoiceAnswer,pass:()=>voicePass,video}) : Object.assign(()=>{}, {prepare:()=>()=>{}});
 
     function addMessage(text, type) {
       const message = document.createElement("div");
@@ -1011,6 +1013,8 @@
 
     function setLanguage(nextLanguage) {
       lang = nextLanguage;
+      try { localStorage.setItem("bss.service.language",lang); } catch {}
+      document.querySelector(".langs").setAttribute("aria-label", {ht:"Chwazi lang",en:"Choose language",fr:"Choisir la langue"}[lang]);
       lastVoiceAnswer="";voicePass=null;resetVoice();
 
       document.documentElement.lang = nextLanguage;
@@ -1031,6 +1035,7 @@
       document
         .querySelectorAll(".lang")
         .forEach((button) => {
+          button.setAttribute("aria-pressed",String(button.dataset.lang===lang));
           button.classList.toggle(
             "active",
             button.dataset.lang === nextLanguage
@@ -1174,7 +1179,9 @@
       "year"
     ).textContent = new Date().getFullYear();
 
-    setLanguage("ht");
+    let initialLanguage="ht";
+    try { initialLanguage=localStorage.getItem("bss.service.language"); } catch {}
+    setLanguage(["ht","en","fr"].includes(initialLanguage)?initialLanguage:"ht");
   </script>
 
 </body>
