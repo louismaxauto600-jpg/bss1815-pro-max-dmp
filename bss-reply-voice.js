@@ -14,23 +14,32 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
   // The existing presentation clip is visual only during a spoken AI answer.
   // Keep its soundtrack silent; the central ElevenLabs response is the only audio.
   let motion;
-  function startMotion(signal) {
-    if (!video || signal.aborted) return;
+  async function startMotion(signal, lip) {
+    if (!video || signal.aborted) {lip?.destroy();return false}
     if (!motion) {
       motion = {muted:video.muted,loop:video.loop,controls:video.controls};
       video.muted=true;
-      video.loop=true;
+      video.loop=false;
       video.controls=false;
-      if (video.readyState>0) video.currentTime=0;
     }
     const owner=motion;
-    video.dataset.bssSpeechState="speaking";
-    video.play().catch(()=>{
-      if(motion===owner && !signal.aborted) video.dataset.bssSpeechState="unavailable";
-    });
+    owner.lip?.destroy();
+    owner.lip=lip;
+    video.pause();
+    if(lip){
+      try{
+        await lip.mount();
+        if(motion!==owner||signal.aborted){lip.destroy();return false}
+        video.dataset.bssSpeechState="speaking";
+        return true;
+      }catch{lip.destroy();if(motion===owner)owner.lip=null}
+    }
+    if(motion===owner&&!signal.aborted)video.dataset.bssSpeechState="unavailable";
+    return false;
   }
   function pauseMotion() {
     if (!motion) return;
+    motion.lip?.pause();
     video.pause();
     video.dataset.bssSpeechState="waiting";
   }
@@ -38,6 +47,7 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
     if (!motion) return;
     const previous=motion;
     motion=null;
+    previous.lip?.destroy();
     video.pause();
     video.loop=previous.loop;
     video.muted=previous.muted;
@@ -149,9 +159,24 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
         }
         if(signal.aborted)return;
         const who=prefix==="cs"||el("question")?"CUSTOMER SERVICE":"PROF AVATAR";
-        note.textContent=who+({ht:" AP PALE",fr:" PARLE",en:" IS SPEAKING"}[language()]||" AP PALE");
+        const buffer=cache.get(id);
+        let lip=null, timer;
+        if(video){
+          note.textContent=msg(5);
+          try{
+            lip=await Promise.race([
+              import("/lipsync/bss-lipsync.mjs?v=1").then(m=>m.prepareLipSync(video,buffer,signal)),
+              new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Lip sync preparation timeout")),8000)})
+            ]);
+          }catch{}finally{clearTimeout(timer)}
+        }
+        if(signal.aborted){lip?.destroy();return}
+        const synced=await startMotion(signal,lip);
+        if(signal.aborted){lip?.destroy();return}
+        note.textContent=who+({ht:" AP PALE",fr:" PARLE",en:" IS SPEAKING"}[language()]||" AP PALE")+
+          (video&&!synced?({ht:" — Senkronizasyon bouch pa disponib",fr:" — Synchronisation labiale indisponible",en:" — Lip sync unavailable"}[language()]||" — Senkronizasyon bouch pa disponib"):"");
         const source=ctx.createBufferSource();
-        source.buffer=cache.get(id);
+        source.buffer=buffer;
         source.connect(ctx.destination);
         await new Promise(resolve=>{
           const finish=()=>{
@@ -161,8 +186,9 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
           };
           source.onended=finish;
           signal.addEventListener("abort",finish,{once:true});
-          startMotion(signal);
-          source.start();
+          const at=ctx.currentTime+.045;
+          if(synced)lip.setClock(ctx,at);
+          source.start(at);
         });
       }
       if(!signal.aborted) reset();
