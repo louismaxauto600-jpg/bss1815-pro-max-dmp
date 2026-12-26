@@ -112,7 +112,7 @@ footer{padding:35px 18px;background:#000;border-top:2px solid var(--orange);text
 @media(max-width:760px){.eco-hub{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.eco-hub .eco-new-img{grid-column:1/-1;width:min(100%,370px)}.eco-school img{max-width:120px}}
 @media(max-width:580px){.askBox .ai-input-row{flex-direction:column}.askBox button{width:100%}}
 </style>
-<script src="/bss-reply-voice.js?v=auto2"></script></head>
+<script src="/bss-reply-voice.js?v=motion1"></script></head>
 <body>
 <header id="home">
 <div class="main-logo"><img src="./bss1815-pro-max-dmp.jpg" alt="BSS1815 PRO-MAX DMP"></div>
@@ -495,15 +495,15 @@ let project="academy",school="General Academy";
 const lang=()=>document.documentElement.lang;
 const tr=(ht,fr,en)=>({ht,fr,en})[lang()]||ht;
 const videos=[$("aiProfAvatar"),document.querySelector("#customer-service video")];
-$("aiAvatarPlay").onclick=()=>{videos[0].muted=false;videos[0].play().catch(()=>{})};
+$("aiAvatarPlay").onclick=()=>{panels[0].reset.cancel();videos[0].muted=false;videos[0].play().catch(()=>{})};
 const panels=["ai","cs"].map((p,i)=>{
  const input=$(p+"Input"),chat=$(p+"Chat"),send=$(p+"Send");
  let answer="",ticket=null,job=null;
  const reset=window.bindBssVoice({prefix:p,language:lang,reply:()=>answer,pass:()=>ticket,video:videos[i]});
- function clear(){if(job)$(p+"stopReply").click();job?.abort();job=null;send.disabled=false;answer="";ticket=null;chat.textContent="";reset()}
+ function clear(){reset.cancel();job?.abort();job=null;send.disabled=false;answer="";ticket=null;chat.textContent="";reset()}
  function translate(){input.placeholder=tr("Ekri kesyon ou la…","Écrivez votre question ici…","Type your question here…");reset()}
- $(p+"readReply").addEventListener("click",()=>{panels[1-i].reset();videos[1-i].pause()},true);
- videos[i].addEventListener("play",()=>{panels[1-i].reset();videos[1-i].pause()});
+ $(p+"readReply").addEventListener("click",()=>{panels[1-i].reset.cancel();videos[1-i].pause()},true);
+ videos[i].addEventListener("play",()=>{if(!reset.isSpeaking()){panels[1-i].reset.cancel();videos[1-i].pause()}});
  input.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$(p+"Form").requestSubmit()}};
  $(p+"Form").onsubmit=async e=>{
  e.preventDefault();const q=input.value.trim();if(!q||job)return;

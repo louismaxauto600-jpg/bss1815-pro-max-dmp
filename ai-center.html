@@ -195,7 +195,7 @@ html.compact #aiResponse{min-height:40px;max-height:235px;overflow:auto;overflow
     id="aiProfAvatar"
     controls
     playsinline
-    preload="none"
+    preload="metadata"
     src="/Prof-Avatar-Lipsync.mp4">
   </video>
 
@@ -383,7 +383,7 @@ html.compact #aiResponse{min-height:40px;max-height:235px;overflow:auto;overflow
 
 </footer>
 
-<script src="/bss-reply-voice.js?v=auto2"></script>
+<script src="/bss-reply-voice.js?v=motion1"></script>
 <script>
 "use strict";
 
@@ -1213,6 +1213,7 @@ $("aiAvatarPlay").addEventListener("click",async()=>{
 
   try{
 
+    voiceLabels.cancel();
     await avatar.play();
 
   }catch{
@@ -1225,6 +1226,7 @@ $("aiAvatarPlay").addEventListener("click",async()=>{
 
 $("aiAvatarStop").addEventListener("click",()=>{
 
+  voiceLabels.cancel();
   avatar.pause();
 
   if(avatar.readyState>0){

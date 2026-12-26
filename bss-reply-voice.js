@@ -11,9 +11,43 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
   const msg = n => (labels[language()] || labels.ht)[n];
   const name = "BSS1815PRO-MAXDMP";
   let active, cache = new Map(), lastText;
+  // The existing presentation clip is visual only during a spoken AI answer.
+  // Keep its soundtrack silent; the central ElevenLabs response is the only audio.
+  let motion;
+  function startMotion(signal) {
+    if (!video || signal.aborted) return;
+    if (!motion) {
+      motion = {muted:video.muted,loop:video.loop,controls:video.controls};
+      video.muted=true;
+      video.loop=true;
+      video.controls=false;
+      if (video.readyState>0) video.currentTime=0;
+    }
+    const owner=motion;
+    video.dataset.bssSpeechState="speaking";
+    video.play().catch(()=>{
+      if(motion===owner && !signal.aborted) video.dataset.bssSpeechState="unavailable";
+    });
+  }
+  function pauseMotion() {
+    if (!motion) return;
+    video.pause();
+    video.dataset.bssSpeechState="waiting";
+  }
+  function endMotion() {
+    if (!motion) return;
+    const previous=motion;
+    motion=null;
+    video.pause();
+    video.loop=previous.loop;
+    video.muted=previous.muted;
+    video.controls=previous.controls;
+    delete video.dataset.bssSpeechState;
+  }
   function reset() {
     active?.abort();
     active = null;
+    endMotion();
     const text = reply().trim();
     if (lastText !== text) { cache.clear(); lastText = text; }
     play.disabled = !text;
@@ -28,10 +62,13 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
     pending=null;
     reset();
   }
+  reset.cancel=cancel;
+  reset.isSpeaking=()=>Boolean(motion);
   reset.prepare=()=>{
     currentSpeaker?.();
     currentSpeaker=cancel;
     video?.pause();
+    if(video) video.preload="auto";
     const turn=pending={};
     try {
       const ctx=turn.ctx=new (window.AudioContext||window.webkitAudioContext)();
@@ -46,18 +83,20 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
     };
   };
   stop.onclick = cancel;
-  video?.addEventListener("play",cancel);
+  video?.addEventListener("play",()=>{if(!motion) cancel()});
+  video?.addEventListener("volumechange",()=>{if(motion&&!video.muted)video.muted=true});
   window.addEventListener("pagehide",cancel);
   play.onclick=()=>{currentSpeaker?.();currentSpeaker=cancel;speak()};
   async function speak(prepared) {
     reset();
-    if(play.disabled) return;
+    if(play.disabled) {prepared?.close().catch(()=>{});return}
     active = new AbortController();
     const {signal} = active;
     play.disabled = true;
     stop.disabled = false;
     note.textContent = msg(5);
     video?.pause();
+    if(video) video.preload="auto";
     let ctx;
     try {
       ctx = prepared || new (window.AudioContext || window.webkitAudioContext)();
@@ -76,7 +115,8 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
       const login=getApps().find(app=>app.name===loginName) || initializeApp(getApp().options,loginName);
       const sessions=[getAuth(login),getAuth()];
       await Promise.all(sessions.map(session=>session.authStateReady()));
-      const auth=sessions.find(session=>session.currentUser) || sessions[0];
+      if(signal.aborted)return;
+      const auth=sessions.find(session=>session.currentUser?.emailVerified) || sessions[0];
       if(!auth.currentUser || !auth.currentUser.emailVerified) throw 2;
       const chunks = lastText.replace(/[*#_`]+/g,"").match(/[\s\S]{1,340}(?:\s|$)|[\s\S]{1,340}/gu) || [];
       if(!chunks.length) throw 3;
@@ -87,6 +127,7 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
         const id = auth.currentUser.uid+"|"+text;
         if(!cache.has(id)){
           const token = await auth.currentUser.getIdToken();
+          if(signal.aborted)return;
           const r = await fetch("/api/reply-voice",{
             method:"POST", signal, redirect:"error", cache:"no-store",
             headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
@@ -106,14 +147,21 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
           for(let i=0;i<samples.length;i++) samples[i]=view.getInt16(i*2,true)/32768;
           cache.set(id,buffer);
         }
+        if(signal.aborted)return;
         const who=prefix==="cs"||el("question")?"CUSTOMER SERVICE":"PROF AVATAR";
         note.textContent=who+({ht:" AP PALE",fr:" PARLE",en:" IS SPEAKING"}[language()]||" AP PALE");
         const source=ctx.createBufferSource();
         source.buffer=cache.get(id);
         source.connect(ctx.destination);
         await new Promise(resolve=>{
-          source.onended=resolve;
-          signal.addEventListener("abort",resolve,{once:true});
+          const finish=()=>{
+            signal.removeEventListener("abort",finish);
+            if(!signal.aborted) pauseMotion();
+            resolve();
+          };
+          source.onended=finish;
+          signal.addEventListener("abort",finish,{once:true});
+          startMotion(signal);
           source.start();
         });
       }

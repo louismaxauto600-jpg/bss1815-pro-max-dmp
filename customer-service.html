@@ -817,7 +817,7 @@
     </div>
   </footer>
 
-  <script src="/bss-reply-voice.js?v=auto2"></script>
+  <script src="/bss-reply-voice.js?v=motion1"></script>
   <script>
     const video = document.getElementById("avatarVideo");
     const playBtn = document.getElementById("playBtn");
@@ -1017,7 +1017,7 @@
     };
 
     let lastVoiceAnswer="",voicePass=null;
-    const resetVoice=typeof window.bindBssVoice==="function" ? window.bindBssVoice({language:()=>lang,reply:()=>lastVoiceAnswer,pass:()=>voicePass,video}) : Object.assign(()=>{}, {prepare:()=>()=>{}});
+    const resetVoice=typeof window.bindBssVoice==="function" ? window.bindBssVoice({language:()=>lang,reply:()=>lastVoiceAnswer,pass:()=>voicePass,video}) : Object.assign(()=>{}, {prepare:()=>()=>{},cancel:()=>{},isSpeaking:()=>false});
 
     function addMessage(text, type) {
       const message = document.createElement("div");
@@ -1105,6 +1105,8 @@
       });
 
     playBtn.addEventListener("click", async () => {
+      if(resetVoice.isSpeaking()){resetVoice.cancel();playBtn.textContent=copy[lang].play;return}
+      resetVoice.cancel();
       if (video.paused) {
         try {
           await video.play();
@@ -1126,6 +1128,7 @@
     });
 
     soundBtn.addEventListener("click", () => {
+      if(resetVoice.isSpeaking())return;
       video.muted = !video.muted;
 
       soundBtn.textContent = video.muted
