@@ -127,10 +127,10 @@ export async function prepareLipSync(video,buffer,signal){
   if(signal?.aborted)throw Error("Aborted");
   const {width,height,columns,count,fps}=data.sheet;
   if(count!==data.frames.length||sheet.width!==columns*width||sheet.height<Math.ceil(count/columns)*height)throw Error("Invalid original footage sheet");
-  let canvas,parent,previousPosition,positionChanged=false,resizeObserver,raf=0,clock=null,startedAt=0,active=false,disposed=false;
+  let canvas,parent,previousPosition,positionChanged=false,resizeObserver,raf=0,watchdog=0,clock=null,startedAt=0,active=false,disposed=false;
   const patch=document.createElement("canvas");patch.width=pics.closed.width;patch.height=pics.closed.height;
   const patchCtx=patch.getContext("2d");
-  let ctx;
+  let ctx,lastRaf=0,lastDrawKey="";
   function layout(){
     if(!canvas||!parent)return;
     const p=parent.getBoundingClientRect(),v=video.getBoundingClientRect();
@@ -145,7 +145,11 @@ export async function prepareLipSync(video,buffer,signal){
     const offset=Math.floor(Math.max(0,time)*fps)%cycle;
     const n=offset<count?offset:cycle-offset;
     const frame=data.frames[n];if(!frame)return;
-    const [shape,secondary,blend]=pose;
+    const [shape,secondary,rawBlend]=pose;
+    const blend=shape===secondary?0:Math.round(rawBlend*64)/64;
+    const key=n+"|"+shape+"|"+secondary+"|"+blend;
+    if(key===lastDrawKey)return;
+    lastDrawKey=key;
     const [x,y,s,a]=frame,[bx,by,bw,bh]=data.bounds;
     const cosa=Math.cos(a),sina=Math.sin(a);
     ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(sheet,(n%columns)*width,Math.floor(n/columns)*height,width,height,0,0,width,height);
@@ -161,15 +165,20 @@ export async function prepareLipSync(video,buffer,signal){
     canvas.dataset.viseme=shape;
     canvas.dataset.frame=String(n);
   }
-  function tick(){
+  function renderAtAudioClock(){
     if(disposed||!active||signal?.aborted)return;
     const t=audibleElapsed(clock,startedAt);
     const pose=voice.poses[Math.floor(t/voice.step)]||["closed","closed",0];
     draw(pose,t);
+  }
+  function tick(){
+    if(disposed||!active||signal?.aborted)return;
+    lastRaf=performance.now();
+    renderAtAudioClock();
     raf=requestAnimationFrame(tick);
   }
   function pause(){
-    active=false;cancelAnimationFrame(raf);
+    active=false;cancelAnimationFrame(raf);clearInterval(watchdog);watchdog=0;
     if(canvas)draw(["closed","closed",0],audibleElapsed(clock,startedAt));
   }
   function destroy(){
@@ -195,6 +204,14 @@ export async function prepareLipSync(video,buffer,signal){
     draw(["closed","closed",0],0);
     if(signal?.aborted)throw Error("Aborted");
     active=true;tick();
+    // A visible browser can throttle requestAnimationFrame when its compositor
+    // is busy. While speech is playing, keep the mouth on the audio clock
+    // with a bounded 30 Hz backup. Do not animate hidden documents or run
+    // additional rendering when the normal animation loop is healthy.
+    watchdog=setInterval(()=>{
+      if(disposed||!active||signal?.aborted||!clock||clock.state!=="running"||document.visibilityState!=="visible")return;
+      if(performance.now()-lastRaf>75)renderAtAudioClock();
+    },33);
   }
   function setClock(audioContext,at){clock=audioContext;startedAt=at}
   return {mount,setClock,pause,destroy,eventCount:voice.events,voice};
