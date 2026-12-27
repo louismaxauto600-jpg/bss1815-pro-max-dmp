@@ -6,10 +6,11 @@
 import {HeadAudio} from "./headaudio.min.mjs";
 const root = new URL(".",import.meta.url);
 const url = name=>new URL(name,root).href;
-const shapeFor = ["open","wide","wide","round","round","closed","wide","mid","mid","mid","mid","closed","mid","round","closed"];
+// 15 model visemes mapped to nine observed mouth poses from each original clip.
+const shapeFor = ["open","mid","wide","openRound","pucker","closed","teeth","teeth","narrow","teeth","mid","narrow","narrow","round","closed"];
 let atlasPromise;
 async function loadAtlas(){
-  if(!atlasPromise) atlasPromise=fetch(url("avatars.json"),{credentials:"same-origin"})
+  if(!atlasPromise) atlasPromise=fetch(url("avatars-v2.json"),{credentials:"same-origin"})
     .then(r=>{if(!r.ok)throw Error("Avatar atlas missing");return r.json()})
     .catch(e=>{atlasPromise=null;throw e});
   return atlasPromise;
@@ -42,34 +43,91 @@ export async function analyzeSpeech(buffer,signal){
   if(signal?.aborted)throw Error("Aborted");
   events.sort((a,b)=>a[0]-b[0]);
   const samples=buffer.getChannelData(0),rate=buffer.sampleRate,step=1/60;
-  const frames=[];let j=-1;
-  for(let t=0;t<buffer.duration;t+=step){
-    while(j+1<events.length&&events[j+1][0]<=t+.025)j++;
-    const start=Math.max(0,Math.floor((t-.012)*rate)),end=Math.min(samples.length,Math.max(start+1,Math.floor((t+.028)*rate)));
+  // The worklet timestamps the center of the analysis window. Smooth in that
+  // timeline instead of imposing a second delayed, stateful crossfade.
+  const rmsAt=t=>{
+    const start=Math.max(0,Math.floor((t-.012)*rate)),end=Math.min(samples.length,Math.max(start+1,Math.floor((t+.012)*rate)));
     let sq=0;for(let i=start;i<end;i++)sq+=samples[i]*samples[i];
-    const rms=Math.sqrt(sq/Math.max(1,end-start));
-    let shape="closed";
-    if(rms>.007&&j>=0&&t-events[j][0]<.13)shape=shapeFor[events[j][1]];
-    frames.push(shape);
+    return Math.sqrt(sq/Math.max(1,end-start));
+  };
+  const energies=[];
+  for(let t=0;t<buffer.duration;t+=step)energies.push(rmsAt(t));
+  const sorted=energies.slice().sort((a,b)=>a-b);
+  const peak=sorted[Math.floor((sorted.length-1)*.95)]||0;
+  const floor=Math.max(.0015,Math.min(.008,peak*.035));
+  const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+  const frames=[],poses=[];
+  let left=0;
+  for(let n=0;n<energies.length;n++){
+    const t=n*step;
+    while(left<events.length&&events[left][0]<t-.055)left++;
+    const score=new Map();
+    let total=0;
+    for(let j=left;j<events.length&&events[j][0]<=t+.055;j++){
+      const [time,viseme]=events[j],dist=Math.abs(time-t);
+      const weight=Math.exp(-0.5*(dist/.021)**2);
+      const shape=shapeFor[viseme];
+      score.set(shape,(score.get(shape)||0)+weight);
+      total+=weight;
+    }
+    // Quiet consonants can still move; a true pause must close the lips.
+    const gate=smooth((energies[n]-floor)/(floor*1.8));
+    if(!total||gate<=.001){
+      frames.push("closed");poses.push(["closed","closed",0]);continue;
+    }
+    for(const [shape,value] of score)score.set(shape,value/total*gate);
+    score.set("closed",(score.get("closed")||0)+1-gate);
+    const ranks=[...score.entries()].sort((a,b)=>b[1]-a[1]);
+    const [primary,p]=ranks[0], [secondary,q]=ranks[1]||[primary,0];
+    // Top two source-mouth images, sampled once on the audio time axis.
+    frames.push(primary);poses.push([primary,secondary,q/(p+q||1)]);
   }
-  // Do not call amplitude-only movement lip sync if the classifier returned nothing.
   if(!events.length && samples.some(x=>Math.abs(x)>.025))throw Error("Speech viseme analysis empty");
-  return {step,frames,events:events.length};
+  return {step,frames,poses,events:events.length};
+}
+// Align mouth frames with the actual audio output clock where supported,
+// compensating device-specific speaker/Bluetooth latency when available.
+export function audibleElapsed(context,at,now=performance.now()){
+  if(!context)return 0;
+  const rendered=context.currentTime;
+  let heard=rendered;
+  try{
+    const stamp=context.getOutputTimestamp?.();
+    if(stamp&&stamp.performanceTime>0&&Number.isFinite(stamp.contextTime)){
+      const estimate=stamp.contextTime+(now-stamp.performanceTime)/1000;
+      if(Number.isFinite(estimate)&&estimate<=rendered+.035&&estimate>=rendered-1)heard=estimate;
+      else heard=rendered-Math.min(.25,Math.max(0,context.outputLatency||context.baseLatency||0));
+    }else heard=rendered-Math.min(.25,Math.max(0,context.outputLatency||context.baseLatency||0));
+  }catch{heard=rendered}
+  return Math.max(0,heard-at);
+}
+let assetKey,assetPromise;
+async function loadAvatar(key){
+  if(assetKey!==key||!assetPromise){
+    assetKey=key;
+    const pending=(async()=>{
+      const all=await loadAtlas(),data=all[key];
+      if(!data?.frames?.length)throw Error("Missing avatar landmarks");
+      const [pairs,sheet]=await Promise.all([
+        Promise.all(Object.entries(data.patches).map(async ([k,v])=>[k,await image(v)])),
+        image(url(data.sheet.path))
+      ]);
+      return {data,pics:Object.fromEntries(pairs),sheet};
+    })();
+    assetPromise=pending;
+    pending.catch(()=>{if(assetPromise===pending){assetPromise=null;assetKey=null}});
+  }
+  return assetPromise;
 }
 export async function prepareLipSync(video,buffer,signal){
   const src=video.currentSrc||video.getAttribute("src")||video.querySelector("source")?.getAttribute("src")||"";
   const key=src.includes("Customer-Service-Lipsync")?"Customer-Service":src.includes("Prof-Avatar-Lipsync")?"Prof-Avatar":null;
   if(!key)throw Error("Original avatar not recognized");
-  const [all,voice]=await Promise.all([loadAtlas(),analyzeSpeech(buffer,signal)]);
-  const data=all[key];if(!data?.frames?.length)throw Error("Missing avatar landmarks");
-  const pics=Object.fromEntries(await Promise.all(Object.entries(data.patches).map(async ([k,v])=>[k,await image(v)])));
-  if(signal?.aborted)throw Error("Aborted");
-  const sheet=await image(url(data.sheet.path));
+  const [{data,pics,sheet},voice]=await Promise.all([loadAvatar(key),analyzeSpeech(buffer,signal)]);
   if(signal?.aborted)throw Error("Aborted");
   const {width,height,columns,count,fps}=data.sheet;
   if(count!==data.frames.length||sheet.width!==columns*width||sheet.height<Math.ceil(count/columns)*height)throw Error("Invalid original footage sheet");
   let canvas,parent,previousPosition,positionChanged=false,resizeObserver,raf=0,clock=null,startedAt=0,active=false,disposed=false;
-  let lastShape="closed",oldShape="closed",blendStart=0,lastShapeAt=-1;
   const patch=document.createElement("canvas");patch.width=pics.closed.width;patch.height=pics.closed.height;
   const patchCtx=patch.getContext("2d");
   let ctx;
@@ -81,38 +139,38 @@ export async function prepareLipSync(video,buffer,signal){
     canvas.style.width=video.clientWidth+"px";canvas.style.height=video.clientHeight+"px";
     canvas.style.borderRadius=getComputedStyle(video).borderRadius;
   }
-  function draw(shape,time){
+  function draw(pose,time){
     if(!canvas||disposed)return;
     const cycle=Math.max(1,2*(count-1));
     const offset=Math.floor(Math.max(0,time)*fps)%cycle;
     const n=offset<count?offset:cycle-offset;
     const frame=data.frames[n];if(!frame)return;
-    if(shape!==lastShape){oldShape=lastShape;lastShape=shape;blendStart=time;lastShapeAt=time;}
-    const blend=Math.max(0,Math.min(1,(time-blendStart)/.045));
+    const [shape,secondary,blend]=pose;
     const [x,y,s,a]=frame,[bx,by,bw,bh]=data.bounds;
     const cosa=Math.cos(a),sina=Math.sin(a);
     ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(sheet,(n%columns)*width,Math.floor(n/columns)*height,width,height,0,0,width,height);
     patchCtx.clearRect(0,0,patch.width,patch.height);
     patchCtx.globalCompositeOperation="source-over";patchCtx.globalAlpha=1-blend;
-    patchCtx.drawImage(pics[oldShape],0,0);
+    patchCtx.drawImage(pics[shape],0,0);
     patchCtx.globalCompositeOperation="lighter";patchCtx.globalAlpha=blend;
-    patchCtx.drawImage(pics[lastShape],0,0);
+    patchCtx.drawImage(pics[secondary],0,0);
     patchCtx.globalAlpha=1;patchCtx.globalCompositeOperation="source-over";
     ctx.setTransform(s*cosa,s*sina,-s*sina,s*cosa,x,y);
     ctx.drawImage(patch,bx,by,bw,bh);
     ctx.setTransform(1,0,0,1,0,0);
     canvas.dataset.viseme=shape;
+    canvas.dataset.frame=String(n);
   }
   function tick(){
     if(disposed||!active||signal?.aborted)return;
-    const t=clock?Math.max(0,clock.currentTime-startedAt):0;
-    const shape=voice.frames[Math.floor(t/voice.step)]||"closed";
-    draw(shape,t);
+    const t=audibleElapsed(clock,startedAt);
+    const pose=voice.poses[Math.floor(t/voice.step)]||["closed","closed",0];
+    draw(pose,t);
     raf=requestAnimationFrame(tick);
   }
   function pause(){
     active=false;cancelAnimationFrame(raf);
-    if(canvas){lastShape=oldShape="closed";draw("closed",clock?Math.max(0,clock.currentTime-startedAt):0);}
+    if(canvas)draw(["closed","closed",0],audibleElapsed(clock,startedAt));
   }
   function destroy(){
     if(disposed)return;pause();disposed=true;
@@ -134,7 +192,7 @@ export async function prepareLipSync(video,buffer,signal){
     parent.appendChild(canvas);ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas unavailable");
     layout();if(window.ResizeObserver){resizeObserver=new ResizeObserver(layout);resizeObserver.observe(video)}
     window.addEventListener("resize",layout);
-    draw("closed",0);
+    draw(["closed","closed",0],0);
     if(signal?.aborted)throw Error("Aborted");
     active=true;tick();
   }
