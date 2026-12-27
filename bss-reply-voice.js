@@ -141,7 +141,7 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
           const r = await fetch("/api/reply-voice",{
             method:"POST", signal, redirect:"error", cache:"no-store",
             headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
-            body:JSON.stringify({text,expires:ticket.expires,signature:ticket.signatures[index]})
+            body:JSON.stringify({text,expires:ticket.expires,signature:ticket.signatures[index],timing:true})
           });
           if(r.status===401 || r.status===403) throw 2;
           if(r.status===429) throw 4;
@@ -155,17 +155,17 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
           const buffer=ctx.createBuffer(1,bytes.length/2,24000);
           const samples=buffer.getChannelData(0);
           for(let i=0;i<samples.length;i++) samples[i]=view.getInt16(i*2,true)/32768;
-          cache.set(id,buffer);
+          cache.set(id,{buffer,alignment:audio.alignment||null});
         }
         if(signal.aborted)return;
         const who=prefix==="cs"||el("question")?"CUSTOMER SERVICE":"PROF AVATAR";
-        const buffer=cache.get(id);
+        const {buffer,alignment}=cache.get(id);
         let lip=null, timer;
         if(video){
           note.textContent=msg(5);
           try{
             lip=await Promise.race([
-              import("/lipsync/bss-lipsync.mjs?v=3").then(m=>m.prepareLipSync(video,buffer,signal)),
+              import("/lipsync/bss-lipsync.mjs?v=4").then(m=>m.prepareLipSync(video,buffer,signal,{alignment,language:language()})),
               new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Lip sync preparation timeout")),8000)})
             ]);
           }catch{}finally{clearTimeout(timer)}

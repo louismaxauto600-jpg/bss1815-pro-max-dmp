@@ -33,7 +33,7 @@ export default async function handle(request){
     if(!await member(request.headers.get("authorization"))) return error(401);
     const data=await request.json().catch(()=>null);
     if(typeof data?.text!=="string" || data.text.length>700 || !central.validReply(data))return error(400);
-    const result=await central.renderReply({text:data.text},headers);
+    const result=await central.renderReply({text:data.text,timing:data.timing===true},headers);
     return new Response(result.body,{status:result.statusCode,headers});
   }catch{return error(503)}
 }

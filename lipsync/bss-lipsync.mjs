@@ -4,6 +4,7 @@
 // HeadAudio source: https://github.com/met4citizen/HeadAudio at fda35c9b21197001787ddebdc877e0cd05ffc52e.
 // The English-trained model is approximate for Haitian Creole/French.
 import {HeadAudio} from "./headaudio.min.mjs";
+import {stableSchedule,timelineFromText} from "./bss-visemes.mjs?v=1";
 const root = new URL(".",import.meta.url);
 const url = name=>new URL(name,root).href;
 // 15 model visemes mapped to nine observed mouth poses from each original clip.
@@ -83,7 +84,8 @@ export async function analyzeSpeech(buffer,signal){
     frames.push(primary);poses.push([primary,secondary,q/(p+q||1)]);
   }
   if(!events.length && samples.some(x=>Math.abs(x)>.025))throw Error("Speech viseme analysis empty");
-  return {step,frames,poses,events:events.length};
+  const stabilized=stableSchedule(frames,energies.map(e=>e<=floor),3);
+  return {...stabilized,events:events.length,mode:"audio-stabilized"};
 }
 // Align mouth frames with the actual audio output clock where supported,
 // compensating device-specific speaker/Bluetooth latency when available.
@@ -119,11 +121,21 @@ async function loadAvatar(key){
   }
   return assetPromise;
 }
-export async function prepareLipSync(video,buffer,signal){
+export async function prepareLipSync(video,buffer,signal,{alignment=null,language="ht"}={}){
+  const buildVoice=async()=>{
+    // Haitian Creole spelling is relatively phonetic. Use provider timing as
+    // the primary plan and reserve the acoustic model for missing metadata.
+    if(language==="ht"){
+      const timed=timelineFromText(alignment,buffer,language);
+      if(timed)return timed;
+    }
+    const acoustic=await analyzeSpeech(buffer,signal);
+    return timelineFromText(alignment,buffer,language,acoustic)||acoustic;
+  };
   const src=video.currentSrc||video.getAttribute("src")||video.querySelector("source")?.getAttribute("src")||"";
   const key=src.includes("Customer-Service-Lipsync")?"Customer-Service":src.includes("Prof-Avatar-Lipsync")?"Prof-Avatar":null;
   if(!key)throw Error("Original avatar not recognized");
-  const [{data,pics,sheet},voice]=await Promise.all([loadAvatar(key),analyzeSpeech(buffer,signal)]);
+  const [{data,pics,sheet},voice]=await Promise.all([loadAvatar(key),buildVoice()]);
   if(signal?.aborted)throw Error("Aborted");
   const {width,height,columns,count,fps}=data.sheet;
   if(count!==data.frames.length||sheet.width!==columns*width||sheet.height<Math.ceil(count/columns)*height)throw Error("Invalid original footage sheet");
@@ -162,7 +174,7 @@ export async function prepareLipSync(video,buffer,signal){
     ctx.setTransform(s*cosa,s*sina,-s*sina,s*cosa,x,y);
     ctx.drawImage(patch,bx,by,bw,bh);
     ctx.setTransform(1,0,0,1,0,0);
-    canvas.dataset.viseme=shape;
+    canvas.dataset.viseme=blend>=.5?secondary:shape;
     canvas.dataset.frame=String(n);
   }
   function renderAtAudioClock(){
@@ -197,6 +209,7 @@ export async function prepareLipSync(video,buffer,signal){
     canvas.width=width;canvas.height=height;
     if(!canvas.width||!canvas.height)throw Error("Avatar dimensions unavailable");
     canvas.setAttribute("aria-hidden","true");
+    canvas.dataset.syncMode=voice.mode;
     Object.assign(canvas.style,{position:"absolute",pointerEvents:"none",zIndex:"1",objectFit:getComputedStyle(video).objectFit,background:"#000"});
     parent.appendChild(canvas);ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas unavailable");
     layout();if(window.ResizeObserver){resizeObserver=new ResizeObserver(layout);resizeObserver.observe(video)}

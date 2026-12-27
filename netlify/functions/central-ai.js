@@ -157,7 +157,22 @@ async function timed(url, options, ms, read) {
 
 /* MAXIMAX VOICE — ELEVENLABS */
 
-async function speak(data, h) {
+// Keep the existing PCM contract. Ask the same voice provider for timing only
+// on authenticated reply requests that explicitly opt in.
+function cleanAlignment(value,duration) {
+  const c=value?.characters,s=value?.character_start_times_seconds,e=value?.character_end_times_seconds;
+  if(!Array.isArray(c)||!Array.isArray(s)||!Array.isArray(e)||!c.length||c.length>3000||
+    c.length!==s.length||s.length!==e.length)return null;
+  let previous=-.001;
+  for(let i=0;i<c.length;i++){
+    if(typeof c[i]!=="string"||c[i].length>8||!Number.isFinite(s[i])||!Number.isFinite(e[i])||
+      s[i]<-.001||s[i]<previous-.015||e[i]<s[i]-.001||e[i]>duration+.25)return null;
+    previous=s[i];
+  }
+  return {characters:c,character_start_times_seconds:s,character_end_times_seconds:e};
+}
+
+async function speak(data, h, withTiming=false) {
 
   if (
     process.env.PROF_AVATAR_VOICE_ENABLED !== "true"
@@ -204,80 +219,36 @@ async function speak(data, h) {
 
   }
 
-  return timed(
-
-    "https://api.elevenlabs.io/v1/text-to-speech/" +
-    encodeURIComponent(voice) +
-    "?output_format=pcm_24000",
-
-    {
-      method: "POST",
-
-      headers: {
-        "xi-api-key": key,
-        "Content-Type": "application/json"
-      },
-
-      body: JSON.stringify({
-        text: data.text.trim(),
-        model_id: model
-      })
-    },
-
-    20000,
-
-    async r => {
-
-      if (!r.ok) {
-
-        return fail(
-          r.status === 429 ? 429 : 502,
-          "VOICE_PROVIDER_ERROR",
-          "Voice provider failed.",
-          h
-        );
-
-      }
-
-      const audio = Buffer.from(
-        await r.arrayBuffer()
-      );
-
-      if (
-        !audio.length ||
-        audio.length % 2 ||
-        audio.length > 2000000
-      ) {
-
-        return fail(
-          502,
-          "INVALID_VOICE_AUDIO",
-          "Invalid or oversized audio.",
-          h
-        );
-
-      }
-
-      return json(200, {
-
-        success: true,
-        platform: PLATFORM,
-        version: VERSION,
-        action: "speak",
-
-        audio: {
-          encoding: "base64",
-          format: "pcm_s16le",
-          sampleRate: 24000,
-          channels: 1,
-          data: audio.toString("base64")
-        }
-
-      }, h);
-
+  const endpoint="https://api.elevenlabs.io/v1/text-to-speech/"+encodeURIComponent(voice);
+  const options={
+    method:"POST",
+    headers:{"xi-api-key":key,"Content-Type":"application/json"},
+    body:JSON.stringify({text:data.text.trim(),model_id:model})
+  };
+  const request=timedMode=>timed(endpoint+(timedMode?"/with-timestamps":"")+"?output_format=pcm_24000",options,20000,async r=>{
+    if(!r.ok){
+      // Only a definitively rejected request may retry the previously working
+      // audio-only endpoint. No duplicate synthesis on timeouts or 5xx/429.
+      if(timedMode&&[400,401,403,404,405,422].includes(r.status))return {rejected:true};
+      return fail(r.status===429?429:502,"VOICE_PROVIDER_ERROR","Voice provider failed.",h);
     }
-
-  );
+    let audio,alignment=null;
+    if(timedMode){
+      const result=await r.json();
+      const encoded=result?.audio_base64;
+      if(typeof encoded!=="string"||encoded.length>2666668||!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded))
+        return fail(502,"INVALID_VOICE_AUDIO","Invalid or oversized audio.",h);
+      audio=Buffer.from(encoded,"base64");
+      alignment=cleanAlignment(result.normalized_alignment,audio.length/48000)||cleanAlignment(result.alignment,audio.length/48000);
+    }else audio=Buffer.from(await r.arrayBuffer());
+    if(!audio.length||audio.length%2||audio.length>2000000)
+      return fail(502,"INVALID_VOICE_AUDIO","Invalid or oversized audio.",h);
+    return json(200,{success:true,platform:PLATFORM,version:VERSION,action:"speak",
+      audio:{encoding:"base64",format:"pcm_s16le",sampleRate:24000,channels:1,data:audio.toString("base64"),...(alignment?{alignment}:{})}
+    },h);
+  });
+  const result=await request(withTiming);
+  return result?.rejected?request(false):result;
 
 }
 
@@ -300,7 +271,7 @@ exports.validReply=({text,expires,signature})=>{
   const given=Buffer.from(signature);
   return given.length===43 && timingSafeEqual(given,Buffer.from(proof(text,expires)));
 };
-exports.renderReply=speak;
+exports.renderReply=(data,h)=>speak(data,h,data.timing===true);
 
 async function ask(data, h) {
 
@@ -773,3 +744,4 @@ exports.handler = async function(event) {
    BSS1815 PRO-MAX DMP
    DEVAN DEVAN NÈT
    ========================================================= */
+
