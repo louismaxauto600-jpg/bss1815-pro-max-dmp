@@ -1,6 +1,19 @@
 // BSS1815 — stable mouth poses guided by the actual TTS character timeline.
 // This is a conservative grapheme-to-mouth approximation, not a phoneme model.
 export const FRAME_STEP=1/60;
+// Low energy for a few audio frames is common inside speech. Treat only
+// sustained gaps and actual signal edges as silence; closures for /m,b,p/
+// are scheduled separately by the original character alignment.
+export function sustainedSilence(energy,floor,minimum=6){
+  const silent=energy.map(e=>e<=floor),paused=new Array(energy.length).fill(false);
+  for(let i=0;i<silent.length;){
+    if(!silent[i]){i++;continue}
+    let j=i+1;while(j<silent.length&&silent[j])j++;
+    if(j-i>=minimum||i===0||j===silent.length)paused.fill(true,i,j);
+    i=j;
+  }
+  return paused;
+}
 const vowels=new Set(["open","wide","mid","openRound","pucker","round"]);
 const single={
   a:"open","à":"open","â":"open",e:"mid","é":"mid","è":"wide","ê":"mid","ë":"mid",
@@ -46,10 +59,14 @@ export function stableSchedule(labels,locked=[],minimum=3){
   // Limit each transition to half of either neighboring hold.
   for(let i=1;i<rr.length;i++){
     const a=rr[i-1],b=rr[i],n=b.start;
-    const from=n-Math.min(2,Math.max(1,Math.floor((a.end-a.start)/2))),to=n+Math.min(2,Math.max(0,Math.floor((b.end-b.start-1)/2)));
+    const aSealed=a.shape==="closed"&&locked.slice(a.start,a.end).some(Boolean);
+    const bSealed=b.shape==="closed"&&locked.slice(b.start,b.end).some(Boolean);
+    const from=aSealed?n:n-Math.min(4,Math.max(1,Math.floor((a.end-a.start)/2)));
+    const to=bSealed?n-1:n+Math.min(3,Math.max(0,Math.floor((b.end-b.start-1)/2)));
+    if(to<from)continue;
     for(let j=from;j<=to;j++){
       if(locked[j]&&frames[j]==="closed"){poses[j]=["closed","closed",0];continue}
-      const mix=smooth((j-from+.5)/(to-from+1));
+      const mix=smooth((j-from+1)/(to-from+2));
       poses[j]=[a.shape,b.shape,mix];
     }
   }
@@ -109,6 +126,7 @@ export function timelineFromText(alignment,buffer,language="ht",acoustic=null){
   const energy=[];for(let n=0;n<count;n++)energy.push(windowRms(n*FRAME_STEP));
   const sorted=[...energy].sort((a,b)=>a-b);
   const floor=Math.max(.0012,Math.min(.0045,(sorted[Math.floor((count-1)*.95)]||0)*.02));
+  const paused=sustainedSilence(energy,floor,6);
   let idx=0;
   for(let n=0;n<count;n++){
     const t=n*FRAME_STEP;
@@ -118,15 +136,16 @@ export function timelineFromText(alignment,buffer,language="ht",acoustic=null){
     const next=units[idx+1];
     if(next?.bilabial&&t>=next.start-.018&&t<next.end)u=next;
     if(u.start-t>.025||t-u.end>.028)u=null;
-    const heard=energy[n]>floor;
+    const heard=!paused[n];
     let shape="closed",lock=false;
     if(u?.bilabial){shape="closed";lock=true}
     else if(!heard){shape="closed";lock=true}
     else if(u){
       shape=(u.strong||!acoustic)?u.shape:(acoustic.frames[n]||u.shape);
-    }else if(acoustic){shape=acoustic.frames[n]||"closed"}
+    }else if(acoustic){shape=acoustic.frames[n]||labels[n-1]||"closed"}
+    else if(n&&heard){shape=labels[n-1]}
     labels.push(shapeSafe(shape)?shape:"closed");locked.push(lock);
   }
-  const result=stableSchedule(labels,locked,language==="ht"?2:3);
+  const result=stableSchedule(labels,locked,4);
   return {...result,events:units.length,mode:"text-timed"};
 }

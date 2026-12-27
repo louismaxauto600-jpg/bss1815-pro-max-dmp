@@ -4,14 +4,14 @@
 // HeadAudio source: https://github.com/met4citizen/HeadAudio at fda35c9b21197001787ddebdc877e0cd05ffc52e.
 // The English-trained model is approximate for Haitian Creole/French.
 import {HeadAudio} from "./headaudio.min.mjs";
-import {stableSchedule,timelineFromText} from "./bss-visemes.mjs?v=5";
+import {stableSchedule,timelineFromText,sustainedSilence} from "./bss-visemes.mjs?v=7";
 const root = new URL(".",import.meta.url);
 const url = name=>new URL(name,root).href;
 // 15 model visemes mapped to nine observed mouth poses from each original clip.
 const shapeFor = ["open","mid","wide","openRound","pucker","closed","teeth","teeth","narrow","teeth","mid","narrow","narrow","round","closed"];
 let atlasPromise;
 async function loadAtlas(){
-  if(!atlasPromise) atlasPromise=fetch(url("avatars-v5.json"),{credentials:"same-origin"})
+  if(!atlasPromise) atlasPromise=fetch(url("avatars-v7.json"),{credentials:"same-origin"})
     .then(r=>{if(!r.ok)throw Error("Avatar atlas missing");return r.json()})
     .catch(e=>{atlasPromise=null;throw e});
   return atlasPromise;
@@ -58,6 +58,7 @@ export async function analyzeSpeech(buffer,signal){
   const floor=Math.max(.0015,Math.min(.008,peak*.035));
   const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
   const frames=[],poses=[];
+  const paused=sustainedSilence(energies,floor,6);
   let left=0;
   for(let n=0;n<energies.length;n++){
     const t=n*step;
@@ -72,9 +73,10 @@ export async function analyzeSpeech(buffer,signal){
       total+=weight;
     }
     // Quiet consonants can still move; a true pause must close the lips.
-    const gate=smooth((energies[n]-floor)/(floor*1.8));
+    const gate=paused[n]?0:Math.max(.88,smooth((energies[n]-floor)/(floor*1.8)));
     if(!total||gate<=.001){
-      frames.push("closed");poses.push(["closed","closed",0]);continue;
+      const hold=paused[n]?"closed":frames[n-1]||"closed";
+      frames.push(hold);poses.push([hold,hold,0]);continue;
     }
     for(const [shape,value] of score)score.set(shape,value/total*gate);
     score.set("closed",(score.get("closed")||0)+1-gate);
@@ -84,7 +86,7 @@ export async function analyzeSpeech(buffer,signal){
     frames.push(primary);poses.push([primary,secondary,q/(p+q||1)]);
   }
   if(!events.length && samples.some(x=>Math.abs(x)>.025))throw Error("Speech viseme analysis empty");
-  const stabilized=stableSchedule(frames,energies.map(e=>e<=floor),3);
+  const stabilized=stableSchedule(frames,paused,4);
   return {...stabilized,events:events.length,mode:"audio-stabilized"};
 }
 // Align mouth frames with the actual audio output clock where supported,
@@ -135,7 +137,7 @@ export async function prepareLipSync(video,buffer,signal,{alignment=null,languag
   const [{data,morph,sheet},voice]=await Promise.all([loadAvatar(key),buildVoice()]);
   if(signal?.aborted)throw Error("Aborted");
   const {width,height,columns,count,fps}=data.sheet;
-  if(count!==data.frames.length||sheet.width!==columns*width||sheet.height<Math.ceil(count/columns)*height)throw Error("Invalid original footage sheet");
+  if(data.frames.length!==1||!Number.isInteger(data.neutral)||data.neutral<0||data.neutral>=count||sheet.width!==columns*width||sheet.height<Math.ceil(count/columns)*height)throw Error("Invalid original footage sheet");
   let canvas,parent,previousPosition,positionChanged=false,resizeObserver,raf=0,watchdog=0,clock=null,startedAt=0,active=false,disposed=false;
   const atlas=data.morph;
   if(morph.width!==atlas.columns*atlas.width||morph.height!==Math.ceil(atlas.count/atlas.columns)*atlas.height)throw Error("Invalid morph atlas");
@@ -160,10 +162,10 @@ export async function prepareLipSync(video,buffer,signal,{alignment=null,languag
   }
   function draw(pose,time){
     if(!canvas||disposed)return;
-    const cycle=Math.max(1,2*(count-1));
-    const offset=Math.floor(Math.max(0,time)*fps)%cycle;
-    const n=offset<count?offset:cycle-offset;
-    const frame=data.frames[n];if(!frame)return;
+    // The original neutral head holds still while the entire lower face
+    // articulates the reply. Never play the unrelated old jaw movement.
+    const n=data.neutral;
+    const frame=data.frames[0];if(!frame)return;
     const [shape,secondary,rawBlend]=pose;
     const blend=shape===secondary?0:rawBlend;
     const cell=morphIndex(shape,secondary,blend);
@@ -215,7 +217,7 @@ export async function prepareLipSync(video,buffer,signal,{alignment=null,languag
     if(!canvas.width||!canvas.height)throw Error("Avatar dimensions unavailable");
     canvas.setAttribute("aria-hidden","true");
     canvas.dataset.syncMode=voice.mode;
-    canvas.dataset.renderMode="landmark-morph-v5";
+    canvas.dataset.renderMode="jaw-morph-v7";
     Object.assign(canvas.style,{position:"absolute",pointerEvents:"none",zIndex:"1",objectFit:getComputedStyle(video).objectFit,background:"#000"});
     parent.appendChild(canvas);ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas unavailable");
     layout();if(window.ResizeObserver){resizeObserver=new ResizeObserver(layout);resizeObserver.observe(video)}
