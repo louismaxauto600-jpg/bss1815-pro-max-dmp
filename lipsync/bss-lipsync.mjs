@@ -4,14 +4,14 @@
 // HeadAudio source: https://github.com/met4citizen/HeadAudio at fda35c9b21197001787ddebdc877e0cd05ffc52e.
 // The English-trained model is approximate for Haitian Creole/French.
 import {HeadAudio} from "./headaudio.min.mjs";
-import {stableSchedule,timelineFromText} from "./bss-visemes.mjs?v=1";
+import {stableSchedule,timelineFromText} from "./bss-visemes.mjs?v=5";
 const root = new URL(".",import.meta.url);
 const url = name=>new URL(name,root).href;
 // 15 model visemes mapped to nine observed mouth poses from each original clip.
 const shapeFor = ["open","mid","wide","openRound","pucker","closed","teeth","teeth","narrow","teeth","mid","narrow","narrow","round","closed"];
 let atlasPromise;
 async function loadAtlas(){
-  if(!atlasPromise) atlasPromise=fetch(url("avatars-v2.json"),{credentials:"same-origin"})
+  if(!atlasPromise) atlasPromise=fetch(url("avatars-v5.json"),{credentials:"same-origin"})
     .then(r=>{if(!r.ok)throw Error("Avatar atlas missing");return r.json()})
     .catch(e=>{atlasPromise=null;throw e});
   return atlasPromise;
@@ -110,11 +110,8 @@ async function loadAvatar(key){
     const pending=(async()=>{
       const all=await loadAtlas(),data=all[key];
       if(!data?.frames?.length)throw Error("Missing avatar landmarks");
-      const [pairs,sheet]=await Promise.all([
-        Promise.all(Object.entries(data.patches).map(async ([k,v])=>[k,await image(v)])),
-        image(url(data.sheet.path))
-      ]);
-      return {data,pics:Object.fromEntries(pairs),sheet};
+      const [morph,sheet]=await Promise.all([image(url(data.morph.path)),image(url(data.sheet.path))]);
+      return {data,morph,sheet};
     })();
     assetPromise=pending;
     pending.catch(()=>{if(assetPromise===pending){assetPromise=null;assetKey=null}});
@@ -135,13 +132,23 @@ export async function prepareLipSync(video,buffer,signal,{alignment=null,languag
   const src=video.currentSrc||video.getAttribute("src")||video.querySelector("source")?.getAttribute("src")||"";
   const key=src.includes("Customer-Service-Lipsync")?"Customer-Service":src.includes("Prof-Avatar-Lipsync")?"Prof-Avatar":null;
   if(!key)throw Error("Original avatar not recognized");
-  const [{data,pics,sheet},voice]=await Promise.all([loadAvatar(key),buildVoice()]);
+  const [{data,morph,sheet},voice]=await Promise.all([loadAvatar(key),buildVoice()]);
   if(signal?.aborted)throw Error("Aborted");
   const {width,height,columns,count,fps}=data.sheet;
   if(count!==data.frames.length||sheet.width!==columns*width||sheet.height<Math.ceil(count/columns)*height)throw Error("Invalid original footage sheet");
   let canvas,parent,previousPosition,positionChanged=false,resizeObserver,raf=0,watchdog=0,clock=null,startedAt=0,active=false,disposed=false;
-  const patch=document.createElement("canvas");patch.width=pics.closed.width;patch.height=pics.closed.height;
-  const patchCtx=patch.getContext("2d");
+  const atlas=data.morph;
+  if(morph.width!==atlas.columns*atlas.width||morph.height!==Math.ceil(atlas.count/atlas.columns)*atlas.height)throw Error("Invalid morph atlas");
+  const shapeIndex=new Map(atlas.shapes.map((s,i)=>[s,i]));
+  function morphIndex(first,second,blend){
+    const i=shapeIndex.get(first)??0,j=shapeIndex.get(second)??i;
+    if(i===j)return i;
+    const lo=Math.min(i,j),hi=Math.max(i,j);
+    const phase=Math.round(Math.max(0,Math.min(1,i<j?blend:1-blend))*atlas.steps);
+    if(phase===0)return lo;
+    if(phase===atlas.steps)return hi;
+    return atlas.pairs[lo+":"+hi]+phase-1;
+  }
   let ctx,lastRaf=0,lastDrawKey="";
   function layout(){
     if(!canvas||!parent)return;
@@ -158,23 +165,21 @@ export async function prepareLipSync(video,buffer,signal,{alignment=null,languag
     const n=offset<count?offset:cycle-offset;
     const frame=data.frames[n];if(!frame)return;
     const [shape,secondary,rawBlend]=pose;
-    const blend=shape===secondary?0:Math.round(rawBlend*64)/64;
-    const key=n+"|"+shape+"|"+secondary+"|"+blend;
+    const blend=shape===secondary?0:rawBlend;
+    const cell=morphIndex(shape,secondary,blend);
+    const key=n+"|"+cell;
     if(key===lastDrawKey)return;
     lastDrawKey=key;
     const [x,y,s,a]=frame,[bx,by,bw,bh]=data.bounds;
     const cosa=Math.cos(a),sina=Math.sin(a);
     ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(sheet,(n%columns)*width,Math.floor(n/columns)*height,width,height,0,0,width,height);
-    patchCtx.clearRect(0,0,patch.width,patch.height);
-    patchCtx.globalCompositeOperation="source-over";patchCtx.globalAlpha=1-blend;
-    patchCtx.drawImage(pics[shape],0,0);
-    patchCtx.globalCompositeOperation="lighter";patchCtx.globalAlpha=blend;
-    patchCtx.drawImage(pics[secondary],0,0);
-    patchCtx.globalAlpha=1;patchCtx.globalCompositeOperation="source-over";
+    // Exactly one geometrically registered mouth texture per output frame.
+    // Never crossfade separate lips or add transparency between them.
     ctx.setTransform(s*cosa,s*sina,-s*sina,s*cosa,x,y);
-    ctx.drawImage(patch,bx,by,bw,bh);
+    ctx.drawImage(morph,(cell%atlas.columns)*atlas.width,Math.floor(cell/atlas.columns)*atlas.height,atlas.width,atlas.height,bx,by,bw,bh);
     ctx.setTransform(1,0,0,1,0,0);
     canvas.dataset.viseme=blend>=.5?secondary:shape;
+    canvas.dataset.morph=String(cell);
     canvas.dataset.frame=String(n);
   }
   function renderAtAudioClock(){
@@ -210,6 +215,7 @@ export async function prepareLipSync(video,buffer,signal,{alignment=null,languag
     if(!canvas.width||!canvas.height)throw Error("Avatar dimensions unavailable");
     canvas.setAttribute("aria-hidden","true");
     canvas.dataset.syncMode=voice.mode;
+    canvas.dataset.renderMode="landmark-morph-v5";
     Object.assign(canvas.style,{position:"absolute",pointerEvents:"none",zIndex:"1",objectFit:getComputedStyle(video).objectFit,background:"#000"});
     parent.appendChild(canvas);ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas unavailable");
     layout();if(window.ResizeObserver){resizeObserver=new ResizeObserver(layout);resizeObserver.observe(video)}

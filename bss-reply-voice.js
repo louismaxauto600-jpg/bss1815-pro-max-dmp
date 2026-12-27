@@ -165,7 +165,7 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
           note.textContent=msg(5);
           try{
             lip=await Promise.race([
-              import("/lipsync/bss-lipsync.mjs?v=4").then(m=>m.prepareLipSync(video,buffer,signal,{alignment,language:language()})),
+              import("/lipsync/bss-lipsync.mjs?v=5").then(m=>m.prepareLipSync(video,buffer,signal,{alignment,language:language()})),
               new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Lip sync preparation timeout")),8000)})
             ]);
           }catch{}finally{clearTimeout(timer)}

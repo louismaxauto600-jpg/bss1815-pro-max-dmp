@@ -42,11 +42,11 @@ export function stableSchedule(labels,locked=[],minimum=3){
   }
   const poses=frames.map(s=>[s,s,0]);
   const rr=runs(frames);
-  // Short, bounded crossfades only on a real pose boundary: avoid continuously
-  // blending two contradictory lip images and exposing double teeth/lips.
+  // Short, bounded geometric morphs only on a real pose boundary.
+  // Limit each transition to half of either neighboring hold.
   for(let i=1;i<rr.length;i++){
     const a=rr[i-1],b=rr[i],n=b.start;
-    const from=Math.max(a.start,n-1),to=Math.min(b.end-1,n+1);
+    const from=n-Math.min(2,Math.max(1,Math.floor((a.end-a.start)/2))),to=n+Math.min(2,Math.max(0,Math.floor((b.end-b.start-1)/2)));
     for(let j=from;j<=to;j++){
       if(locked[j]&&frames[j]==="closed"){poses[j]=["closed","closed",0];continue}
       const mix=smooth((j-from+.5)/(to-from+1));
