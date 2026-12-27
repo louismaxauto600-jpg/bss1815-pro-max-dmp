@@ -165,7 +165,9 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
           note.textContent=msg(5);
           try{
             lip=await Promise.race([
-              import("/lipsync/bss-lipsync-v8.mjs?v=8").then(m=>m.prepareLipSync(video,buffer,signal,{alignment,language:language()})),
+              import((video.currentSrc||video.getAttribute("src")||video.querySelector("source")?.getAttribute("src")||"").includes("Customer-Service-Lipsync")
+                ? "/lipsync/bss-customer-mesh-v9.mjs?v=9" : "/lipsync/bss-lipsync-v8.mjs?v=8")
+                .then(m=>m.prepareLipSync(video,buffer,signal,{alignment,language:language()})),
               new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Lip sync preparation timeout")),8000)})
             ]);
           }catch{}finally{clearTimeout(timer)}
