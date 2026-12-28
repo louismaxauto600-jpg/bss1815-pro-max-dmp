@@ -1,0 +1,20 @@
+<!doctype html><html lang="ht"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Customer Service motion test</title><style>body{margin:0;padding:10px;background:#111;color:#eee;font:16px Arial}.wrap{max-width:848px;margin:auto;position:relative}video{display:block;width:100%;height:auto;object-fit:contain;border-radius:12px}button{padding:12px;margin:7px;cursor:pointer}pre{white-space:pre-wrap;text-align:center}.controls{text-align:center}h1{text-align:center;font-size:22px}</style></head><body><h1>Customer Service — test motion from original footage</h1><div class="wrap"><video id="avatar" controls playsinline preload="metadata" src="/Customer-Service-Lipsync.mp4"></video></div><div class="controls"><button id="run">Start source audio test</button><button id="soft">Test software fallback</button><button id="stop">Stop</button></div><pre id="status">Ready</pre><script type="module">
+import {prepareLipSync} from "/lipsync/bss-customer-live-v10.mjs?v=10";
+let audio,lip,controller,interval,originalGet=HTMLCanvasElement.prototype.getContext;
+const output=document.getElementById("status"),video=document.getElementById("avatar");
+let errors=[];window.addEventListener("error",e=>errors.push(e.message));window.addEventListener("unhandledrejection",e=>errors.push(String(e.reason)));
+async function cleanup(){clearInterval(interval);controller?.abort();lip?.destroy();lip=null;if(audio){await audio.close().catch(()=>{});audio=null}HTMLCanvasElement.prototype.getContext=originalGet;}
+async function run(forceSoftware){await cleanup();errors=[];output.textContent="Loading source video and speech…";document.querySelectorAll("button").forEach(b=>b.disabled=true);document.getElementById("stop").disabled=false;
+try{
+ if(forceSoftware)HTMLCanvasElement.prototype.getContext=function(kind,...args){if(kind==="webgl")return null;return originalGet.call(this,kind,...args)};
+ audio=new AudioContext();await audio.resume();controller=new AbortController();
+ const r=await fetch("/Customer-Service-Lipsync.mp4");const decoded=await audio.decodeAudioData(await r.arrayBuffer());
+ lip=await prepareLipSync(video,decoded,controller.signal,{language:"ht"});await lip.mount();
+ const src=audio.createBufferSource();src.buffer=decoded;src.connect(audio.destination);const at=audio.currentTime+.045;lip.setClock(audio,at);src.start(at);
+ const frames=new Set();let min=Infinity,max=-Infinity,n=0,muted=true;
+ const sample=()=>{const c=document.querySelector(".bss-lipsync-render"),v=document.querySelector(".bss-customer-body");if(!c||!v)return;frames.add(c.dataset.frame);const jaw=Number(c.dataset.jaw);min=Math.min(min,jaw);max=Math.max(max,jaw);n++;muted=muted&&v.muted;output.textContent=JSON.stringify({status:"playing",renderer:c.dataset.renderer,videoTime:v.currentTime.toFixed(2),distinctOriginalBodyFrames:frames.size,mouthOpeningRange:(max-min).toFixed(2),samples:n,mutedBody:muted,sameDimensions:c.clientWidth===v.clientWidth&&c.clientHeight===v.clientHeight,errors},null,2)};
+ interval=setInterval(sample,100);
+ src.onended=()=>{lip.pause();clearInterval(interval);output.textContent=JSON.stringify({status:"finished",renderer:document.querySelector(".bss-lipsync-render").dataset.renderer,distinctOriginalBodyFrames:frames.size,mouthOpeningRange:(max-min).toFixed(2),samples:n,mutedBody:muted,errors},null,2);document.querySelectorAll("button").forEach(b=>b.disabled=false)};
+}catch(e){output.textContent="FAILED: "+e;document.querySelectorAll("button").forEach(b=>b.disabled=false)}}
+document.getElementById("run").onclick=()=>run(false);document.getElementById("soft").onclick=()=>run(true);document.getElementById("stop").onclick=async()=>{await cleanup();output.textContent="Stopped";document.querySelectorAll("button").forEach(b=>b.disabled=false)};
+</script></body></html>
