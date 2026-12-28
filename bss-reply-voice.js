@@ -160,17 +160,18 @@ window.bindBssVoice = function({language, reply, video, pass, prefix=""}) {
         if(signal.aborted)return;
         const who=prefix==="cs"||el("question")?"CUSTOMER SERVICE":"PROF AVATAR";
         const {buffer,alignment}=cache.get(id);
-        let lip=null, timer;
+        let lip=null, timer, abandoned=false;
         if(video){
           note.textContent=msg(5);
           try{
             lip=await Promise.race([
               import((video.currentSrc||video.getAttribute("src")||video.querySelector("source")?.getAttribute("src")||"").includes("Customer-Service-Lipsync")
-                ? "/lipsync/bss-customer-mesh-v9.mjs?v=9" : "/lipsync/bss-lipsync-v8.mjs?v=8")
-                .then(m=>m.prepareLipSync(video,buffer,signal,{alignment,language:language()})),
+                ? "/lipsync/bss-customer-live-v10.mjs?v=10" : "/lipsync/bss-lipsync-v8.mjs?v=8")
+                .then(m=>m.prepareLipSync(video,buffer,signal,{alignment,language:language()}))
+                .then(ready=>{if(abandoned||signal.aborted){ready.destroy();throw Error("Lip sync preparation abandoned")}return ready}),
               new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Lip sync preparation timeout")),8000)})
             ]);
-          }catch{}finally{clearTimeout(timer)}
+          }catch{abandoned=true}finally{clearTimeout(timer)}
         }
         if(signal.aborted){lip?.destroy();return}
         const synced=await startMotion(signal,lip);
