@@ -345,11 +345,37 @@ footer{padding:35px 18px;background:#000;border-top:2px solid var(--orange);text
 <section id="ti-machann-signo"><h2>TI MACHANN YO — SIGNO</h2>
 <div class="logo-box"><img src="./ti-machann-signo.webp" alt="TI MACHANN SIGNO" loading="lazy"></div>
 <p class="intro">Bati pou Ti Machann Signo • Vann • Achte • Fidelize • Devlope</p>
+<style>
+#ti-machann-signo input,#ti-machann-signo select{width:100%;padding:13px;margin:6px 0 14px;border:1px solid var(--orange);border-radius:10px;background:#000;color:var(--apricot);font-size:16px}
+#ti-machann-signo label{color:var(--apricot);font-weight:bold}
+#tmBadge{max-width:420px;margin:20px auto;padding:24px;border:2px solid var(--orange);border-radius:20px;background:linear-gradient(145deg,#241000,#000);text-align:center}
+#tmBadge img{width:190px;height:190px;background:#000;border:2px solid var(--orange);border-radius:14px}
+#tmReceipt{white-space:pre-wrap;text-align:left;color:var(--apricot)}
+</style>
 <div class="grid">
-<article class="card"><h3>Enskripsyon machann</h3><p>Enskripsyon ak verifikasyon telefòn.</p></article>
-<article class="card"><h3>Badj dijital</h3><p>Badj ak QR Code. Aktivasyon pa administrasyon, san kondisyon peman.</p></article>
-<article class="card"><h3>Jesyon komès</h3><p>Depo, balans, peman ak resi.</p></article>
-</div><p class="center" role="status">Sèvis enskripsyon ak jesyon yo poko aktive sou vèsyon piblik la.</p>
+<article class="card"><h3>Enskripsyon machann</h3>
+<form id="tmRegister">
+<label>Non konplè<input id="tmName" required autocomplete="name"></label>
+<label>Telefòn ak kòd peyi<input id="tmPhone" required type="tel" placeholder="+509..." autocomplete="tel"></label>
+<label>Komès / Aktivite<input id="tmBusiness" required></label>
+<label>Zòn / Lokalite<input id="tmZone" required></label>
+<button type="submit" style="width:100%">ENSKRI MACHANN NAN</button>
+</form><p id="tmRegisterStatus" role="status"></p></article>
+<article class="card"><h3>Badj dijital</h3>
+<div id="tmBadge"><img id="tmQr" alt="QR Code TI MACHANN SIGNO">
+<h3 id="tmBadgeName">TI MACHANN SIGNO</h3>
+<p id="tmBadgeId">Badj la ap parèt apre enskripsyon</p>
+<p id="tmBadgeState">Aktivasyon pa administrasyon, san kondisyon peman.</p></div></article>
+<article class="card"><h3>Jesyon komès</h3>
+<p><strong>Balans:</strong> <span id="tmBalance">0.00</span> HTG</p>
+<form id="tmMoney">
+<label>Kalite operasyon<select id="tmType"><option value="depo">Depo</option><option value="peman">Peman</option></select></label>
+<label>Montan HTG<input id="tmAmount" type="number" min="1" step="0.01" required></label>
+<label>Deskripsyon<input id="tmNote"></label>
+<button type="submit" style="width:100%">ANREJISTRE OPERASYON AN</button>
+</form><div id="tmReceipt"></div></article>
+</div>
+<p class="center" id="tmStatus" role="status"></p>
 <div class="actions"><a class="btn" href="#modules">← MODIL PRENSIPAL YO</a></div></section>
 
 <section id="contact"><h2>KONTAK &amp; REZO SOSYAL</h2>
@@ -401,8 +427,8 @@ $("ecoCards").appendChild(c)});
 const maximaxServices=[
 ["✍🏽","Notary Services","Professional notary assistance and document services.","notary.html"],
 ["🧾","Tax Services","Tax preparation and professional tax support.","taxes.html"],
-["🗽","Immigration Services","【entity-USCIS¦canonical_name=USCIS】 immigration forms and administrative assistance.","immigration-services.html#immigrationForms"],
-["⚖️","EOIR + 【entity-BIA¦canonical_name=BIA】","Immigration court information, forms and administrative resources.","immigration-services.html#eoirForms"],
+["🗽","Immigration Services","USCIS immigration forms and administrative assistance.","immigration-services.html#immigrationForms"],
+["⚖️","EOIR + BIA","Immigration court information, forms and administrative resources.","immigration-services.html#eoirForms"],
 ["🛡️","Insurance Services","Life, health, auto and property insurance resources.","insurance.html"],
 ["🏠","Real Estate Services","Real estate information and professional service resources.","real-estate.html"],
 ["💼","Business Services","Business registration and administrative assistance.","business.html"],
@@ -453,7 +479,7 @@ const socials=[
 ["Telegram","https://t.me/bss1815dmp","telegram","26A5E4"],
 ["Instagram","https://www.instagram.com/lebaron072/","instagram","E4405F"],
 ["YouTube","https://www.youtube.com/@BSS1815PROMAXDMP","youtube","FF0033"],
-["Spotify","https://open.spotify.com/user/31tjmtdar45qgcpjpiwps5rqrici","spotify","1ED760"],
+["【entity-Spotify¦canonical_name=Spotify】","https://open.spotify.com/user/31tjmtdar45qgcpjpiwps5rqrici","【entity-spotify¦canonical_name=Spotify】","1ED760"],
 ["LinkedIn","https://www.linkedin.com/in/maximax-multi-services-075ba2314","linkedin","0A66C2"],
 ["TikTok","https://www.tiktok.com/@maximax1960","tiktok","FE2C55"],
 ["Truth Social","https://truthsocial.com/@briyant_soley_1815","truthsocial","7866FF"],
@@ -711,6 +737,55 @@ all("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 all("[data-letter]").forEach(b=>b.onclick=()=>setLang(b.dataset.letter));
 defaults();renderDocs();setLang("ht");updatePreview()})();
 </script>
+
+<script type="module">
+/* TI MACHANN SIGNO — FIREBASE + NETLIFY INTEGRATION */
+/* SÈL KOTE CONFIG FIREBASE LA DWE KOLE */
+const firebaseConfig={apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""};
+const tm$=id=>document.getElementById(id);
+let db=null,addDoc=null,collection=null,serverTimestamp=null;
+if(Object.values(firebaseConfig).every(Boolean)){
+try{
+const a=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
+const f=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+db=f.getFirestore(a.initializeApp(firebaseConfig,"ti-machann-signo"));
+({addDoc,collection,serverTimestamp}=f);
+tm$("tmStatus").textContent="🔥 TI MACHANN SIGNO konekte ak Firebase.";
+}catch(e){tm$("tmStatus").textContent="Firebase pa konekte. Verifye config la ak Firestore Rules yo."}
+}else{tm$("tmStatus").textContent="TI MACHANN SIGNO pare. Mòd lokal aktif toutotan config Firebase la poko kole."}
+const saved=JSON.parse(localStorage.getItem("TI_MACHANN_SIGNO")||"null");
+let merchant=saved?.merchant||null,balance=Number(saved?.balance||0);
+const saveLocal=()=>localStorage.setItem("TI_MACHANN_SIGNO",JSON.stringify({merchant,balance}));
+function showMerchant(){
+tm$("tmBalance").textContent=balance.toFixed(2);
+if(!merchant)return;
+tm$("tmBadgeName").textContent=merchant.name.toUpperCase();
+tm$("tmBadgeId").textContent=merchant.id+" • "+merchant.business+" • "+merchant.zone;
+tm$("tmBadgeState").textContent=merchant.active?"✅ BADJ AKTIF":"⏳ BADJ LA AP TANN AKTIVASYON ADMINISTRASYON";
+tm$("tmQr").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=ff7900&bgcolor=000000&data="+encodeURIComponent("TI MACHANN SIGNO|"+merchant.id+"|"+merchant.name+"|"+merchant.phone);
+}
+showMerchant();
+tm$("tmRegister").addEventListener("submit",async e=>{
+e.preventDefault();
+merchant={id:"TMS-"+Date.now().toString().slice(-8),name:tm$("tmName").value.trim(),phone:tm$("tmPhone").value.trim(),business:tm$("tmBusiness").value.trim(),zone:tm$("tmZone").value.trim(),active:false,createdAt:new Date().toISOString()};
+saveLocal();showMerchant();
+tm$("tmRegisterStatus").textContent="✅ Enskripsyon an anrejistre. Badj: "+merchant.id;
+if(db){try{await addDoc(collection(db,"ti_machann"),{...merchant,createdAt:serverTimestamp()});
+tm$("tmRegisterStatus").textContent+=" • Voye nan Firebase 🔥";
+}catch(err){tm$("tmRegisterStatus").textContent+=" • Firebase refize l: verifye Firestore Rules yo."}}
+});
+tm$("tmMoney").addEventListener("submit",async e=>{
+e.preventDefault();
+if(!merchant){tm$("tmReceipt").textContent="Enskri machann nan anvan.";return}
+const type=tm$("tmType").value,amount=Number(tm$("tmAmount").value);
+if(type==="peman"&&amount>balance){tm$("tmReceipt").textContent="Balans lan pa ase pou peman sa a.";return}
+balance+=type==="depo"?amount:-amount;
+const receipt={receiptId:"RESI-"+Date.now().toString().slice(-8),merchantId:merchant.id,type,amount,balanceAfter:balance,note:tm$("tmNote").value.trim(),createdAt:new Date().toISOString()};
+saveLocal();showMerchant();
+tm$("tmReceipt").textContent="🧾 RESI TI MACHANN SIGNO\n"+receipt.receiptId+"\nMachann: "+merchant.name+"\nOperasyon: "+type.toUpperCase()+"\nMontan: "+amount.toFixed(2)+" HTG\nNouvo balans: "+balance.toFixed(2)+" HTG"+(receipt.note?"\nNòt: "+receipt.note:"");
+if(db){try{await addDoc(collection(db,"ti_machann_operations"),{...receipt,createdAt:serverTimestamp()})}catch(err){}}
+e.target.reset();
+});
+</script>
 </body>
 </html>
-
