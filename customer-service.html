@@ -206,12 +206,8 @@
     }
 
     .grid {
-      display: grid;
-      grid-template-columns:
-        minmax(0, 0.95fr)
-        minmax(0, 1.05fr);
-      gap: 24px;
-      align-items: start;
+      max-width: 860px;
+      margin: auto;
     }
 
     .card {
@@ -226,7 +222,7 @@
       overflow: hidden;
     }
 
-    .avatar-head {
+    .chat-head {
       padding: 18px 20px;
       display: flex;
       align-items: center;
@@ -258,40 +254,6 @@
         transform: scale(1.35);
         opacity: 0.65;
       }
-    }
-
-    .video-shell {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      background: #000000;
-    }
-
-    video {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      background: #000000;
-    }
-
-    .video-badge {
-      position: absolute;
-      left: 14px;
-      bottom: 14px;
-      padding: 8px 11px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.78);
-      border: 1px solid var(--line);
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--apricot);
-    }
-
-    .controls {
-      padding: 18px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
     }
 
     .btn {
@@ -363,12 +325,12 @@
     }
 
     .chat {
-      height: 245px;
+      height: clamp(280px, 46vh, 460px);
       overflow: auto;
       border: 1px solid var(--line);
       border-radius: 17px;
       padding: 14px;
-      background: rgba(0, 0, 0, 0.45);
+      background: linear-gradient(160deg, #1f0d02, #050200 60%, #000);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -378,8 +340,12 @@
       max-width: 88%;
       padding: 11px 13px;
       border-radius: 15px;
-      font-size: 14px;
+      font-size: 15px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
+
+    .pending { opacity: 0.7; }
 
     .bot {
       align-self: flex-start;
@@ -476,10 +442,6 @@
     }
 
     @media (max-width: 850px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
       .services {
         grid-template-columns: 1fr 1fr;
       }
@@ -502,10 +464,6 @@
         grid-template-columns: 1fr;
       }
 
-      .controls {
-        grid-template-columns: 1fr;
-      }
-
       .composer {
         grid-template-columns: 1fr;
       }
@@ -522,6 +480,11 @@
         padding: 8px 10px;
       }
     }
+
+    /* ?embed=1 inside another page: languages and chat only */
+    .embed .brand, .embed .hero, .embed .services, .embed footer { display: none; }
+    .embed .nav { min-height: 0; padding: 8px 0; justify-content: center; }
+    .embed main { padding: 14px 0; }
   </style>
 </head>
 
@@ -573,7 +536,7 @@
       </h1>
 
       <p class="lead" data-i18n="lead">
-        Prof Avatar la la pou akeyi ou, gide ou epi ede ou
+        Asistan AI nou an la pou gide ou epi ede ou
         jwenn sèvis oswa pwojè ou bezwen an.
       </p>
 
@@ -583,10 +546,10 @@
 
       <article class="card">
 
-        <div class="avatar-head">
+        <div class="chat-head">
 
-          <strong data-i18n="prof">
-            PROF AVATAR BSS1815
+          <strong data-i18n="service">
+            CUSTOMER SERVICE AI
           </strong>
 
           <span class="status">
@@ -599,50 +562,7 @@
 
         </div>
 
-        <div class="video-shell">
-
-          <video
-            id="avatarVideo"
-            playsinline
-            preload="metadata"
-          >
-            <source
-              src="/Customer-Service-Lipsync.mp4"
-              type="video/mp4"
-            >
-
-            Navigatè ou a pa sipòte videyo HTML5.
-          </video>
-
-          <span class="video-badge" data-i18n="guide">
-            Gid Ofisyèl BSS1815
-          </span>
-
-        </div>
-
-        <div class="controls">
-
-          <button
-            class="btn primary"
-            id="playBtn"
-            data-i18n="play"
-          >
-            ▶ Kòmanse prezantasyon an
-          </button>
-
-          <button
-            class="btn secondary"
-            id="soundBtn"
-            data-i18n="sound"
-          >
-            🔊 Aktive son
-          </button>
-
-        </div>
-
-      </article>
-
-      <article class="card assistant">
+        <div class="assistant">
 
         <h2 data-i18n="askTitle">
           Kijan nou ka ede ou?
@@ -710,12 +630,11 @@
           aria-live="polite"
         >
           <div class="msg bot" data-i18n="welcome">
-            Bonjou! Mwen se Prof Avatar BSS1815 la.
+            Bonjou! Mwen se asistan Customer Service BSS1815 la.
             Di mwen ki sèvis oswa pwojè ou bezwen.
           </div>
         </div>
 
-        <div class="chips"><button class="chip" type="button" id="readReply" disabled></button> <button class="chip" type="button" id="stopReply" disabled></button></div><p id="voiceNote" role="status"></p>
         <p>AI • Google Gemini — <a href="/ai-center?project=bss1815" style="color:#ffac57">AI CENTER</a></p><div class="composer">
 
           <textarea
@@ -738,6 +657,8 @@
           Pou asistans ki mande yon moun,
           chwazi “Pale ak yon ajan”.
         </p>
+
+        </div>
 
       </article>
 
@@ -817,11 +738,8 @@
     </div>
   </footer>
 
-  <script src="/bss-reply-voice.js?v=viseme10"></script>
+  <script src="/bss-central-ai.js?v=1"></script>
   <script>
-    const video = document.getElementById("avatarVideo");
-    const playBtn = document.getElementById("playBtn");
-    const soundBtn = document.getElementById("soundBtn");
     const chat = document.getElementById("chat");
     const question = document.getElementById("question");
     const sendBtn = document.getElementById("sendBtn");
@@ -833,14 +751,9 @@
         badge: "● Sipò entèlijan platfòm nan",
         title: "Byenveni nan Customer Service Center",
         lead:
-          "Prof Avatar la la pou akeyi ou, gide ou epi ede ou jwenn sèvis oswa pwojè ou bezwen an.",
-        prof: "PROF AVATAR BSS1815",
+          "Asistan AI nou an la pou gide ou epi ede ou jwenn sèvis oswa pwojè ou bezwen an.",
+        service: "CUSTOMER SERVICE AI",
         available: "Disponib",
-        guide: "Gid Ofisyèl BSS1815",
-        play: "▶ Kòmanse prezantasyon an",
-        pause: "⏸ Mete sou poz",
-        sound: "🔊 Aktive son",
-        mute: "🔇 Fèmen son",
         askTitle: "Kijan nou ka ede ou?",
         askLead:
           "Chwazi yon sijè oswa ekri kesyon ou anba a.",
@@ -851,7 +764,8 @@
         account: "Kont ak aksè",
         human: "Pale ak yon ajan",
         welcome:
-          "Bonjou! Mwen se Prof Avatar BSS1815 la. Di mwen ki sèvis oswa pwojè ou bezwen.",
+          "Bonjou! Mwen se asistan Customer Service BSS1815 la. Di mwen ki sèvis oswa pwojè ou bezwen.",
+        wait: "M ap prepare repons lan…",
         placeholder: "Ekri kesyon ou la...",
         send: "Voye",
         notice:
@@ -895,14 +809,9 @@
         badge: "● Intelligent platform support",
         title: "Welcome to the Customer Service Center",
         lead:
-          "The Professor Avatar welcomes you, guides you and helps you find the service or project you need.",
-        prof: "BSS1815 PROFESSOR AVATAR",
+          "Our AI assistant guides you and helps you find the service or project you need.",
+        service: "CUSTOMER SERVICE AI",
         available: "Available",
-        guide: "Official BSS1815 Guide",
-        play: "▶ Start presentation",
-        pause: "⏸ Pause",
-        sound: "🔊 Turn sound on",
-        mute: "🔇 Mute",
         askTitle: "How can we help?",
         askLead:
           "Choose a topic or type your question below.",
@@ -913,7 +822,8 @@
         account: "Account and access",
         human: "Speak with an agent",
         welcome:
-          "Hello! I am the BSS1815 Professor Avatar. Tell me which service or project you need.",
+          "Hello! I am the BSS1815 Customer Service assistant. Tell me which service or project you need.",
+        wait: "Preparing your answer…",
         placeholder: "Type your question here...",
         send: "Send",
         notice:
@@ -957,14 +867,9 @@
         badge: "● Assistance intelligente de la plateforme",
         title: "Bienvenue au Centre de Service Client",
         lead:
-          "Le Professeur Avatar vous accueille, vous guide et vous aide à trouver le service ou le projet dont vous avez besoin.",
-        prof: "PROFESSEUR AVATAR BSS1815",
+          "Notre assistant IA vous guide et vous aide à trouver le service ou le projet dont vous avez besoin.",
+        service: "SERVICE CLIENT IA",
         available: "Disponible",
-        guide: "Guide officiel BSS1815",
-        play: "▶ Lancer la présentation",
-        pause: "⏸ Mettre en pause",
-        sound: "🔊 Activer le son",
-        mute: "🔇 Couper le son",
         askTitle: "Comment pouvons-nous vous aider ?",
         askLead:
           "Choisissez un sujet ou écrivez votre question ci-dessous.",
@@ -975,7 +880,8 @@
         account: "Compte et accès",
         human: "Parler à un agent",
         welcome:
-          "Bonjour ! Je suis le Professeur Avatar BSS1815. Indiquez-moi le service ou le projet dont vous avez besoin.",
+          "Bonjour ! Je suis l’assistant du Service Client BSS1815. Indiquez-moi le service ou le projet dont vous avez besoin.",
+        wait: "Réponse en cours…",
         placeholder: "Écrivez votre question ici...",
         send: "Envoyer",
         notice:
@@ -1016,9 +922,6 @@
       }
     };
 
-    let lastVoiceAnswer="",voicePass=null;
-    const resetVoice=typeof window.bindBssVoice==="function" ? window.bindBssVoice({language:()=>lang,reply:()=>lastVoiceAnswer,pass:()=>voicePass,video}) : Object.assign(()=>{}, {prepare:()=>()=>{},cancel:()=>{},isSpeaking:()=>false});
-
     function addMessage(text, type) {
       const message = document.createElement("div");
 
@@ -1027,14 +930,13 @@
 
       chat.appendChild(message);
       chat.scrollTop = chat.scrollHeight;
+      return message;
     }
 
     function setLanguage(nextLanguage) {
       lang = nextLanguage;
       try { localStorage.setItem("bss.service.language",lang); } catch {}
       document.querySelector(".langs").setAttribute("aria-label", {ht:"Chwazi lang",en:"Choose language",fr:"Choisir la langue"}[lang]);
-      lastVoiceAnswer="";voicePass=null;resetVoice();
-
       document.documentElement.lang = nextLanguage;
 
       document
@@ -1066,14 +968,6 @@
         copy[nextLanguage].welcome,
         "bot"
       );
-
-      playBtn.textContent = video.paused
-        ? copy[nextLanguage].play
-        : copy[nextLanguage].pause;
-
-      soundBtn.textContent = video.muted
-        ? copy[nextLanguage].sound
-        : copy[nextLanguage].mute;
     }
 
     document
@@ -1104,43 +998,6 @@
         });
       });
 
-    playBtn.addEventListener("click", async () => {
-      if(resetVoice.isSpeaking()){resetVoice.cancel();playBtn.textContent=copy[lang].play;return}
-      resetVoice.cancel();
-      if (video.paused) {
-        try {
-          await video.play();
-
-          playBtn.textContent =
-            copy[lang].pause;
-        } catch (error) {
-          addMessage(
-            "Video error: " + error.message,
-            "bot"
-          );
-        }
-      } else {
-        video.pause();
-
-        playBtn.textContent =
-          copy[lang].play;
-      }
-    });
-
-    soundBtn.addEventListener("click", () => {
-      if(resetVoice.isSpeaking())return;
-      video.muted = !video.muted;
-
-      soundBtn.textContent = video.muted
-        ? copy[lang].sound
-        : copy[lang].mute;
-    });
-
-    video.addEventListener("ended", () => {
-      playBtn.textContent =
-        copy[lang].play;
-    });
-
     async function sendQuestion() {
       if(sendBtn.disabled) return;
       const value = question.value.trim();
@@ -1158,24 +1015,18 @@
 
       question.value = "";
 
-      lastVoiceAnswer="";voicePass=null;resetVoice();
-      const speakReply=resetVoice.prepare();sendBtn.disabled=true;
-      const controller=new AbortController();
-      const timer=setTimeout(()=>controller.abort(),50000);
+      const waiting=addMessage(copy[lang].wait,"bot pending");
+      sendBtn.disabled=true;
       try{
-        const response=await fetch("/.netlify/functions/central-ai",{
-          method:"POST", headers:{"Content-Type":"application/json"},
-          signal:controller.signal,body:JSON.stringify({requestVoice:true,project:"bss1815",provider:"gemini",
-          language:lang,mode:"assistant",message:"You are Customer Service for BSS1815 PRO-MAX DMP. Answer concisely in the requested language.\n"+value})
-        });
-        const data=await response.json();
-        if(!response.ok||!data.success||!data.answer)throw Error();
+        const data=await window.bssCentralAI.ask({project:"bss1815",provider:"gemini",
+          role:"customer-service",language:lang,mode:"assistant",message:value});
+        waiting.remove();
         addMessage(data.answer,"bot");
-        lastVoiceAnswer=data.answer;voicePass=data.voicePass;resetVoice();speakReply();
-      }catch{
+      }catch(error){
+        waiting.remove();
         if(!question.value)question.value=value;
-        addMessage(({fr:"Service indisponible. Réessayez.",en:"Service unavailable. Please retry."})[lang]||"Sèvis la pa disponib. Eseye ankò.","bot");
-      }finally{speakReply(false);clearTimeout(timer);sendBtn.disabled=false;}
+        addMessage(window.bssCentralAI.message(error,lang),"bot");
+      }finally{sendBtn.disabled=false;}
     }
 
     sendBtn.addEventListener(
@@ -1200,8 +1051,10 @@
       "year"
     ).textContent = new Date().getFullYear();
 
-    let initialLanguage="ht";
-    try { initialLanguage=localStorage.getItem("bss.service.language"); } catch {}
+    const params=new URLSearchParams(location.search);
+    document.documentElement.classList.toggle("embed",params.get("embed")==="1");
+    let initialLanguage=params.get("lang");
+    try { initialLanguage=initialLanguage||localStorage.getItem("bss.service.language"); } catch {}
     setLanguage(["ht","en","fr"].includes(initialLanguage)?initialLanguage:"ht");
   </script>
 

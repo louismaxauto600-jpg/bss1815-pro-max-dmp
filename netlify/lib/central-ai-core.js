@@ -1,7 +1,7 @@
 /* =========================================================
    BSS1815 PRO-MAX DMP
    CENTRAL AI BACKEND
-   VERSION: 1.3.0
+   VERSION: 1.4.0
    SECURE PROF AVATAR ACCESS
    ========================================================= */
 
@@ -10,16 +10,21 @@
 const { timingSafeEqual } = require("node:crypto");
 
 const { createSession } =
-  require("../lib/prof-avatar-session.js");
+  require("./prof-avatar-session.js");
 
 const { verifyAccess } =
-  require("../lib/prof-avatar-access.js");
+  require("./prof-avatar-access.js");
+
+const { resolveContext, instructionFor, originAllowed, ROLES } =
+  require("./central-contexts.js");
+
+const { generate } = require("./gemini-text.js");
+
+const openai = require("./openai-text.js");
 
 const PLATFORM = "BSS1815 PRO-MAX DMP";
 
-const VERSION = "1.3.0";
-
-const DOMAIN = "https://bss1815pro-maxdmp.com";
+const VERSION = "1.4.0";
 
 const PROVIDERS = Object.freeze({
   openai: "ai",
@@ -66,24 +71,7 @@ function fail(status, code, message, h) {
 
 /* PROJECT AND SCHOOL CONTEXT */
 
-function projectContext(data) {
-
-  const project = String(data.project || "bss1815")
-    .trim()
-    .toLowerCase();
-
-  if (!/^[a-z0-9-]{1,80}$/.test(project)) {
-    throw Error("INVALID_PROJECT");
-  }
-
-  return {
-    project,
-    school: String(data.school || "")
-      .trim()
-      .slice(0, 120)
-  };
-
-}
+const projectContext = resolveContext;
 
 /* SECURE SERVER AUTHORIZATION */
 
@@ -343,146 +331,132 @@ async function ask(data, h) {
   const { project, school } =
     projectContext(data);
 
-  const prompt = [
+  const requestedRole = String(data.role || "").trim().toLowerCase();
 
-    `Platform: ${PLATFORM}`,
-    `Project identifier: ${project}`,
-    `Language: ${LANG[language]}`,
-    `Mode: ${mode}`,
+  const role = ROLES.includes(requestedRole)
+    ? requestedRole
+    : mode === "tutor" || project === "academy"
+      ? "professor"
+      : "customer-service";
 
-    school ? `School: ${school}` : "",
-
-    "Respond in the requested language.",
-    "Do not invent information or completed actions.",
-    "Protect confidential information.",
-    "USER REQUEST:",
-
-    message.trim()
-
-  ].filter(Boolean).join("\n");
+  const instruction = instructionFor({
+    project,
+    school,
+    role,
+    mode,
+    languageName: LANG[language]
+  });
 
   const start = Date.now();
 
-  return timed(
+  let answeredBy = provider;
+  let fallbackReason;
+  let result;
 
-    new URL(
-      "/.netlify/functions/" + PROVIDERS[provider],
-      DOMAIN
-    ).toString(),
+  if (PROVIDERS[provider] === "ai") {
 
-    {
-      method: "POST",
+    result = await askOpenAI({
+      message: instruction + "\nUSER REQUEST:\n" + message.trim(),
+      language, mode, project
+    });
 
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json"
-      },
-
-      body: JSON.stringify({
-        message: prompt,
-        language,
-        lang: language,
-        mode,
-        project,
-        school
-      })
-    },
-
-    45000,
-
-    async r => {
-
-      const d = await r.json();
-
-      if (!r.ok || d?.success === false) {
-
-        // Only return fixed error codes. Never forward third-party error text.
-        const google = provider !== "openai";
-        const prefix = google ? "GEMINI_" : "OPENAI_";
-        const error = String(d?.error || "");
-        const details = String(d?.details || "");
-        let reason = "UNAVAILABLE";
-        if (/not configured|pa disponib nan Netlify Runtime/i.test(error)) reason = "NOT_CONFIGURED";
-        else if (r.status === 429 || /quota|rate limit/i.test(error)) reason = "RATE_LIMIT";
-        else if ([401,403].includes(r.status) || /authorization refize/i.test(error) ||
-                 /api key not valid|api_key_invalid|invalid api key|key was reported as leaked|API key expired/i.test(details)) reason = "AUTH_FAILED";
-        else if (/model .*pa disponib/i.test(error)) reason = "MODEL_UNAVAILABLE";
-        else if (/okenn tèks|empty response/i.test(error)) reason = "NO_TEXT";
-        else if (/internal server error/i.test(error)) reason = "INTERNAL_ERROR";
-        else if (/location is not supported/i.test(details)) reason = "REGION_UNSUPPORTED";
-        else if (/billing/i.test(details)) reason = "BILLING";
-        else if (/Gemini API HTTP 400/.test(error)) reason = "INVALID_REQUEST";
-        else if (/timed out/i.test(error)) reason = "TIMEOUT";
-
-        return fail(
-          r.status === 429 ? 429 : 502,
-          prefix + reason,
-          "AI backend unavailable.",
-          h
-        );
-
-      }
-
-      const answer = [
-
-        d?.answer,
-        d?.reply,
-        d?.response,
-        d?.content,
-        d?.text,
-        d?.message
-
-      ].find(
-        v => typeof v === "string" && v.trim()
-      )?.trim();
-
-      if (!answer) {
-
-        return fail(
-          502,
-          "EMPTY_BACKEND_RESPONSE",
-          "AI returned no answer.",
-          h
-        );
-
-      }
-
-      return json(200, {
-
-        success: true,
-        platform: PLATFORM,
-        version: VERSION,
-        provider,
-
-        model: typeof d.model === "string"
-          ? d.model
-          : null,
-
-        project,
-        language,
-        mode,
-
-        answer,
-        voicePass: data.requestVoice===true ? voicePass(answer) : undefined,
-        reply: answer,
-        response: answer,
-        content: answer,
-        text: answer,
-
-        speech: {
-          text: answer,
-          language
-        },
-
-        processingTime: Date.now() - start,
-
-        createdAt: new Date().toISOString()
-
-      }, h);
-
+    // Keep answering from the existing Gemini key when OpenAI cannot, and say
+    // so: `provider` below always names the service that really answered.
+    if (!result.answer) {
+      fallbackReason = "OPENAI_" + result.reason;
+      answeredBy = "gemini";
     }
 
-  );
+  }
+
+  if (!result?.answer) {
+
+    result = await generate({
+      message: message.trim(),
+      instruction,
+      budget: 45000 - (Date.now() - start)
+    });
+
+  }
+
+  if (!result.answer) {
+
+    return fail(
+      [429, 503, 504].includes(result.status) ? result.status : 502,
+      "GEMINI_" + result.reason,
+      "AI backend unavailable.",
+      h
+    );
+
+  }
+
+  const answer = result.answer;
+
+  return json(200, {
+
+    success: true,
+    platform: PLATFORM,
+    version: VERSION,
+    provider: answeredBy,
+    requestedProvider: provider,
+    fallbackReason,
+    model: result.model || null,
+
+    project,
+    school,
+    role,
+    language,
+    mode,
+
+    answer,
+    truncated: result.truncated || undefined,
+    voicePass: data.requestVoice===true ? voicePass(answer) : undefined,
+    reply: answer,
+    response: answer,
+    content: answer,
+    text: answer,
+
+    speech: {
+      text: answer,
+      language
+    },
+
+    processingTime: Date.now() - start,
+
+    createdAt: new Date().toISOString()
+
+  }, h);
+
+}
+
+/* Runs in this deploy: a preview never depends on the production site. */
+async function askOpenAI(body) {
+
+  if (!process.env.OPENAI_API_KEY?.trim()) return { reason: "NOT_CONFIGURED" };
+
+  const r = await openai.handle({
+    httpMethod: "POST",
+    headers: {},
+    body: JSON.stringify(body)
+  });
+
+  const d = JSON.parse(r.body);
+
+  if (r.statusCode === 200 && typeof d.answer === "string" && d.answer.trim()) {
+    return { answer: d.answer.trim(), model: d.model };
+  }
+
+  // Fixed codes only. Never forward third-party error text.
+  return {
+    reason: {
+      401: "AUTH_FAILED",
+      402: "BILLING",
+      403: "AUTH_FAILED",
+      404: "MODEL_UNAVAILABLE",
+      429: "RATE_LIMIT",
+      504: "TIMEOUT"
+    }[r.statusCode] || "UNAVAILABLE"
+  };
 
 }
 
@@ -490,25 +464,17 @@ async function ask(data, h) {
    CENTRAL API — SINGLE HANDLER
    ========================================================= */
 
-exports.handler = async function(event) {
+exports.handle = async function(event) {
 
   const origin =
     event.headers?.origin ||
     event.headers?.Origin ||
     "";
 
-  const allowed = new Set([
-
-    DOMAIN,
-
-    "https://www.bss1815pro-maxdmp.com",
-
-    ...String(process.env.AI_ALLOWED_ORIGINS || "")
-      .split(",")
-      .map(v => v.trim())
-      .filter(Boolean)
-
-  ]);
+  const permitted = originAllowed(
+    origin,
+    event.headers?.host || event.headers?.Host
+  );
 
   const h = {
 
@@ -531,13 +497,13 @@ exports.handler = async function(event) {
 
   };
 
-  if (origin && allowed.has(origin)) {
+  if (origin && permitted) {
 
     h["Access-Control-Allow-Origin"] = origin;
 
   }
 
-  if (origin && !allowed.has(origin)) {
+  if (!permitted) {
 
     return fail(
       403,
@@ -627,6 +593,7 @@ exports.handler = async function(event) {
         success:true,
         openai:configured("OPENAI_API_KEY"),
         avatar:env.PROF_AVATAR_LIVE_ENABLED==="true" && configured("LIVEAVATAR_API_KEY") && typeof avatarId==="string" && !!avatarId.trim(),
+        gemini:configured("GEMINI_API_KEY"),
         voice:env.PROF_AVATAR_VOICE_ENABLED==="true" && configured("ELEVENLABS_API_KEY","ELEVENLABS_VOICE_ID","ELEVENLABS_MODEL_ID"),
         pilot:env.PROF_AVATAR_PILOT_ENABLED==="true" && env.PROF_AVATAR_PAID_ENABLED!=="true" &&
           Buffer.byteLength(env.PROF_AVATAR_ACCESS_SECRET||"","utf8")>=32
@@ -740,7 +707,7 @@ exports.handler = async function(event) {
 };
 
 /* =========================================================
-   END — CENTRAL AI BACKEND V1.3.0
+   END — CENTRAL AI BACKEND V1.4.0
    BSS1815 PRO-MAX DMP
    DEVAN DEVAN NÈT
    ========================================================= */

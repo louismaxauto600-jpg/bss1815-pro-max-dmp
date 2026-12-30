@@ -383,6 +383,7 @@ html.compact #aiResponse{min-height:40px;max-height:235px;overflow:auto;overflow
 
 </footer>
 
+<script src="/bss-central-ai.js?v=1"></script>
 <script src="/bss-reply-voice.js?v=viseme8"></script>
 <script>
 "use strict";
@@ -849,8 +850,6 @@ function buildMessage(request){
 
   return [
 
-    "You are Prof Avatar at BSS1815 PRO-MAX DMP. Answer the student directly in the requested language.",
-
     "Project: "+project.name,
 
     "Context: "+project.context,
@@ -875,137 +874,35 @@ async function askAI(request){
 
   validateRequest(request);
 
-  const controller=new AbortController();
-
-  const timer=setTimeout(
-
-    ()=>controller.abort(),
-
-    50000
-
-  );
-
   try{
 
-    const response=await fetch(
+    const data=await window.bssCentralAI.ask({
 
-      ENDPOINTS[request.provider],
+      requestVoice:true, message:buildMessage(request),
 
-      {
+      language:request.language,
 
-        method:"POST",
+      mode:request.tool,
 
-        headers:{
+      provider:request.provider,
 
-          "Content-Type":"application/json"
+      project:request.project,
 
-        },
+      school:request.school,
 
-        signal:controller.signal,
+      role:request.project==="academy" || request.tool==="tutor"
+        ? "professor"
+        : "customer-service"
 
-        body:JSON.stringify({
-
-          requestVoice:true, message:buildMessage(request),
-
-          language:request.language,
-
-          mode:request.tool,
-
-          provider:request.provider,
-
-          project:request.project,
-
-          school:request.school
-
-        })
-
-      }
-
-    );
-
-    let data;
-
-    try{
-
-      data=await response.json();
-
-    }catch{
-
-      throw new Error(
-
-        "Invalid API response: HTTP "+response.status
-
-      );
-
-    }
-
-    if(!data || typeof data!=="object"){
-
-      throw new Error(t("noAnswer"));
-
-    }
-
-    if(!response.ok || data.success!==true){
-
-      const detail=typeof data.error==="string"
-
-        ? data.error
-
-        : data.error?.message;
-
-      throw new Error(
-
-        detail || "HTTP "+response.status
-
-      );
-
-    }
-
-    const answer=[
-
-      data.answer,
-
-      data.reply,
-
-      data.response,
-
-      data.content,
-
-      data.text,
-
-      data.message
-
-    ].find(value=>
-
-      typeof value==="string" && value.trim()
-
-    );
-
-    if(!answer){
-
-      throw new Error(t("noAnswer"));
-
-    }
+    });
 
     return {
 
-      answer,
+      answer:data.answer,
 
-      voicePass:data.voicePass, provider:data.provider ||
+      voicePass:data.voicePass,
 
-        (
-
-          {
-
-            openai:"OpenAI",
-
-            gemini:"Google Gemini",
-
-            professor:"AI Professor"
-
-          }[request.provider]
-
-        ),
+      provider:data.provider || request.provider,
 
       model:data.model || "",
 
@@ -1015,17 +912,7 @@ async function askAI(request){
 
   }catch(error){
 
-    if(error.name==="AbortError"){
-
-      throw new Error(t("timeout"));
-
-    }
-
-    throw error;
-
-  }finally{
-
-    clearTimeout(timer);
+    throw new Error(window.bssCentralAI.message(error,request.language));
 
   }
 
@@ -1380,13 +1267,28 @@ const project=params.get("project");
 
 const language=params.get("lang");
 
+// Schools can also be opened by their short name, e.g. ?project=journalism
+const SCHOOL_LINKS=Object.freeze({
+  "real-estate":"Real Estate School",
+  insurance:"Insurance School",
+  journalism:"Journalism School",
+  technology:"School of Technology",
+  "ai-school":"Beat Maker AI School"
+});
+
 if(project && has(PROJECTS,project)){
 
   state.project=project;
 
+}else if(project && has(SCHOOL_LINKS,project)){
+
+  state.project="academy";
+
 }
 
-const school=params.get("school");
+const school=project && has(SCHOOL_LINKS,project)
+  ? SCHOOL_LINKS[project]
+  : params.get("school");
 if(state.project==="academy"){
   if(Array.from($("school").options).some(option=>option.value===school)){
     $("school").value=school;
