@@ -131,17 +131,6 @@ section h2{
   text-align:center
 }
 
-.customer-service video{
-  display:block;
-  width:min(100%,600px);
-  height:auto;
-  margin:20px auto;
-  border:2px solid #ff7900;
-  border-radius:20px;
-  background:#000;
-  box-sizing:border-box
-}
-
 .customer-service .btn{
   max-width:600px;
   margin:15px auto
@@ -234,30 +223,18 @@ footer{
   id="customer-service"
   class="customer-service">
 
-  <h2>PROF AVATAR — CUSTOMER SERVICE</h2>
-
-  <video
-    id="customerServiceVideo"
-    controls
-    playsinline
-    preload="metadata">
-
-    <source
-      src="/customer-service-avatar.mp4"
-      type="video/mp4">
-
-  </video>
+  <h2>CUSTOMER SERVICE</h2>
 
   <p>
     Asistans ak oryantasyon pou vizitè
-    platfòm BSS1815 la.
+    platfòm BSS1815 la. Poze kesyon ou alekri.
   </p>
 
-  <a class="btn" href="/#customer-service">
+  <a class="btn" href="/customer-service?lang=ht#question">
     CONTACT CUSTOMER SERVICE
   </a>
 
-  <a class="btn" href="https://bss1815pro-maxdmp.com/ai-center?project=leogane-info&amp;lang=ht">
+  <a class="btn" href="/ai-center?project=leogane-info&amp;lang=ht">
     🤖 PALE AK AI CENTER — PROF AVATAR
   </a>
 
@@ -311,13 +288,11 @@ footer{
 
 </footer>
 
+<script src="/bss-central-ai.js?v=1"></script>
 <script>
 "use strict";
 
 /* CENTRAL AI API — BSS1815 PRO-MAX DMP */
-
-const CENTRAL_AI_API =
-"/.netlify/functions/central-ai";
 
 const LEOGANE_PROJECT = Object.freeze({
   project:"leogane-info",
@@ -383,92 +358,13 @@ async function askCentralAI(question){
 
   }
 
-  const controller=new AbortController();
+  const data=await window.bssCentralAI.ask({
+    message:question.trim(),
+    role:"customer-service",
+    ...LEOGANE_PROJECT
+  });
 
-  const timer=setTimeout(
-    ()=>controller.abort(),
-    50000
-  );
-
-  try{
-
-    const response=await fetch(
-      CENTRAL_AI_API,
-      {
-        method:"POST",
-        cache:"no-store",
-        headers:{
-          "Content-Type":"application/json",
-          "Accept":"application/json"
-        },
-        signal:controller.signal,
-        body:JSON.stringify({
-          message:question.trim(),
-          project:LEOGANE_PROJECT.project,
-          school:LEOGANE_PROJECT.school,
-          language:LEOGANE_PROJECT.language,
-          provider:LEOGANE_PROJECT.provider,
-          mode:LEOGANE_PROJECT.mode
-        })
-      }
-    );
-
-    let data;
-
-    try{
-
-      data=await response.json();
-
-    }catch(error){
-
-      if(error.name==="AbortError")throw error;
-
-      throw new Error(
-        "Repons API envalid — HTTP "+response.status
-      );
-
-    }
-
-    if(
-      !response.ok ||
-      !data ||
-      data.success!==true
-    ){
-
-      throw new Error(
-        typeof data?.error==="string"
-        ? data.error
-        : "HTTP "+response.status
-      );
-
-    }
-
-    const answer=[
-      data.answer,
-      data.reply,
-      data.response,
-      data.content,
-      data.text
-    ].find(
-      value=>typeof value==="string" &&
-      value.trim()
-    );
-
-    if(!answer){
-
-      throw new Error(
-        "API santral la pa retounen repons."
-      );
-
-    }
-
-    return answer;
-
-  }finally{
-
-    clearTimeout(timer);
-
-  }
+  return data.answer;
 
 }
 
@@ -508,12 +404,9 @@ async function sendQuestion(){
   }catch(error){
 
     bubble.textContent=
-    "KONEKSYON AK BSS1815 PRO-MAX DMP ECHWE — "+
-    (
-      error.name==="AbortError"
-      ? "Tan koneksyon an ekspire."
-      : error.message
-    );
+    error.code
+    ? window.bssCentralAI.message(error,LEOGANE_PROJECT.language)
+    : error.message;
 
     if(!input.value){
 

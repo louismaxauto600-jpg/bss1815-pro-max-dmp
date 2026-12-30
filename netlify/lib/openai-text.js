@@ -1,7 +1,7 @@
 /* =========================================================
    BSS1815 PRO-MAX DMP
    CENTRAL OPENAI API
-   FILE: netlify/functions/ai.js
+   FILE: netlify/lib/openai-text.js
    VERSION: 2.0.0
    ========================================================= */
 
@@ -40,7 +40,7 @@ function json(statusCode, data) {
   };
 }
 
-exports.handler = async function (event) {
+exports.handle = async function (event) {
 
   if (event.httpMethod !== "POST") {
     return json(405, {
@@ -251,7 +251,7 @@ DEVAN DEVAN NÈT.
        ========================================== */
 
     const response = await fetch(
-      "https://api.openai.com/v1/responses",
+      (process.env.OPENAI_BASE_URL?.trim() || "https://api.openai.com/v1").replace(/\/+$/, "") + "/responses",
       {
         method: "POST",
 

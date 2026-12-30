@@ -262,7 +262,7 @@
 
           if (
             d.type === "agent.state_updated" &&
-            d.state === "speaking"
+            d.new_state === "talking"
           ) {
 
             pending.started = true;
@@ -274,7 +274,7 @@
             (
               d.type === "agent.state_updated" &&
               pending.started &&
-              ["idle", "listening"].includes(d.state)
+              ["idle", "listening"].includes(d.new_state)
             )
           ) {
 

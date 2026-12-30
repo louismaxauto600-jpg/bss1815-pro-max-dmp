@@ -1,5 +1,5 @@
 import {verify} from "node:crypto";
-import central from "./central-ai.js";
+import central from "../lib/central-ai-core.js";
 const project="briyant-soley-signo-1815";
 const url="https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com";
 let keys, until=0;

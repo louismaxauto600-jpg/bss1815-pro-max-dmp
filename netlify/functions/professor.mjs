@@ -20,6 +20,9 @@
    GEMINI 3.5 FLASH-LITE
 ========================================================= */
 
+import gemini from "../lib/gemini-text.js";
+import contexts from "../lib/central-contexts.js";
+
 export default async (request) => {
 
   /* =====================================================
@@ -27,12 +30,7 @@ export default async (request) => {
   ===================================================== */
 
   const origin = request.headers.get("Origin");
-  const allowed = new Set([
-    "https://bss1815pro-maxdmp.com",
-    "https://www.bss1815pro-maxdmp.com",
-    ...String(process.env.AI_ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(s => s.startsWith("https://"))
-  ]);
-  if (origin && !allowed.has(origin)) {
+  if (!contexts.originAllowed(origin, new URL(request.url).host)) {
     return new Response(null, { status: 403, headers: { Vary: "Origin" } });
   }
   const headers = {
@@ -76,35 +74,6 @@ export default async (request) => {
 
 
   try {
-
-    /* =====================================================
-       GEMINI API KEY
-       READ ONLY FROM NETLIFY
-    ===================================================== */
-
-    const GEMINI_API_KEY =
-      process.env.GEMINI_API_KEY?.trim();
-
-
-    if (!GEMINI_API_KEY) {
-
-      console.error(
-        "BSS1815 PROFESSOR: GEMINI_API_KEY missing."
-      );
-
-      return new Response(
-        JSON.stringify({
-          success: false,
-          error:
-            "GEMINI_API_KEY pa disponib nan Netlify Runtime."
-        }),
-        {
-          status: 500,
-          headers
-        }
-      );
-    }
-
 
     /* =====================================================
        READ REQUEST BODY
@@ -235,260 +204,30 @@ Keep answers clear, friendly, professional and useful.
 
 
     /* =====================================================
-       GEMINI MODEL
-
-       Current BSS1815 target:
-       Gemini 3.5 Flash-Lite
+       GEMINI REQUEST — SHARED WITH THE CENTRAL AI
+       The key is read on the server only and never returned.
     ===================================================== */
 
-    const MODEL = "gemini-3.5-flash-lite";
+    const result = await gemini.generate({
+      message: userMessage.trim(),
+      instruction: systemInstruction
+    });
 
-    const GEMINI_URL =
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
-
-
-    /* =====================================================
-       GEMINI REQUEST
-
-       IMPORTANT:
-       Authorization is sent using:
-       x-goog-api-key
-
-       The key is NOT placed in frontend code.
-       The key is NOT returned to browser.
-    ===================================================== */
-
-    const geminiResponse = await fetch(
-      GEMINI_URL,
-      {
-        method: "POST",
-
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": GEMINI_API_KEY
-        },
-
-        body: JSON.stringify({
-
-          system_instruction: {
-            parts: [
-              {
-                text: systemInstruction
-              }
-            ]
-          },
-
-          contents: [
-            {
-              role: "user",
-              parts: [
-                {
-                  text: userMessage.trim()
-                }
-              ]
-            }
-          ],
-
-          generationConfig: {
-            temperature: 0.6,
-            topP: 0.9,
-            maxOutputTokens: 1024
-          }
-
-        })
-      }
-    );
-
-
-    /* =====================================================
-       READ GOOGLE RESPONSE
-    ===================================================== */
-
-    const rawGoogleResponse =
-      await geminiResponse.text();
-
-
-    let geminiData = {};
-
-    try {
-
-      geminiData =
-        rawGoogleResponse
-          ? JSON.parse(rawGoogleResponse)
-          : {};
-
-    } catch (error) {
-
-      console.error(
-        "BSS1815 PROFESSOR: Google returned non-JSON.",
-        rawGoogleResponse
-      );
-
+    if (!result.answer) {
       return new Response(
         JSON.stringify({
           success: false,
-          error:
-            "Gemini returned an invalid response.",
-          status: geminiResponse.status
+          error: "GEMINI_" + result.reason
         }),
         {
-          status: 502,
+          status: [429, 503, 504].includes(result.status) ? result.status : 502,
           headers
         }
       );
     }
 
-
-    /* =====================================================
-       GEMINI ERROR
-    ===================================================== */
-
-    if (!geminiResponse.ok) {
-
-      const googleMessage =
-        geminiData?.error?.message ||
-        geminiData?.message ||
-        "Gemini request failed.";
-
-
-      console.error(
-        "BSS1815 PROFESSOR GEMINI ERROR:",
-        {
-          status: geminiResponse.status,
-          statusText: geminiResponse.statusText,
-          message: googleMessage
-        }
-      );
-
-
-      /* -------------------------------------------------
-         AUTHORIZATION ERROR
-      ------------------------------------------------- */
-
-      if (
-        geminiResponse.status === 401 ||
-        geminiResponse.status === 403
-      ) {
-
-        return new Response(
-          JSON.stringify({
-            success: false,
-            error:
-              `HTTP ${geminiResponse.status} — GEMINI AUTHORIZATION REFIZE.`,
-            details: /API.key.*(invalid|expired|not valid|leaked)/i.test(googleMessage) ? "API key not valid" : "",
-            model: MODEL
-          }),
-          {
-            status: geminiResponse.status,
-            headers
-          }
-        );
-      }
-
-
-      /* -------------------------------------------------
-         MODEL NOT FOUND
-      ------------------------------------------------- */
-
-      if (geminiResponse.status === 404) {
-
-        return new Response(
-          JSON.stringify({
-            success: false,
-            error:
-              `Gemini model ${MODEL} pa disponib pou request sa a.`,
-            details: /API.key.*(invalid|expired|not valid|leaked)/i.test(googleMessage) ? "API key not valid" : "",
-            model: MODEL
-          }),
-          {
-            status: 502,
-            headers
-          }
-        );
-      }
-
-
-      /* -------------------------------------------------
-         RATE LIMIT
-      ------------------------------------------------- */
-
-      if (geminiResponse.status === 429) {
-
-        return new Response(
-          JSON.stringify({
-            success: false,
-            error:
-              "Gemini rate limit oswa quota rive.",
-            details: /API.key.*(invalid|expired|not valid|leaked)/i.test(googleMessage) ? "API key not valid" : "",
-            model: MODEL
-          }),
-          {
-            status: 429,
-            headers
-          }
-        );
-      }
-
-
-      /* -------------------------------------------------
-         OTHER GEMINI ERROR
-      ------------------------------------------------- */
-
-      return new Response(
-        JSON.stringify({
-          success: false,
-          error:
-            `Gemini API HTTP ${geminiResponse.status}.`,
-          details: /API.key.*(invalid|expired|not valid|leaked)/i.test(googleMessage) ? "API key not valid" : "",
-          model: MODEL
-        }),
-        {
-          status: 502,
-          headers
-        }
-      );
-    }
-
-
-    /* =====================================================
-       EXTRACT GEMINI ANSWER
-    ===================================================== */
-
-    const parts =
-      geminiData?.candidates?.[0]?.content?.parts ?? [];
-
-
-    const answer =
-      parts
-        .map((part) => part?.text || "")
-        .join("")
-        .trim();
-
-
-    /* =====================================================
-       NO TEXT RESPONSE
-    ===================================================== */
-
-    if (!answer) {
-
-      console.error(
-        "BSS1815 PROFESSOR: Gemini returned no text.",
-        geminiData?.candidates?.[0]?.finishReason
-      );
-
-      return new Response(
-        JSON.stringify({
-          success: false,
-          error:
-            "Gemini reponn, men li pa retounen okenn tèks.",
-          model: MODEL
-        }),
-        {
-          status: 502,
-          headers
-        }
-      );
-    }
+    const answer = result.answer;
+    const MODEL = result.model;
 
 
     /* =====================================================

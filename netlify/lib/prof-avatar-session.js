@@ -87,7 +87,10 @@ async function createSession({
       ? avatars[k]
       : undefined;
 
+  // Sandbox sessions accept only LiveAvatar's public test avatar. The saved
+  // project avatars are used as soon as paid sessions are enabled.
   const avatarId =
+    (sandbox && "dd73ea75-1218-4ef3-92ce-606d5f7fbc0a") ||
     own(schoolKey) ||
     own(lookup) ||
     process.env.LIVEAVATAR_AVATAR_ID;
