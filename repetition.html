@@ -1,3 +1,126 @@
 <!DOCTYPE html>
-<html lang="ht"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REPETISYON | BSS1815 PRO-MAX DMP</title><style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#080808,#321b0d,#080808);color:#ff914d;font-family:Arial,sans-serif;min-height:100vh}header,footer{text-align:center;padding:28px;border-bottom:1px solid #ff914d}main{max-width:1200px;margin:auto;padding:20px}nav{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}section,.notice{background:#17110d;border:1px solid #995527;border-radius:12px;padding:20px;margin-bottom:20px}button,a{background:#ff914d;color:#080808;border:0;border-radius:7px;padding:12px;font-weight:bold;text-decoration:none;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;background:#080808;color:#ff914d;border:1px solid #995527;border-radius:6px;font:inherit}label{display:block}[hidden]{display:none!important}nav button[aria-pressed=true]{outline:2px solid #ff914d;outline-offset:3px;background:#080808;color:#ff914d}</style></head><body><header><strong>BSS1815 PRO-MAX DMP</strong><h1>MODIL REPETISYON</h1><h2>BRIYANT SOLÈY SIGNO 1815</h2><p>DEVAN DEVAN NÈT</p><a href="/">AKÈY</a></header><main><div class="notice" role="status">VÈSYON PRELIMINÈ — Backend poko valide. Tout anrejistreman ak operasyon finansye bloke.</div><nav><button type="button" data-tab="dashboard" aria-pressed="true">DASHBOARD</button><button type="button" data-tab="rehearsal" aria-pressed="false">REPETISYON</button><button type="button" data-tab="musicians" aria-pressed="false">MIZISYEN</button><button type="button" data-tab="attendance" aria-pressed="false">PREZANS</button><button type="button" data-tab="payments" aria-pressed="false">PEMAN</button><button type="button" data-tab="expenses" aria-pressed="false">DEPANS</button><button type="button" data-tab="reports" aria-pressed="false">RAPÒ PDF</button><button type="button" data-tab="security" aria-pressed="false">SEKIRITE</button><button type="button" data-tab="videos" aria-pressed="false">YOUTUBE</button></nav><section id="dashboard" ><h2>DASHBOARD</h2><p>Bidjè prevwa: <strong>15,000 HTG</strong></p><p>Peman: — | Depans: — | Balans: —</p></section><section id="rehearsal" hidden><h2>REPETISYON</h2><form><label>Dat<input type=date required></label><label>Kote<input value='Carrefour Signo' required></label><label>Bidjè HTG<input type=number value=15000 min=1 required></label><button disabled>ANREJISTRE</button></form></section><section id="musicians" hidden><h2>MIZISYEN</h2><form><label>Non konplè<input required></label><label>Telefòn<input type=tel></label><label>Enstriman<input required></label><button disabled>AJOUTE</button></form></section><section id="attendance" hidden><h2>PREZANS</h2><form><label>Repetisyon<select required><option value=''>Chwazi repetisyon</option></select></label><label>Mizisyen<select required><option value=''>Chwazi mizisyen</option></select></label><label>Estati<select><option>PREZAN</option><option>ABSAN</option><option>ANRETA</option></select></label><button disabled>ANREJISTRE</button></form></section><section id="payments" hidden><h2>PEMAN</h2><form><label>Repetisyon<select required><option value=''>Chwazi repetisyon</option></select></label><label>Mizisyen<select required><option value=''>Chwazi mizisyen</option></select></label><label>Montan HTG<input type=number min=.01 step=.01 required></label><label>Non resevè<input required></label><label>Siyati<input required></label><button disabled>VERIFYE SMS EPI ANREJISTRE</button></form><p>Doub peman entèdi.</p></section><section id="expenses" hidden><h2>DEPANS</h2><form><label>Repetisyon<select required><option value=''>Chwazi repetisyon</option></select></label><label>Deskripsyon<textarea required></textarea></label><label>Montan HTG<input type=number min=.01 step=.01 required></label><label>Non resevè<input required></label><label>Siyati<input required></label><button disabled>VERIFYE SMS EPI ANREJISTRE</button></form></section><section id="reports" hidden><h2>RAPÒ PDF</h2><p>Pa gen done verifye.</p><button disabled>JENERE PDF</button> <button disabled>VOYE WHATSAPP</button></section><section id="security" hidden><h2>SEKIRITE</h2><p>ADMIN: ajoute sèlman. SUPER ADMIN: ajoute, modifye, efase.</p><p>SMS obligatwa pou tout operasyon finansye. Règ sèvè poko konekte.</p><h3>ISTORIK</h3><p>Pa gen done verifye.</p></section><section id="videos" hidden><h2>YOUTUBE</h2><form><label>Lyen YouTube<input type=url required></label><button disabled>AJOUTE VIDEYO</button></form></section></main><footer><strong>BRIYANT SOLÈY SIGNO 1815</strong><p>Bati pou Jodi a, Pare pou Demen.</p></footer><script>"use strict";document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==b.dataset.tab);document.querySelectorAll("nav button").forEach(n=>n.setAttribute("aria-pressed",String(n===b)))}));document.querySelectorAll("form").forEach(f=>f.addEventListener("submit",e=>e.preventDefault()));</script></body></html>
+<html lang="ht"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REPETISYON | BSS1815 PRO-MAX DMP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#000,#3a1c00,#000);color:#ff914d;font-family:Arial,sans-serif;min-height:100vh}
+header,footer{text-align:center;padding:24px;border-bottom:1px solid #ff914d}footer{border-top:1px solid #ff914d;border-bottom:0}
+header img{width:min(320px,85vw);border-radius:14px}main{max-width:1200px;margin:auto;padding:20px}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}section,.notice{background:#140d08;border:1px solid #995527;border-radius:12px;padding:20px;margin-bottom:20px}
+button,a.btn{background:#ff914d;color:#000;border:0;border-radius:7px;padding:12px;font-weight:bold;text-decoration:none;cursor:pointer;display:inline-block}
+button:disabled{opacity:.45}input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;background:#000;color:#ff914d;border:1px solid #995527;border-radius:6px;font:inherit}
+[hidden]{display:none!important}nav button[aria-pressed=true]{outline:2px solid #ff914d;background:#000;color:#ff914d}
+li{margin:8px 0;word-break:break-word}.msg{font-weight:bold}
+</style></head><body>
+<header><img src="bss1815-repetisyon.webp" alt="REPETISYON">
+<p><strong>BSS1815 PRO-MAX DMP</strong></p><h1>MODIL REPETISYON</h1><h2>BRIYANT SOLÈY SIGNO 1815</h2><p>DEVAN DEVAN NÈT</p>
+<a class="btn" href="/">AKÈY</a> <button id="logout" hidden>DEKONEKTE</button></header>
+<main>
+<div class="notice"><p id="status" class="msg">Konekte kòm admin pou w kòmanse.</p>
+<form id="loginForm"><label>Imèl admin<input id="email" type="email" required></label>
+<label>Modpas<input id="password" type="password" required></label><button>KONEKTE</button></form></div>
+
+<nav>
+<button data-tab="dashboard" aria-pressed="true">DASHBOARD</button><button data-tab="rehearsal" aria-pressed="false">REPETISYON</button>
+<button data-tab="musicians" aria-pressed="false">MIZISYEN</button><button data-tab="attendance" aria-pressed="false">PREZANS</button>
+<button data-tab="payments" aria-pressed="false">PEMAN</button><button data-tab="expenses" aria-pressed="false">DEPANS</button>
+<button data-tab="reports" aria-pressed="false">RAPÒ</button><button data-tab="security" aria-pressed="false">SEKIRITE</button>
+<button data-tab="videos" aria-pressed="false">YOUTUBE</button></nav>
+
+<section id="dashboard"><h2>DASHBOARD</h2><p>Bidjè total: <strong id="dBudget">—</strong></p>
+<p>Peman: <strong id="dPay">—</strong> | Depans: <strong id="dExp">—</strong> | Balans: <strong id="dBal">—</strong></p></section>
+
+<section id="rehearsal" hidden><h2>REPETISYON</h2><form id="rehearsalForm">
+<label>Dat<input name="date" type="date" required></label><label>Kote<input name="location" value="Carrefour Signo" required></label>
+<label>Bidjè HTG<input name="budget" type="number" value="15000" min="1" required></label><button>ANREJISTRE</button></form><ul id="rehearsalList"></ul></section>
+
+<section id="musicians" hidden><h2>MIZISYEN</h2><form id="musicianForm">
+<label>Non konplè<input name="name" required></label><label>Telefòn<input name="phone" type="tel"></label>
+<label>Enstriman<input name="instrument" required></label><button>AJOUTE</button></form><ul id="musicianList"></ul></section>
+
+<section id="attendance" hidden><h2>PREZANS</h2><form id="attendanceForm">
+<label>Repetisyon<select name="rehearsalId" class="rehearsalSelect" required></select></label>
+<label>Mizisyen<select name="musicianId" class="musicianSelect" required></select></label>
+<label>Estati<select name="status"><option>PREZAN</option><option>ABSAN</option><option>ANRETA</option></select></label>
+<button>ANREJISTRE</button></form><ul id="attendanceList"></ul></section>
+
+<section id="payments" hidden><h2>PEMAN $</h2><form id="paymentForm">
+<label>Repetisyon<select name="rehearsalId" class="rehearsalSelect" required></select></label>
+<label>Mizisyen<select name="musicianId" class="musicianSelect" required></select></label>
+<label>Montan HTG<input name="amount" type="number" min="0.01" step="0.01" required></label>
+<label>Non resevè<input name="receiverName" required></label><label>Siyati<input name="signature" required></label>
+<button>ANREJISTRE PEMAN + SMS ADMIN</button></form><p>Doub peman entèdi.</p><ul id="paymentList"></ul></section>
+
+<section id="expenses" hidden><h2>DEPANS $</h2><form id="expenseForm">
+<label>Repetisyon<select name="rehearsalId" class="rehearsalSelect" required></select></label>
+<label>Deskripsyon<textarea name="description" required></textarea></label>
+<label>Montan HTG<input name="amount" type="number" min="0.01" step="0.01" required></label>
+<label>Non resevè<input name="receiverName" required></label><label>Siyati<input name="signature" required></label>
+<button>ANREJISTRE DEPANS + SMS ADMIN</button></form><ul id="expenseList"></ul></section>
+
+<section id="reports" hidden><h2>RAPÒ</h2><p id="reportText">Pa gen done.</p><button id="printReport" type="button">ENPRIME / SOVE PDF</button></section>
+
+<section id="security" hidden><h2>SEKIRITE</h2><p>ADMIN: ajoute sèlman. SUPER ADMIN: ajoute, modifye, efase.</p>
+<p>PEMAN ak DEPANS pase nan sèvè a sèlman, epi SMS ale bay tout admin yo.</p><h3>ISTORIK PEMAN / DEPANS</h3><ul id="historyList"></ul></section>
+
+<section id="videos" hidden><h2>YOUTUBE</h2><form id="videoForm"><label>Lyen YouTube<input name="url" type="url" required></label>
+<button>AJOUTE VIDEYO</button></form><ul id="videoList"></ul></section>
+</main>
+<footer><strong>BRIYANT SOLÈY SIGNO 1815</strong><p>Bati pou Jodi a, Pare pou Demen.</p></footer>
+
+<script type="module">
+import {app,db,auth} from "./firebase.js";
+import {signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import {collection,addDoc,doc,setDoc,onSnapshot,serverTimestamp,query,orderBy} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-functions.js";
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const col=n=>collection(db,"bss_repetition","registry",n);
+const functions=getFunctions(app);
+let user=null,rehearsals=[],musicians=[],payments=[],expenses=[];
+const money=n=>Number(n||0).toLocaleString("fr-HT")+" HTG";
+const say=t=>$("#status").textContent=t;
+
+$$("nav button").forEach(b=>b.onclick=()=>{$$("main section").forEach(s=>s.hidden=s.id!==b.dataset.tab);
+$$("nav button").forEach(n=>n.setAttribute("aria-pressed",String(n===b)))});
+
+$("#loginForm").onsubmit=async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,$("#email").value,$("#password").value)}catch(err){say("Erè koneksyon: "+err.message)}};
+$("#logout").onclick=()=>signOut(auth);
+$("#printReport").onclick=()=>window.print();
+
+function fillSelects(){$$(".rehearsalSelect").forEach(s=>s.innerHTML=rehearsals.map(r=>`<option value="${r.id}">${r.date||""} - ${r.location||""}</option>`).join(""));
+$$(".musicianSelect").forEach(s=>s.innerHTML=musicians.map(m=>`<option value="${m.id}">${m.name}</option>`).join(""))}
+function render(){
+$("#rehearsalList").innerHTML=rehearsals.map(r=>`<li>${r.date} | ${r.location} | ${money(r.budget)} | ${r.status}</li>`).join("");
+$("#musicianList").innerHTML=musicians.map(m=>`<li>${m.name} | ${m.instrument||""} | ${m.phone||""} | ${m.status}</li>`).join("");
+$("#paymentList").innerHTML=payments.map(p=>`<li>$ ${money(p.amount)} | ${p.receiverName||""}</li>`).join("");
+$("#expenseList").innerHTML=expenses.map(p=>`<li>$ ${money(p.amount)} | ${p.description||""} | ${p.receiverName||""}</li>`).join("");
+$("#historyList").innerHTML=[...payments.map(p=>"PEMAN $ "+money(p.amount)),...expenses.map(p=>"DEPANS $ "+money(p.amount))].map(x=>`<li>${x}</li>`).join("");
+const budget=rehearsals.reduce((a,r)=>a+Number(r.budget||0),0),pay=payments.reduce((a,p)=>a+Number(p.amount||0),0),exp=expenses.reduce((a,p)=>a+Number(p.amount||0),0);
+$("#dBudget").textContent=money(budget);$("#dPay").textContent=money(pay);$("#dExp").textContent=money(exp);$("#dBal").textContent=money(budget-pay-exp);
+$("#reportText").textContent=`Bidjè: ${money(budget)} | Peman: ${money(pay)} | Depans: ${money(exp)} | Balans: ${money(budget-pay-exp)}`;
+fillSelects()}
+function watch(name,fn){onSnapshot(query(col(name),orderBy("createdAt","desc")),s=>{fn(s.docs.map(d=>({id:d.id,...d.data()})));render()},
+err=>say("Ou konekte, men ou poko admin aktif: "+err.message))}
+
+onAuthStateChanged(auth,u=>{user=u;$("#logout").hidden=!u;$("#loginForm").hidden=!!u;
+if(!u){say("Konekte kòm admin pou w kòmanse.");return} say("Konekte: "+u.email);
+watch("rehearsals",v=>rehearsals=v);watch("musicians",v=>musicians=v);watch("payments",v=>payments=v);watch("expenses",v=>expenses=v);
+watch("attendance",v=>$("#attendanceList").innerHTML=v.map(a=>`<li>${a.musicianId} | ${a.status}</li>`).join(""));
+watch("videos",v=>$("#videoList").innerHTML=v.map(a=>`<li><a href="${a.url}" target="_blank">${a.url}</a></li>`).join(""))});
+
+const data=f=>Object.fromEntries(new FormData(f));
+async function guard(fn){if(!user)return say("Ou dwe konekte anvan.");try{await fn();say("Anrejistre ✅")}catch(err){say("Erè: "+err.message)}}
+
+$("#rehearsalForm").onsubmit=e=>{e.preventDefault();const d=data(e.target);guard(()=>addDoc(col("rehearsals"),
+{date:d.date,location:d.location,budget:Number(d.budget),currency:"HTG",status:"OPEN",createdBy:user.uid,createdAt:serverTimestamp()}))};
+$("#musicianForm").onsubmit=e=>{e.preventDefault();const d=data(e.target);guard(()=>addDoc(col("musicians"),
+{name:d.name,phone:d.phone,instrument:d.instrument,status:"POKO_VERIFYE",createdBy:user.uid,createdAt:serverTimestamp()}))};
+$("#attendanceForm").onsubmit=e=>{e.preventDefault();const d=data(e.target);guard(()=>setDoc(doc(db,"bss_repetition","registry","attendance",d.rehearsalId+"_"+d.musicianId),
+{rehearsalId:d.rehearsalId,musicianId:d.musicianId,status:d.status,createdBy:user.uid,createdAt:serverTimestamp()}))};
+$("#videoForm").onsubmit=e=>{e.preventDefault();const d=data(e.target);guard(()=>addDoc(col("videos"),
+{url:d.url,createdBy:user.uid,createdAt:serverTimestamp()}))};
+$("#paymentForm").onsubmit=e=>{e.preventDefault();const d=data(e.target);d.amount=Number(d.amount);
+guard(()=>httpsCallable(functions,"createPayment")(d))};
+$("#expenseForm").onsubmit=e=>{e.preventDefault();const d=data(e.target);d.amount=Number(d.amount);
+guard(()=>httpsCallable(functions,"createExpense")(d))};
+</script></body></html>
