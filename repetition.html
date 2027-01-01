@@ -1,23 +1,25 @@
 <!DOCTYPE html>
 <html lang="ht"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>REPETISYON | BSS1815 PRO-MAX DMP</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#000,#3a1c00,#000);color:#ff914d;font-family:Arial,sans-serif;min-height:100vh}
 header,footer{text-align:center;padding:24px;border-bottom:1px solid #ff914d}footer{border-top:1px solid #ff914d;border-bottom:0}
 header img{width:min(320px,85vw);border-radius:14px}main{max-width:1200px;margin:auto;padding:20px}
 nav{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}section,.notice{background:#140d08;border:1px solid #995527;border-radius:12px;padding:20px;margin-bottom:20px}
-button,a.btn{background:#ff914d;color:#000;border:0;border-radius:7px;padding:12px;font-weight:bold;text-decoration:none;cursor:pointer;display:inline-block}
-button:disabled{opacity:.45}input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;background:#000;color:#ff914d;border:1px solid #995527;border-radius:6px;font:inherit}
-[hidden]{display:none!important}nav button[aria-pressed=true]{outline:2px solid #ff914d;background:#000;color:#ff914d}
-li{margin:8px 0;word-break:break-word}.msg{font-weight:bold}
+button,a.btn{background:#ff914d!important;color:#000!important;border:0;border-radius:7px;padding:12px;font-weight:bold;text-decoration:none;cursor:pointer;display:inline-block}
+button:disabled{opacity:.45}input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;background:#000!important;color:#ff914d!important;border:1px solid #995527;border-radius:6px;font:inherit;color-scheme:dark}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #000 inset;-webkit-text-fill-color:#ff914d}
+[hidden]{display:none!important}nav button[aria-pressed=true]{outline:2px solid #ff914d;background:#000!important;color:#ff914d!important}
+li{margin:8px 0;word-break:break-word}.msg{font-weight:bold}a{color:#ff914d}
 </style></head><body>
 <header><img src="bss1815-repetisyon.webp" alt="REPETISYON">
 <p><strong>BSS1815 PRO-MAX DMP</strong></p><h1>MODIL REPETISYON</h1><h2>BRIYANT SOLÈY SIGNO 1815</h2><p>DEVAN DEVAN NÈT</p>
 <a class="btn" href="/">AKÈY</a> <button id="logout" hidden>DEKONEKTE</button></header>
 <main>
-<div class="notice"><p id="status" class="msg">Konekte kòm admin pou w kòmanse.</p>
-<form id="loginForm"><label>Imèl admin<input id="email" type="email" required></label>
-<label>Modpas<input id="password" type="password" required></label><button>KONEKTE</button></form></div>
+<div class="notice"><p id="status" class="msg">N ap verifye sesyon Super Admin ou a...</p>
+<form id="loginForm" hidden><label>Imèl admin<input id="email" type="email" autocomplete="email" required></label>
+<label>Modpas<input id="password" type="password" autocomplete="current-password" required></label><button>KONEKTE</button></form></div>
 
 <nav>
 <button data-tab="dashboard" aria-pressed="true">DASHBOARD</button><button data-tab="rehearsal" aria-pressed="false">REPETISYON</button>
@@ -26,8 +28,8 @@ li{margin:8px 0;word-break:break-word}.msg{font-weight:bold}
 <button data-tab="reports" aria-pressed="false">RAPÒ</button><button data-tab="security" aria-pressed="false">SEKIRITE</button>
 <button data-tab="videos" aria-pressed="false">YOUTUBE</button></nav>
 
-<section id="dashboard"><h2>DASHBOARD</h2><p>Bidjè total: <strong id="dBudget">—</strong></p>
-<p>Peman: <strong id="dPay">—</strong> | Depans: <strong id="dExp">—</strong> | Balans: <strong id="dBal">—</strong></p></section>
+<section id="dashboard"><h2>DASHBOARD</h2><p>Bidjè total: <strong id="dBudget">0 HTG</strong></p>
+<p>Peman: <strong id="dPay">0 HTG</strong> | Depans: <strong id="dExp">0 HTG</strong> | Balans: <strong id="dBal">0 HTG</strong></p></section>
 
 <section id="rehearsal" hidden><h2>REPETISYON</h2><form id="rehearsalForm">
 <label>Dat<input name="date" type="date" required></label><label>Kote<input name="location" value="Carrefour Signo" required></label>
@@ -68,20 +70,26 @@ li{margin:8px 0;word-break:break-word}.msg{font-weight:bold}
 <footer><strong>BRIYANT SOLÈY SIGNO 1815</strong><p>Bati pou Jodi a, Pare pou Demen.</p></footer>
 
 <script type="module">
-import {db,auth} from "./firebase.js";
-import {signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import {collection,addDoc,doc,setDoc,onSnapshot,serverTimestamp,query,orderBy} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import {getFirestore,collection,addDoc,doc,setDoc,onSnapshot,serverTimestamp,query,orderBy} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const app=initializeApp({apiKey:"AIzaSyDenkzhQh5rHMoZYDXrM8zSSCCoX4gBcYY",authDomain:"briyant-soley-signo-1815.firebaseapp.com",projectId:"briyant-soley-signo-1815"});
+const auth=getAuth(app),db=getFirestore(app);
+await setPersistence(auth,browserLocalPersistence);
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const col=n=>collection(db,"bss_repetition","registry",n);
-let user=null,rehearsals=[],musicians=[],payments=[],expenses=[];
+let user=null,rehearsals=[],musicians=[],payments=[],expenses=[],watching=false;
 const money=n=>Number(n||0).toLocaleString("fr-HT")+" HTG";
 const say=t=>$("#status").textContent=t;
 
 $$("nav button").forEach(b=>b.onclick=()=>{$$("main section").forEach(s=>s.hidden=s.id!==b.dataset.tab);
 $$("nav button").forEach(n=>n.setAttribute("aria-pressed",String(n===b)))});
 
-$("#loginForm").onsubmit=async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,$("#email").value,$("#password").value)}catch(err){say("Erè koneksyon: "+err.message)}};
+$("#loginForm").onsubmit=async e=>{e.preventDefault();say("N ap konekte...");
+try{await signInWithEmailAndPassword(auth,$("#email").value.trim().toLowerCase(),$("#password").value)}
+catch(err){say("Imèl oswa modpas la pa kòrèk. Verifye SIGNO nan imèl la.")}};
 $("#logout").onclick=()=>signOut(auth);
 $("#printReport").onclick=()=>window.print();
 
@@ -101,13 +109,17 @@ function watch(name,fn){onSnapshot(query(col(name),orderBy("createdAt","desc")),
 err=>say("Ou konekte, men ou poko admin aktif: "+err.message))}
 
 onAuthStateChanged(auth,u=>{user=u;$("#logout").hidden=!u;$("#loginForm").hidden=!!u;
-if(!u){say("Konekte kòm admin pou w kòmanse.");return} say("Konekte: "+u.email);
+if(!u){say("Konekte kòm admin pou w kòmanse.");return}
+say("SUPER ADMIN KONEKTE ✅ "+u.email);
+if(watching)return;watching=true;
 watch("rehearsals",v=>rehearsals=v);watch("musicians",v=>musicians=v);watch("payments",v=>payments=v);watch("expenses",v=>expenses=v);
 watch("attendance",v=>$("#attendanceList").innerHTML=v.map(a=>`<li>${a.musicianId} | ${a.status}</li>`).join(""));
 watch("videos",v=>$("#videoList").innerHTML=v.map(a=>`<li><a href="${a.url}" target="_blank">${a.url}</a></li>`).join(""))});
 
 const data=f=>Object.fromEntries(new FormData(f));
 async function guard(fn){if(!user)return say("Ou dwe konekte anvan.");try{await fn();say("Anrejistre ✅")}catch(err){say("Erè: "+err.message)}}
+async function smsAdmin(type,amount,who){await addDoc(col("sms_alerts"),{type,amount,receiverName:who,
+message:"BSS1815 REPETISYON: "+type+" "+money(amount)+" bay "+who,to:"TOUT_ADMIN",status:"POU_VOYE",createdBy:user.uid,createdAt:serverTimestamp()})}
 
 $("#rehearsalForm").onsubmit=e=>{e.preventDefault();const d=data(e.target);guard(()=>addDoc(col("rehearsals"),
 {date:d.date,location:d.location,budget:Number(d.budget),currency:"HTG",status:"OPEN",createdBy:user.uid,createdAt:serverTimestamp()}))};
@@ -119,8 +131,10 @@ $("#videoForm").onsubmit=e=>{e.preventDefault();const d=data(e.target);guard(()=
 {url:d.url,createdBy:user.uid,createdAt:serverTimestamp()}))};
 $("#paymentForm").onsubmit=e=>{e.preventDefault();const d=data(e.target);guard(async()=>{
 const ref=await addDoc(col("payments"),{rehearsalId:d.rehearsalId,musicianId:d.musicianId,amount:Number(d.amount),currency:"HTG",receiverName:d.receiverName,signature:d.signature,createdBy:user.uid,createdAt:serverTimestamp()});
-await addDoc(col("audit_logs"),{type:"PEMAN",paymentId:ref.id,amount:Number(d.amount),receiverName:d.receiverName,createdBy:user.uid,createdAt:serverTimestamp()})})};
+await addDoc(col("audit_logs"),{type:"PEMAN",paymentId:ref.id,amount:Number(d.amount),receiverName:d.receiverName,createdBy:user.uid,createdAt:serverTimestamp()});
+await smsAdmin("PEMAN",Number(d.amount),d.receiverName)})};
 $("#expenseForm").onsubmit=e=>{e.preventDefault();const d=data(e.target);guard(async()=>{
 const ref=await addDoc(col("expenses"),{rehearsalId:d.rehearsalId,description:d.description,amount:Number(d.amount),currency:"HTG",receiverName:d.receiverName,signature:d.signature,createdBy:user.uid,createdAt:serverTimestamp()});
-await addDoc(col("audit_logs"),{type:"DEPANS",expenseId:ref.id,amount:Number(d.amount),description:d.description,receiverName:d.receiverName,createdBy:user.uid,createdAt:serverTimestamp()})})};
+await addDoc(col("audit_logs"),{type:"DEPANS",expenseId:ref.id,amount:Number(d.amount),description:d.description,receiverName:d.receiverName,createdBy:user.uid,createdAt:serverTimestamp()});
+await smsAdmin("DEPANS",Number(d.amount),d.receiverName)})};
 </script></body></html>
